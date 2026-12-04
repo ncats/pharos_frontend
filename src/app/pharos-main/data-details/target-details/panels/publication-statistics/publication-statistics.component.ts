@@ -16,8 +16,8 @@ import {PharosApiService} from '../../../../../pharos-services/pharos-api.servic
 import {ActivatedRoute} from '@angular/router';
 import {takeUntil} from 'rxjs/operators';
 import {DynamicServicesService} from '../../../../../pharos-services/dynamic-services.service';
-import {CommonModule, isPlatformBrowser} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatCardModule} from '@angular/material/card';
 import {ScrollspyDirective} from '../../../../../tools/sidenav-panel/directives/scrollspy.directive';
 import {ComponentHeaderComponent} from '../../../../../tools/component-header/component-header.component';
@@ -25,13 +25,12 @@ import {MatTooltip} from '@angular/material/tooltip';
 import {ScatterPlotComponent} from '../../../../../tools/visualizations/scatter-plot/scatter-plot.component';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatCardModule, ScrollspyDirective, ComponentHeaderComponent, MatTooltip, ScatterPlotComponent],
-  selector: 'pharos-publication-statistics',
-  templateUrl: './publication-statistics.component.html',
-  styleUrls: ['./publication-statistics.component.scss'],
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush
+    imports: [CommonModule, FlexLayoutModule, MatCardModule, ScrollspyDirective, ComponentHeaderComponent, MatTooltip, ScatterPlotComponent],
+    selector: 'pharos-publication-statistics',
+    templateUrl: './publication-statistics.component.html',
+    styleUrls: ['./publication-statistics.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PublicationStatisticsComponent extends DynamicTablePanelComponent implements OnInit, OnDestroy {
 

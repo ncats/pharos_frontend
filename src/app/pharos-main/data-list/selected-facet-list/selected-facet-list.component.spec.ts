@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {SelectedFacetListComponent} from './selected-facet-list.component';
 import {PharosApiService} from '../../../pharos-services/pharos-api.service';
@@ -21,7 +21,7 @@ describe('SelectedFacetListComponent', () => {
   let component: SelectedFacetListComponent;
   let fixture: ComponentFixture<SelectedFacetListComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         RouterTestingModule,

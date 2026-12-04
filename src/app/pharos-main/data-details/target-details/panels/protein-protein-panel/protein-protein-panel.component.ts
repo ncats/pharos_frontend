@@ -20,7 +20,7 @@ import {DynamicServicesService} from '../../../../../pharos-services/dynamic-ser
 import {MatPaginator, PageEvent} from '@angular/material/paginator';
 import {CommonModule} from '@angular/common';
 import {MatCardModule} from '@angular/material/card';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {ScrollspyDirective} from '../../../../../tools/sidenav-panel/directives/scrollspy.directive';
 import {ComponentHeaderComponent} from '../../../../../tools/component-header/component-header.component';
 import {ExploreListButtonComponent} from '../../../../../tools/explore-list-button/explore-list-button.component';
@@ -34,13 +34,12 @@ import {CommunityDataPanelComponent} from '../../../../../tools/community-data-p
  * shows a list of protein to protein interactions for a target
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatCardModule, FlexLayoutModule, ScrollspyDirective, ComponentHeaderComponent, ExploreListButtonComponent, MatPaginator, PropertyDisplayComponent, TargetCardComponent, CommunityDataPanelComponent],
-  selector: 'pharos-protein-protein-panel',
-  templateUrl: './protein-protein-panel.component.html',
-  styleUrls: ['./protein-protein-panel.component.scss'],
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush
+    imports: [CommonModule, MatCardModule, FlexLayoutModule, ScrollspyDirective, ComponentHeaderComponent, ExploreListButtonComponent, MatPaginator, PropertyDisplayComponent, TargetCardComponent, CommunityDataPanelComponent],
+    selector: 'pharos-protein-protein-panel',
+    templateUrl: './protein-protein-panel.component.html',
+    styleUrls: ['./protein-protein-panel.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProteinProteinPanelComponent extends DynamicPanelComponent implements OnInit, OnDestroy {
 

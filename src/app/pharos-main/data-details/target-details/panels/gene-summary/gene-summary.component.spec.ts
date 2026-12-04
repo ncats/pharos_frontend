@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { GeneSummaryComponent } from './gene-summary.component';
 import {TESTTARGET} from '../../../../../../../test/test-target';
@@ -11,7 +11,7 @@ describe('GeneSummaryComponent', () => {
   let component: GeneSummaryComponent;
   let fixture: ComponentFixture<GeneSummaryComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       providers: [UnfurlingMetaService],
       imports: [

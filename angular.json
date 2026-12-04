@@ -45,7 +45,6 @@
             ],
             "scripts": [
               "src/assets/vendor/modernizr-custom.js",
-              "node_modules/marked/marked.min.js",
               "src/assets/vendor/marvin/client-settings.js",
               "src/assets/vendor/marvin/client.js"
             ],
@@ -187,7 +186,8 @@
           "options": {
             "browserTarget": "pharos:build:production",
             "serverTarget": "pharos:server:production",
-            "routesFile": "./routes.txt"
+            "routesFile": "./routes.txt",
+            "discoverRoutes": false
           },
           "configurations": {
             "production": {}
@@ -213,16 +213,36 @@
   "schematics": {
     "@schematics/angular:component": {
       "prefix": "pharos",
-      "style": "scss"
+      "style": "scss",
+      "type": "component"
     },
     "@schematics/angular:directive": {
-      "prefix": "pharos"
+      "prefix": "pharos",
+      "type": "directive"
     },
     "@angular-eslint/schematics:application": {
       "setParserOptionsProject": true
     },
     "@angular-eslint/schematics:library": {
       "setParserOptionsProject": true
+    },
+    "@schematics/angular:service": {
+      "type": "service"
+    },
+    "@schematics/angular:guard": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:interceptor": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:module": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:pipe": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:resolver": {
+      "typeSeparator": "."
     }
   },
   "cli": {

@@ -9,7 +9,7 @@ import {FeatureTrackingService} from '../pharos-services/feature-tracking.servic
 import {Subject} from 'rxjs';
 import {takeUntil} from 'rxjs/operators';
 import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatCardModule} from '@angular/material/card';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
@@ -20,12 +20,11 @@ import {SketcherComponent} from '../tools/marvin-sketcher/sketcher.component';
  * page to search by structure
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatCardModule, MatButtonModule, MatIconModule, SketcherComponent, FormsModule,
-    ReactiveFormsModule, MatInputModule, MatSelectModule],
-  selector: 'pharos-structure-search-page',
-  templateUrl: './structure-search-page.component.html',
-  styleUrls: ['./structure-search-page.component.scss']
+    imports: [CommonModule, FlexLayoutModule, MatCardModule, MatButtonModule, MatIconModule, SketcherComponent, FormsModule,
+        ReactiveFormsModule, MatInputModule, MatSelectModule],
+    selector: 'pharos-structure-search-page',
+    templateUrl: './structure-search-page.component.html',
+    styleUrls: ['./structure-search-page.component.scss']
 })
 
 export class StructureSearchPageComponent implements OnInit, OnDestroy {

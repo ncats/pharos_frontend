@@ -20,11 +20,10 @@ import {RangeSliderComponent} from '../../../../tools/range-slider/range-slider.
 import {MatButtonModule} from '@angular/material/button';
 
 @Component({
-  standalone: true,
-  imports: [BarChartComponent, MatTooltip, MatButtonModule, MatIcon, RangeSliderComponent],
-  selector: 'pharos-facet-histogram',
-  templateUrl: './facet-histogram.component.html',
-  styleUrls: ['./facet-histogram.component.scss']
+    imports: [BarChartComponent, MatTooltip, MatButtonModule, MatIcon, RangeSliderComponent],
+    selector: 'pharos-facet-histogram',
+    templateUrl: './facet-histogram.component.html',
+    styleUrls: ['./facet-histogram.component.scss']
 })
 export class FacetHistogramComponent implements OnInit, OnDestroy {
 

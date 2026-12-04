@@ -3,18 +3,16 @@ import {PageData} from '../../../../../../models/page-data';
 import {SharedPathwayDetails} from '../../../../../../models/target';
 import {MatPaginator} from '@angular/material/paginator';
 import {TargetCardComponent} from '../../../../../data-list/cards/target-card/target-card.component';
-import {CommonModule} from '@angular/common';
+
 
 @Component({
-  standalone: true,
-  imports: [
-      CommonModule,
+    imports: [
     MatPaginator,
     TargetCardComponent
-  ],
-  selector: 'pharos-nearby-target-list',
-  templateUrl: './nearby-target-list.component.html',
-  styleUrls: ['./nearby-target-list.component.scss']
+],
+    selector: 'pharos-nearby-target-list',
+    templateUrl: './nearby-target-list.component.html',
+    styleUrls: ['./nearby-target-list.component.scss']
 })
 export class NearbyTargetListComponent implements OnInit, AfterViewInit {
   @Input() apiSources: any[];

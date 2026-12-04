@@ -1,6 +1,6 @@
 import 'zone.js';
 
-import {ngExpressEngine} from '@nguniversal/express-engine';
+import {CommonEngine} from '@angular/ssr/node';
 import * as express from 'express';
 import {join} from 'path';
 
@@ -16,10 +16,9 @@ import {backend} from './src/environments/environment';
 export function app() {
   const server = express();
   const distFolder = join(process.cwd(), 'dist/browser');
-  const indexHtml = existsSync(join(distFolder, 'index.original.html')) ? 'index.original.html' : 'index';
-
-  // Our Universal express-engine (found @ https://github.com/angular/universal/tree/master/modules/express-engine)
-  server.engine('html', ngExpressEngine({ bootstrap }));
+  const indexHtml = existsSync(join(distFolder, 'index.original.html')) ? 'index.original.html' : 'index.html';
+  const publicOrigin = process.env.PHAROS_PUBLIC_ORIGIN || 'https://pharos.ncats.nih.gov';
+  const commonEngine = new CommonEngine({bootstrap, allowedHosts: [new URL(publicOrigin).hostname]});
 
   server.use((req, res, next) => {
     if (!req.url.startsWith('/ngsw')) {
@@ -36,9 +35,6 @@ export function app() {
     next();
   });
 
-  server.set('view engine', 'html');
-  server.set('views', distFolder);
-
   server.get('/sitemap.xml', (req, res) => {
     res.redirect(`${backend}/sitemap.xml`);
   });
@@ -52,7 +48,20 @@ export function app() {
 
   // All regular routes use the Universal engine
   server.get('*', (req, res) => {
-    res.render(indexHtml, {req, providers: [{provide: APP_BASE_HREF, useValue: req.baseUrl}]});
+    const requestUrl = new URL(req.originalUrl, 'http://localhost');
+    const url = new URL(publicOrigin);
+    url.pathname = requestUrl.pathname;
+    url.search = requestUrl.search;
+    commonEngine.render({
+      bootstrap,
+      documentFilePath: join(distFolder, indexHtml),
+      url: url.toString(),
+      publicPath: distFolder,
+      providers: [{provide: APP_BASE_HREF, useValue: req.baseUrl}]
+    }).then(html => res.send(html)).catch(error => {
+      console.error('SSR render failed', error);
+      res.status(500).send('Server render failed');
+    });
   });
 
   return server;

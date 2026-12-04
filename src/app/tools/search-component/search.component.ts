@@ -24,13 +24,12 @@ import {MatTooltip} from '@angular/material/tooltip';
  * actual "search" is performed through url navigation options
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, FormsModule, MatInputModule, ReactiveFormsModule, MatAutocomplete, MatButtonModule,
-    MatIconModule, MatAutocompleteTrigger, MatOption, HighlightPipe, MatTooltip],
-  selector: 'pharos-search-component',
-  templateUrl: './search.component.html',
-  styleUrls: ['./search.component.scss'],
-  encapsulation: ViewEncapsulation.None
+    imports: [CommonModule, FormsModule, MatInputModule, ReactiveFormsModule, MatAutocomplete, MatButtonModule,
+        MatIconModule, MatAutocompleteTrigger, MatOption, HighlightPipe, MatTooltip],
+    selector: 'pharos-search-component',
+    templateUrl: './search.component.html',
+    styleUrls: ['./search.component.scss'],
+    encapsulation: ViewEncapsulation.None
 })
 export class SearchComponent implements OnInit {
   @ViewChild('typeaheadTarget', {static: true}) typeaheadTarget: ElementRef;

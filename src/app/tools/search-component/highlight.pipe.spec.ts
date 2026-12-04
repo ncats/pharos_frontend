@@ -1,12 +1,12 @@
 import { DomSanitizer } from '@angular/platform-browser';
-import {TestBed, inject, async} from '@angular/core/testing';
+import {TestBed, inject, waitForAsync} from '@angular/core/testing';
 
 import { HighlightPipe } from './highlight.pipe';
 
 describe('AutoComplete Component - Highlight pipe', () => {
   let pipe: HighlightPipe;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       providers: [ {
         provide: DomSanitizer,

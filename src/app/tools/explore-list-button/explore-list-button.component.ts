@@ -1,5 +1,5 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {CommonModule, TitleCasePipe} from '@angular/common';
+import { TitleCasePipe } from '@angular/common';
 import {ActivatedRoute, NavigationExtras, Router} from '@angular/router';
 import {SelectedFacetService} from '../../pharos-main/data-list/filter-panel/selected-facet.service';
 import {FeatureTrackingService} from '../../pharos-services/feature-tracking.service';
@@ -9,11 +9,10 @@ import {MatButton} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatTooltip, MatButton, MatIcon],
-  selector: 'pharos-explore-list-button',
-  templateUrl: './explore-list-button.component.html',
-  styleUrls: ['./explore-list-button.component.scss']
+    imports: [MatTooltip, MatButton, MatIcon],
+    selector: 'pharos-explore-list-button',
+    templateUrl: './explore-list-button.component.html',
+    styleUrls: ['./explore-list-button.component.scss']
 })
 export class ExploreListButtonComponent implements OnInit {
 

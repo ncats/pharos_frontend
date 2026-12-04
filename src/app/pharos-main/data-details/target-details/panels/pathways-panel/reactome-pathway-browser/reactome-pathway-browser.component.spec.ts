@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ReactomePathwayBrowserComponent } from './reactome-pathway-browser.component';
 
@@ -6,7 +6,7 @@ describe('ReactomePathwayBrowserComponent', () => {
   let component: ReactomePathwayBrowserComponent;
   let fixture: ComponentFixture<ReactomePathwayBrowserComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({ })
     .compileComponents();
   }));

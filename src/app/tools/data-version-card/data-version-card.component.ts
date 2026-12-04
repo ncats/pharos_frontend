@@ -4,14 +4,13 @@ import {PharosProperty} from '../../models/pharos-property';
 import {MatCardModule} from '@angular/material/card';
 import {PropertyDisplayComponent} from '../generic-table/components/property-display/property-display.component';
 import {GenericTableComponent} from '../generic-table/generic-table.component';
-import {CommonModule} from '@angular/common';
+
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatCardModule, PropertyDisplayComponent, GenericTableComponent],
-  selector: 'pharos-data-version-card',
-  templateUrl: './data-version-card.component.html',
-  styleUrls: ['./data-version-card.component.scss']
+    imports: [MatCardModule, PropertyDisplayComponent, GenericTableComponent],
+    selector: 'pharos-data-version-card',
+    templateUrl: './data-version-card.component.html',
+    styleUrls: ['./data-version-card.component.scss']
 })
 export class DataVersionCardComponent implements OnInit {
   @Input() dvInfo: DataVersionInfo;

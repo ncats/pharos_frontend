@@ -15,14 +15,13 @@ import {IdgLevelIndicatorComponent} from '../../../../tools/idg-level-indicator/
  * component to display a condensed ligand view
  */
 @Component({
-  standalone: true,
-  imports: [ CommonModule, RouterModule,
-    IdgLevelIndicatorComponent, StructureViewComponent, PropertyDisplayComponent, MatTooltip, MatCardModule
-  ],
-  selector: 'pharos-ligand-card',
-  templateUrl: './ligand-card.component.html',
-  styleUrls: ['./ligand-card.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+    imports: [CommonModule, RouterModule,
+        IdgLevelIndicatorComponent, StructureViewComponent, PropertyDisplayComponent, MatTooltip, MatCardModule
+    ],
+    selector: 'pharos-ligand-card',
+    templateUrl: './ligand-card.component.html',
+    styleUrls: ['./ligand-card.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LigandCardComponent extends DynamicPanelBaseComponent implements OnInit {
 

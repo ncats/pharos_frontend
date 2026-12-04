@@ -11,7 +11,7 @@ import {DynamicServicesService} from '../../../pharos-services/dynamic-services.
 import {Helper} from '../../../models/utilities';
 import {CentralStorageService} from '../../../pharos-services/central-storage.service';
 import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatChip, MatChipListbox, MatChipsModule} from '@angular/material/chips';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
@@ -21,12 +21,11 @@ import {StructureViewComponent} from '../../../tools/structure-view/structure-vi
  * panel to show selected facets or queries, and remove them
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatChipsModule, MatIconModule, MatButtonModule, StructureViewComponent],
-  selector: 'pharos-facet-list',
-  templateUrl: './selected-facet-list.component.html',
-  styleUrls: ['./selected-facet-list.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+    imports: [CommonModule, FlexLayoutModule, MatChipsModule, MatIconModule, MatButtonModule, StructureViewComponent],
+    selector: 'pharos-facet-list',
+    templateUrl: './selected-facet-list.component.html',
+    styleUrls: ['./selected-facet-list.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 
 export class SelectedFacetListComponent extends DynamicPanelComponent implements OnInit, OnDestroy {

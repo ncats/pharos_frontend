@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SidenavPanelComponent } from './sidenav-panel.component';
 import {ActivatedRoute, RouterModule} from '@angular/router';
@@ -10,7 +10,7 @@ describe('SidenavPanelComponent', () => {
   let component: SidenavPanelComponent;
   let fixture: ComponentFixture<SidenavPanelComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         RouterTestingModule

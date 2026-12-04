@@ -1,74 +1,96 @@
-<article *ngIf="data && disease">
-  <div>
+@if (data && disease) {
+  <article>
+    <div>
       <mat-card id={{field}}
-                class="section-card"
-                (pharosScrollspy)="active(field)"
-                #diseaseSummary>
-      <mat-card-content>
-        <pharos-component-header [description]="description" [field]="field" [headerText]="'Disease Summary'"></pharos-component-header>
-        <div class="content">
-          <div class="section" fxFlex="40">
-            <mat-card-subtitle [matTooltip]="getTooltip('associatedTargets')">
+        class="section-card"
+        (pharosScrollspy)="active(field)"
+        #diseaseSummary>
+        <mat-card-content>
+          <pharos-component-header [description]="description" [field]="field" [headerText]="'Disease Summary'"></pharos-component-header>
+          <div class="content">
+            <div class="section" fxFlex="40">
+              <mat-card-subtitle [matTooltip]="getTooltip('associatedTargets')">
               Associated Targets ({{this.disease.targetCountsTotal || this.disease.associationCount}})</mat-card-subtitle>
-            <div FxFlex class="assoc-count">
-              <div *ngFor='let assocCount of this.disease?.targetCounts'>
-                <div class="assoc-count">
-                  <pharos-idg-level-indicator [level]="assocCount.name"></pharos-idg-level-indicator>
-                  <h3>{{assocCount.value}}</h3>
+              <div FxFlex class="assoc-count">
+                @for (assocCount of this.disease?.targetCounts; track assocCount) {
+                  <div>
+                    <div class="assoc-count">
+                      <pharos-idg-level-indicator [level]="assocCount.name"></pharos-idg-level-indicator>
+                      <h3>{{assocCount.value}}</h3>
+                    </div>
+                  </div>
+                }
+              </div>
+              <br/>
+              <pharos-explore-list-button [path]="'/targets'" [queryParams]="{associatedDisease:disease?.name}"
+                [buttonText]="'Explore Associated Targets'">
+              </pharos-explore-list-button>
+              @if (disease.gard_rare) {
+                <pharos-gard-rare [disease]="disease"></pharos-gard-rare>
+              }
+            </div>
+            <div class="section" fxFlex="40">
+              @if (this.disease.mondoDescription) {
+                <div>
+                  <mat-card-subtitle [matTooltip]="getTooltip('mondoDescription')">
+                    Mondo Description
+                  </mat-card-subtitle>
+                  {{this.disease.mondoDescription}}
                 </div>
-              </div>
+              }
+              @if (this.disease.uniprotDescription) {
+                <div>
+                  <mat-card-subtitle [matTooltip]="getTooltip('uniprotDescription')">
+                    Uniprot Description
+                  </mat-card-subtitle>
+                  {{this.disease.uniprotDescription}}
+                </div>
+              }
+              @if (this.disease.doDescription) {
+                <div>
+                  <mat-card-subtitle [matTooltip]="getTooltip('doDescription')">
+                    Disease Ontology Description
+                  </mat-card-subtitle>
+                  {{this.disease.doDescription}}
+                </div>
+              }
             </div>
-            <br/>
-            <pharos-explore-list-button [path]="'/targets'" [queryParams]="{associatedDisease:disease?.name}"
-                                        [buttonText]="'Explore Associated Targets'">
-            </pharos-explore-list-button>
-            <pharos-gard-rare *ngIf="disease.gard_rare" [disease]="disease"></pharos-gard-rare>
-          </div>
-          <div class="section" fxFlex="40">
-            <div *ngIf="this.disease.mondoDescription">
-              <mat-card-subtitle [matTooltip]="getTooltip('mondoDescription')">
-                Mondo Description
-              </mat-card-subtitle>
-              {{this.disease.mondoDescription}}
-            </div>
-            <div *ngIf="this.disease.uniprotDescription">
-              <mat-card-subtitle [matTooltip]="getTooltip('uniprotDescription')">
-                Uniprot Description
-              </mat-card-subtitle>
-              {{this.disease.uniprotDescription}}
-            </div>
-            <div *ngIf="this.disease.doDescription">
-              <mat-card-subtitle [matTooltip]="getTooltip('doDescription')">
-                Disease Ontology Description
-              </mat-card-subtitle>
-              {{this.disease.doDescription}}
-            </div>
-          </div>
-          <div class="section" fxFlex="30" *ngIf="this.disease.mondoID">
-            <mat-card-subtitle [matTooltip]="getTooltip('datasourceRefs')">
-              Mondo Term and Equivalent IDs
-            </mat-card-subtitle>
-            <ncats-property-display
-              [property]="{label:this.disease.mondoID, term: this.disease.name}"></ncats-property-display>
-            <div *ngFor="let id of this.disease.mondoEquivalents">
+            @if (this.disease.mondoID) {
+              <div class="section" fxFlex="30">
+                <mat-card-subtitle [matTooltip]="getTooltip('datasourceRefs')">
+                  Mondo Term and Equivalent IDs
+                </mat-card-subtitle>
                 <ncats-property-display
-                  [property]="{label:id.id, term: id.name, externalLink: getExternalLink(id)}"></ncats-property-display>
-            </div>
-          </div>
-          <div class="section" fxFlex="30" *ngIf="!this.disease.mondoID">
-            <mat-card-subtitle [matTooltip]="getTooltip('datasourceRefs')">
-              DataSource References
-            </mat-card-subtitle>
-            <div *ngFor="let id of this.disease.diseaseIDs">
-              <div *ngFor="let source of id.dataSources">
-                <ncats-property-display
-                  [property]="{label:source, term: id.id}"></ncats-property-display>
+                [property]="{label:this.disease.mondoID, term: this.disease.name}"></ncats-property-display>
+                @for (id of this.disease.mondoEquivalents; track id) {
+                  <div>
+                    <ncats-property-display
+                    [property]="{label:id.id, term: id.name, externalLink: getExternalLink(id)}"></ncats-property-display>
+                  </div>
+                }
               </div>
-            </div>
+            }
+            @if (!this.disease.mondoID) {
+              <div class="section" fxFlex="30">
+                <mat-card-subtitle [matTooltip]="getTooltip('datasourceRefs')">
+                  DataSource References
+                </mat-card-subtitle>
+                @for (id of this.disease.diseaseIDs; track id) {
+                  <div>
+                    @for (source of id.dataSources; track source) {
+                      <div>
+                        <ncats-property-display
+                        [property]="{label:source, term: id.id}"></ncats-property-display>
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            }
           </div>
-        </div>
-      </mat-card-content>
-    </mat-card>
-  </div>
-  <pharos-community-data-panel [apis]="disease.communityAPIs" [section]="'diseaseSummary'" [showManual]="true"></pharos-community-data-panel>
-</article>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <pharos-community-data-panel [apis]="disease.communityAPIs" [section]="'diseaseSummary'" [showManual]="true"></pharos-community-data-panel>
+  </article>
+}

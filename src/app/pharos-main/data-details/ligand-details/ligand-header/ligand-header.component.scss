@@ -1,6 +1,6 @@
 
 // Import your custom theme
-@import '../../../../../partials/ncats-theme';
+@use '../../../../../partials/ncats-theme' as *;
 
 .indicator {
   display: inline;

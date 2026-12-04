@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ViralInteractionPanelComponent } from './viral-interaction-panel.component';
 import {ActivatedRoute} from '@angular/router';
@@ -8,7 +8,7 @@ describe('ViralInteractionPanelComponent', () => {
   let component: ViralInteractionPanelComponent;
   let fixture: ComponentFixture<ViralInteractionPanelComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       providers: [
         {provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE}

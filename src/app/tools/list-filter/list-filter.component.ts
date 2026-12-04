@@ -4,20 +4,19 @@ import {PageData} from '../../models/page-data';
 import {Observable, Subscription} from 'rxjs';
 import {BaseResource} from '../../models/idg-resources/base-resource';
 import {MatPaginatorModule, PageEvent} from '@angular/material/paginator';
-import {CommonModule} from '@angular/common';
+
 import {MatInputModule} from '@angular/material/input';
 import {MatSelectModule} from '@angular/material/select';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 
 /**
  * Component to show a Filter / Paginator component for a card full of Resources
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, FormsModule, MatInputModule, ReactiveFormsModule, MatPaginatorModule, MatSelectModule, FlexLayoutModule],
-  selector: 'pharos-list-filter',
-  templateUrl: './list-filter.component.html',
-  styleUrls: ['./list-filter.component.scss']
+    imports: [FormsModule, MatInputModule, ReactiveFormsModule, MatPaginatorModule, MatSelectModule, FlexLayoutModule],
+    selector: 'pharos-list-filter',
+    templateUrl: './list-filter.component.html',
+    styleUrls: ['./list-filter.component.scss']
 })
 
 export class ListFilterComponent implements OnInit, OnDestroy, OnChanges {

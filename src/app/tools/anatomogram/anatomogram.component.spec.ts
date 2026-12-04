@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AnatomogramComponent } from './anatomogram.component';
 import {AnatomogramHoverService} from './anatomogram-hover.service';
@@ -7,7 +7,7 @@ describe('AnatomogramComponent', () => {
   let component: AnatomogramComponent;
   let fixture: ComponentFixture<AnatomogramComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       providers: [
         AnatomogramHoverService

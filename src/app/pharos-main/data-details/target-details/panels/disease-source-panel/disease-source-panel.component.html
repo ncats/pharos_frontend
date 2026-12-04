@@ -1,58 +1,66 @@
-<ng-template #nodata>
-  <mat-card class="section-card"
-            id="diseaseSources"
-            (pharosScrollspy)="active('diseaseSources')"
-            #diseaseSources>
-    <mat-card-content>
-      <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
-      No disease associations found
-    </mat-card-content>
-  </mat-card>
-</ng-template>
+
 
 <ng-template #headerrow>
   <pharos-component-header [description]="description" [field]="field" [headerText]="'Disease Associations (' + target?.diseaseCount + ')'"></pharos-component-header>
 </ng-template>
 
 <article>
-  <mat-card *ngIf="hasData(); else nodata"
-            class="section-card diseaseSources"
-            id="diseaseSources"
-            (pharosScrollspy)="active('diseaseSources')"
-            #diseaseSources>
-    <mat-card-content>
-      <div *ngIf="loading" class="loadingIcon" fxLayoutAlign="center center">
-        <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
-      </div>
-      <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
-<!--      <div class="disease-panels">-->
-<!--        <div>-->
-<!--        <ng-container *ngIf="this.target?.diseaseCount > 0">-->
-          <div class="headerRow">
-            <div>
-              <pharos-explore-list-button [buttonText]="'Explore Associated Diseases'" [path]="'/diseases'"
-                                          [queryParams]="{associatedTarget:target.preferredSymbol}">
-              </pharos-explore-list-button>
-              <pharos-explore-list-button [path]="'/targets'" [buttonText]="'Find Similar Targets'"
-                                          [facetName]="'Associated Disease'"
-                                          [queryParams]="{similarity: '(' + target.preferredSymbol + ', Associated Disease)'}"></pharos-explore-list-button>
-            </div>
-            <mat-paginator
-              [pageSize]="10"
-              [length]="target?.diseaseCount"
-              [hidePageSize]="true"
-              [showFirstLastButtons]=true
-              (page)=paginate($event)
-              #treepaginator></mat-paginator>
+  @if (hasData()) {
+    <mat-card
+      class="section-card diseaseSources"
+      id="diseaseSources"
+      (pharosScrollspy)="active('diseaseSources')"
+      #diseaseSources>
+      <mat-card-content>
+        @if (loading) {
+          <div class="loadingIcon" fxLayoutAlign="center center">
+            <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
           </div>
-          <div >
-            <div class="disease-card-container">
-              <div *ngFor="let disease of target.diseases">
+        }
+        <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
+        <!--      <div class="disease-panels">-->
+        <!--        <div>-->
+        <!--        <ng-container *ngIf="this.target?.diseaseCount > 0">-->
+        <div class="headerRow">
+          <div>
+            <pharos-explore-list-button [buttonText]="'Explore Associated Diseases'" [path]="'/diseases'"
+              [queryParams]="{associatedTarget:target.preferredSymbol}">
+            </pharos-explore-list-button>
+            <pharos-explore-list-button [path]="'/targets'" [buttonText]="'Find Similar Targets'"
+              [facetName]="'Associated Disease'"
+            [queryParams]="{similarity: '(' + target.preferredSymbol + ', Associated Disease)'}"></pharos-explore-list-button>
+          </div>
+          <mat-paginator
+            [pageSize]="10"
+            [length]="target?.diseaseCount"
+            [hidePageSize]="true"
+            [showFirstLastButtons]=true
+            (page)=paginate($event)
+          #treepaginator></mat-paginator>
+        </div>
+        <div >
+          <div class="disease-card-container">
+            @for (disease of target.diseases; track disease) {
+              <div>
                 <pharos-disease-card [apiSources]="apiSources" [disease]="disease"></pharos-disease-card>
               </div>
-            </div>
+            }
           </div>
-    </mat-card-content>
-  </mat-card>
-  <pharos-community-data-panel *ngIf="hasData()" [apis]="target.communityAPIs" [section]="'diseaseSources'"></pharos-community-data-panel>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <mat-card class="section-card"
+      id="diseaseSources"
+      (pharosScrollspy)="active('diseaseSources')"
+      #diseaseSources>
+      <mat-card-content>
+        <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
+        No disease associations found
+      </mat-card-content>
+    </mat-card>
+  }
+  @if (hasData()) {
+    <pharos-community-data-panel [apis]="target.communityAPIs" [section]="'diseaseSources'"></pharos-community-data-panel>
+  }
 </article>

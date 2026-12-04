@@ -8,11 +8,10 @@ import {
 } from '../../../../../../tools/generic-table/components/property-display/property-display.component';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatCardModule, MatIcon, PropertyDisplayComponent],
-  selector: 'pharos-publication-card',
-  templateUrl: './publication-card.component.html',
-  styleUrls: ['./publication-card.component.scss']
+    imports: [CommonModule, MatCardModule, MatIcon, PropertyDisplayComponent],
+    selector: 'pharos-publication-card',
+    templateUrl: './publication-card.component.html',
+    styleUrls: ['./publication-card.component.scss']
 })
 export class PublicationCardComponent implements OnInit {
   @Input() publication: Publication;

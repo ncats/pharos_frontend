@@ -3,52 +3,67 @@
     <pharos-component-header [description]="description" [field]="field" [headerText]="'Protein Classes'"></pharos-component-header>
   </ng-template>
 
-  <ng-template #nodata>
+
+  @if (dtoLinks.length > 0 || pcLinks.length > 0) {
+    <mat-card class="section-card"
+      id="classes" (pharosScrollspy)="active('classes')"
+      #classes>
+      <mat-card-content>
+        <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
+        <div class="breadcrumb">
+          @if (pcLinks.length > 0) {
+            <div class="source-group">
+              <mat-card-subtitle class="class-title" [matTooltip]="getTooltip('panther')">PANTHER Classes</mat-card-subtitle>
+              @for (linkList of pcLinks; track linkList) {
+                <span class="link-list">
+                  <span class="disabled"> Protein </span>
+                  @for (link of linkList; track link) {
+                    <span>
+                      <span class="mat-title slash"> / </span>
+                      @if (link === '...') {
+                        <span class="disabled">{{link | titlecase}}</span>
+                      } @else {
+                        <a routerLink="/{{path}}" [matTooltip]="'Explore targets in this PANTHER class'"
+                          [queryParams]="{facet:'PANTHER Class' + this.Facet.separator + link}"
+                        class="breadcrumb-link">{{link | titlecase}}</a>
+                      }
+                    </span>
+                  }
+                  <span class="disabled mat-title breadcrumb-link slash"> / </span>
+                  <span class="disabled">{{target?.name | titlecase}}</span>
+                </span>
+              }
+            </div>
+          }
+          @if (dtoLinks.length > 0) {
+            <div class="source-group">
+              <mat-card-subtitle class="class-title" [matTooltip]="getTooltip('dto')">DTO Classes</mat-card-subtitle>
+              <span class="link-list">
+                @for (link of dtoLinks; track link; let i = $index) {
+                  <span>
+                    @if (i > 0) {
+                      <span class="mat-title slash"> / </span>
+                    }
+                    @if (i === dtoLinks.length - 1 || i === 0) {
+                      <span class="disabled">{{link | titlecase}}</span>
+                    } @else {
+                      <a routerLink="/{{path}}" [queryParams]="{facet:'DTO Class' + this.Facet.separator + link}" [matTooltip]="'Explore targets in this DTO class'"
+                      class="breadcrumb-link">{{link | titlecase}}</a>
+                    }
+                  </span>
+                }
+              </span>
+            </div>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  } @else {
     <mat-card class="section-card" id="classes" (pharosScrollspy)="active('classes')">
       <mat-card-content>
         <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
         No PANTHER Classes or DTO Classes found
       </mat-card-content>
     </mat-card>
-  </ng-template>
-
-  <mat-card class="section-card" *ngIf="dtoLinks.length > 0 || pcLinks.length > 0; else nodata"
-            id="classes" (pharosScrollspy)="active('classes')"
-            #classes>
-    <mat-card-content>
-      <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
-      <div class="breadcrumb">
-  <div class="source-group" *ngIf="pcLinks.length > 0">
-    <mat-card-subtitle class="class-title" [matTooltip]="getTooltip('panther')">PANTHER Classes</mat-card-subtitle>
-    <span *ngFor="let linkList of pcLinks" class="link-list">
-      <span class="disabled"> Protein </span>
-      <span *ngFor="let link of linkList">
-        <span class="mat-title slash"> / </span>
-        <span *ngIf="link === '...'; else showPantherLink" class="disabled">{{link | titlecase}}</span>
-        <ng-template #showPantherLink>
-        <a routerLink="/{{path}}" [matTooltip]="'Explore targets in this PANTHER class'"
-           [queryParams]="{facet:'PANTHER Class' + this.Facet.separator + link}"
-           class="breadcrumb-link">{{link | titlecase}}</a>
-          </ng-template>
-      </span>
-      <span class="disabled mat-title breadcrumb-link slash"> / </span>
-      <span class="disabled">{{target?.name | titlecase}}</span>
-    </span>
-  </div>
-  <div class="source-group" *ngIf="dtoLinks.length > 0">
-    <mat-card-subtitle class="class-title" [matTooltip]="getTooltip('dto')">DTO Classes</mat-card-subtitle>
-    <span class="link-list">
-      <span *ngFor="let link of dtoLinks; let i=index">
-        <span *ngIf="i > 0" class="mat-title slash"> / </span>
-        <span *ngIf="i === dtoLinks.length - 1 || i === 0; else showDtoLink" class="disabled">{{link | titlecase}}</span>
-        <ng-template #showDtoLink>
-        <a routerLink="/{{path}}" [queryParams]="{facet:'DTO Class' + this.Facet.separator + link}" [matTooltip]="'Explore targets in this DTO class'"
-           class="breadcrumb-link">{{link | titlecase}}</a>
-        </ng-template>
-      </span>
-    </span>
-  </div>
-</div>
-    </mat-card-content>
-  </mat-card>
+  }
 </article>

@@ -1,57 +1,103 @@
 <mat-toolbar [color]="'primary'" class="target-table-toolbar">
   <div class="target-table-subbar">
-    <div class=modellist-header>{{models}} <span *ngIf="true">({{modelCount}})</span>
-    </div>
-    <div class="toggle-list-view">
-      <button mat-button class="leftSide tool-button"
-              [ngClass]="{'activeView': !isAnalyzePage(), inactiveView: isAnalyzePage()}"
-              [routerLink]="'/' + this.models.toLowerCase()"
-              [queryParams]="currentQueryParams()">
-        Table<span fxHide.lt-lg class="verbose"> View</span>
-      </button>
-      <button mat-button class="rightSide tool-button"
-              [ngClass]="{'activeView': isAnalyzePage(), inactiveView: !isAnalyzePage()}"
-              [routerLink]="'/analyze/' + this.models.toLowerCase()"
-              [queryParams]="currentQueryParams()">
-        List<span fxHide.lt-lg class="verbose"> Analysis</span>
-      </button>
-    </div>
+    <div class=modellist-header>{{models}} @if (true) {
+      <span>({{modelCount}})</span>
+    }
   </div>
-  <div fxFlex=""></div>
-  <ng-container *ngIf="isSmallScreen; else secondSet"></ng-container>
-</mat-toolbar>
-<mat-toolbar [color]="'primary'" class="target-table-toolbar" *ngIf="isSmallScreen">
-  <ng-container *ngIf="false; else secondSet"></ng-container>
-</mat-toolbar>
-<ng-template #secondSet>
+  <div class="toggle-list-view">
+    <button mat-button class="leftSide tool-button"
+      [ngClass]="{'activeView': !isAnalyzePage(), inactiveView: isAnalyzePage()}"
+      [routerLink]="'/' + this.models.toLowerCase()"
+      [queryParams]="currentQueryParams()">
+      Table<span fxHide.lt-lg class="verbose"> View</span>
+    </button>
+    <button mat-button class="rightSide tool-button"
+      [ngClass]="{'activeView': isAnalyzePage(), inactiveView: !isAnalyzePage()}"
+      [routerLink]="'/analyze/' + this.models.toLowerCase()"
+      [queryParams]="currentQueryParams()">
+      List<span fxHide.lt-lg class="verbose"> Analysis</span>
+    </button>
+  </div>
+</div>
+<div fxFlex=""></div>
+@if (isSmallScreen) {
+} @else {
   <div class="target-table-subbar">
-    <button *ngIf="isLigandPage()" mat-button class="tool-button " mat-raised-button (click)="goToStructureSearch()"
+    @if (isLigandPage()) {
+      <button mat-button class="tool-button " mat-raised-button (click)="goToStructureSearch()"
+        [color]="'primary'"
+        [matTooltip]="'Find ligands based on chemical structure'">Structure Search
+        <mat-icon>search</mat-icon>
+      </button>
+    }
+    @if (isTargetPage()) {
+      <button mat-button class="tool-button " mat-raised-button (click)="goToSequenceSearch()"
+        [color]="'primary'"
+        [matTooltip]="'Find targets based on amino acid sequence'">Sequence Search
+        <mat-icon>search</mat-icon>
+      </button>
+    }
+    @if (loggedIn === true && !this.isAnalyzePage() && this.isTargetPage()) {
+      <span
+        [matTooltip]="rowSelection.isEmpty()? 'Select ' + models.toLowerCase() + ' to save as a custom collection' : null">
+        <button mat-button class="tool-button"
+          (click)="saveTargets()"
+          [disabled]="rowSelection.isEmpty()"
+          matTooltip="Save Collection">
+          <span fxHide.lt-lg>Save List </span><mat-icon>playlist_add</mat-icon>
+        </button>
+      </span>
+    }
+    <button mat-button class="tool-button upload-target-list-button" (click)="batchUpload()"
+      matTooltip="Upload {{model}} List">
+      <span fxHide.lt-lg>Upload </span><mat-icon>upload</mat-icon>
+    </button>
+    <button mat-button class="tool-button list-download" (click)="downloadData()"
+      matTooltip="Download {{model}} List Data">
+      <span fxHide.lt-lg>Download </span><mat-icon>download</mat-icon>
+    </button>
+  </div>
+}
+</mat-toolbar>
+@if (isSmallScreen) {
+  <mat-toolbar [color]="'primary'" class="target-table-toolbar">
+    @if (false) {
+    } @else {
+      <div class="target-table-subbar">
+        @if (isLigandPage()) {
+          <button mat-button class="tool-button " mat-raised-button (click)="goToStructureSearch()"
             [color]="'primary'"
             [matTooltip]="'Find ligands based on chemical structure'">Structure Search
-      <mat-icon>search</mat-icon>
-    </button>
-    <button *ngIf="isTargetPage()" mat-button class="tool-button " mat-raised-button (click)="goToSequenceSearch()"
+            <mat-icon>search</mat-icon>
+          </button>
+        }
+        @if (isTargetPage()) {
+          <button mat-button class="tool-button " mat-raised-button (click)="goToSequenceSearch()"
             [color]="'primary'"
             [matTooltip]="'Find targets based on amino acid sequence'">Sequence Search
-      <mat-icon>search</mat-icon>
-    </button>
-
-    <span *ngIf="loggedIn === true && !this.isAnalyzePage() && this.isTargetPage()"
-          [matTooltip]="rowSelection.isEmpty()? 'Select ' + models.toLowerCase() + ' to save as a custom collection' : null">
-    <button mat-button class="tool-button"
-            (click)="saveTargets()"
-            [disabled]="rowSelection.isEmpty()"
-            matTooltip="Save Collection">
-      <span fxHide.lt-lg>Save List </span><mat-icon>playlist_add</mat-icon>
-    </button>
-    </span>
-      <button mat-button class="tool-button upload-target-list-button" (click)="batchUpload()"
-              matTooltip="Upload {{model}} List">
-        <span fxHide.lt-lg>Upload </span><mat-icon>upload</mat-icon>
-      </button>
-      <button mat-button class="tool-button list-download" (click)="downloadData()"
-              matTooltip="Download {{model}} List Data">
-        <span fxHide.lt-lg>Download </span><mat-icon>download</mat-icon>
-      </button>
-    </div>
-</ng-template>
+            <mat-icon>search</mat-icon>
+          </button>
+        }
+        @if (loggedIn === true && !this.isAnalyzePage() && this.isTargetPage()) {
+          <span
+            [matTooltip]="rowSelection.isEmpty()? 'Select ' + models.toLowerCase() + ' to save as a custom collection' : null">
+            <button mat-button class="tool-button"
+              (click)="saveTargets()"
+              [disabled]="rowSelection.isEmpty()"
+              matTooltip="Save Collection">
+              <span fxHide.lt-lg>Save List </span><mat-icon>playlist_add</mat-icon>
+            </button>
+          </span>
+        }
+        <button mat-button class="tool-button upload-target-list-button" (click)="batchUpload()"
+          matTooltip="Upload {{model}} List">
+          <span fxHide.lt-lg>Upload </span><mat-icon>upload</mat-icon>
+        </button>
+        <button mat-button class="tool-button list-download" (click)="downloadData()"
+          matTooltip="Download {{model}} List Data">
+          <span fxHide.lt-lg>Download </span><mat-icon>download</mat-icon>
+        </button>
+      </div>
+    }
+  </mat-toolbar>
+}

@@ -12,7 +12,7 @@ import {TargetComponents} from '../../../../../models/target-components';
 import {DynamicServicesService} from '../../../../../pharos-services/dynamic-services.service';
 import {CommonModule} from '@angular/common';
 import {MatCardModule} from '@angular/material/card';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatTabsModule} from '@angular/material/tabs';
 import {MatIcon} from '@angular/material/icon';
 import {ExploreListButtonComponent} from '../../../../../tools/explore-list-button/explore-list-button.component';
@@ -24,13 +24,12 @@ import {ScrollspyDirective} from '../../../../../tools/sidenav-panel/directives/
 import {ComponentHeaderComponent} from '../../../../../tools/component-header/component-header.component';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatCardModule, FlexLayoutModule, MatTabsModule, MatIcon, ExploreListButtonComponent,
-    MatPaginator, GenericTableComponent, MatTooltip, ReactomePathwayBrowserComponent, ScrollspyDirective, ComponentHeaderComponent],
-  selector: 'pharos-pathways-panel',
-  templateUrl: './pathways-panel.component.html',
-  styleUrls: ['./pathways-panel.component.scss'],
-  encapsulation: ViewEncapsulation.None,
+    imports: [CommonModule, MatCardModule, FlexLayoutModule, MatTabsModule, MatIcon, ExploreListButtonComponent,
+        MatPaginator, GenericTableComponent, MatTooltip, ReactomePathwayBrowserComponent, ScrollspyDirective, ComponentHeaderComponent],
+    selector: 'pharos-pathways-panel',
+    templateUrl: './pathways-panel.component.html',
+    styleUrls: ['./pathways-panel.component.scss'],
+    encapsulation: ViewEncapsulation.None
 })
 export class PathwaysPanelComponent extends DynamicPanelComponent implements OnInit {
   /**

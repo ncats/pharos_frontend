@@ -8,14 +8,13 @@ import {
 } from '../../data-details/ligand-details/panels/target-relevance-panel/target-relevance-table/target-relevance-table.component';
 
 @Component({
-  standalone: true,
-  imports: [
-    CrossListHeatmapComponent,
-    TargetRelevanceTableComponent
-  ],
-  selector: 'pharos-ligand-target-heatmap',
-  templateUrl: './ligand-target-heatmap.component.html',
-  styleUrls: ['./ligand-target-heatmap.component.scss']
+    imports: [
+        CrossListHeatmapComponent,
+        TargetRelevanceTableComponent
+    ],
+    selector: 'pharos-ligand-target-heatmap',
+    templateUrl: './ligand-target-heatmap.component.html',
+    styleUrls: ['./ligand-target-heatmap.component.scss']
 })
 export class LigandTargetHeatmapComponent extends DynamicPanelComponent implements OnInit {
 

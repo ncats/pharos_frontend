@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PathwayDataSourcesArticleComponent } from './pathway-data-sources-article.component';
 
@@ -6,7 +6,7 @@ describe('PathwayDataSourcesArticleComponent', () => {
   let component: PathwayDataSourcesArticleComponent;
   let fixture: ComponentFixture<PathwayDataSourcesArticleComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({ })
     .compileComponents();
   }));

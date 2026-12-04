@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {FaqPageComponent} from './faq-page.component';
 import {FIRESTORESTUB} from '../../../test/firestore-stub';
@@ -17,7 +17,7 @@ describe('FaqPageComponent', () => {
   let component: FaqPageComponent;
   let fixture: ComponentFixture<FaqPageComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         ApolloTestingModule,

@@ -7,8 +7,9 @@ import {AngularFireModule} from '@angular/fire/compat';
 import {COMMON_CONFIG} from '../../../../../../../test/test-config';
 import {AngularFirestore} from '@angular/fire/compat/firestore';
 import {FIRESTORESTUB} from '../../../../../../../test/firestore-stub';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import {ApolloTestingModule} from 'apollo-angular/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('NearestTclinPanelComponent', () => {
   let component: NearestTclinPanelComponent;
@@ -16,15 +17,15 @@ describe('NearestTclinPanelComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-          ApolloTestingModule,
-          HttpClientTestingModule,
+    imports: [ApolloTestingModule,
         AngularFireModule.initializeApp(COMMON_CONFIG)],
-      providers: [
+    providers: [
         { provide: AngularFirestore, useValue: FIRESTORESTUB },
-        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE }
-      ],
-    })
+        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+})
     .compileComponents();
   });
 

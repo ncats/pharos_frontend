@@ -1,4 +1,4 @@
-import {Inject, Injectable, PLATFORM_ID} from '@angular/core';
+import {EnvironmentInjector, Inject, Injectable, PLATFORM_ID, runInInjectionContext} from '@angular/core';
 import {Observable, of} from 'rxjs';
 import {AngularFirestore} from '@angular/fire/compat/firestore';
 import {map, mergeAll, mergeMap, take} from 'rxjs/operators';
@@ -22,9 +22,9 @@ export class TargetListService {
       } else {
         if (isPlatformBrowser(this.platformID)) {
           // @ts-ignore
-          return this.firebaseService.collection<any>('target-collection')
+          return runInInjectionContext(this.injector, () => this.firebaseService.collection<any>('target-collection')
             .doc(collection)
-            .valueChanges()
+            .valueChanges())
             .pipe(
               // @ts-ignore
               map((response: any) => {
@@ -54,7 +54,8 @@ export class TargetListService {
    * @param firebaseService
    */
   constructor(private firebaseService: AngularFirestore,
-              @Inject(PLATFORM_ID) private platformID: any) {
+              @Inject(PLATFORM_ID) private platformID: any,
+              private injector: EnvironmentInjector) {
     this.targetListMap = new Map<string, string[]>();
   }
 }

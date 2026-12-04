@@ -11,20 +11,18 @@ import {
   PropertyDisplayComponent
 } from '../../../../../tools/generic-table/components/property-display/property-display.component';
 import {MatTooltip} from '@angular/material/tooltip';
-import {CommonModule} from '@angular/common';
+
 
 @Component({
-  standalone: true,
-  imports: [
-      CommonModule,
+    imports: [
     MatCardSubtitle,
     PropertyDisplayComponent,
     MatTooltip,
     VennDiagramComponent
-  ],
-  selector: 'pharos-similarity-details',
-  templateUrl: './similarity-details.component.html',
-  styleUrls: ['../long-target-card.component.scss']
+],
+    selector: 'pharos-similarity-details',
+    templateUrl: './similarity-details.component.html',
+    styleUrls: ['../long-target-card.component.scss']
 })
 export class SimilarityDetailsComponent extends GeneDetailsComponent implements OnInit {
   @Input() similarityTarget: Target;

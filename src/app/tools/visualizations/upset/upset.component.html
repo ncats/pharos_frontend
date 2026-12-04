@@ -1,16 +1,20 @@
 <h3>{{title}}</h3>
 <div class="plot-legend-container">
-    <figure #upsetPlotBox></figure>
+  <figure #upsetPlotBox></figure>
 </div>
-<div *ngIf="showSetsSelection">
+@if (showSetsSelection) {
   <div>
-    <button mat-flat-button color="accent" (click)="redrawPlot()">
-      Redraw plot
-    </button>
-  </div>
-  <div class="sets-container">
-    <div class="set" *ngFor="let dataPoint of data">
-      <mat-checkbox [(ngModel)]="dataPoint.isSelected">{{dataPoint[dataNameKey]}}</mat-checkbox>
+    <div>
+      <button mat-flat-button color="accent" (click)="redrawPlot()">
+        Redraw plot
+      </button>
+    </div>
+    <div class="sets-container">
+      @for (dataPoint of data; track dataPoint) {
+        <div class="set">
+          <mat-checkbox [(ngModel)]="dataPoint.isSelected">{{dataPoint[dataNameKey]}}</mat-checkbox>
+        </div>
+      }
     </div>
   </div>
-</div>
+}

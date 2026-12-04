@@ -1,17 +1,23 @@
-<mat-card class="prediction-card" *ngIf="prediction">
-  <mat-card-content fxLayout="column">
-    <mat-card-subtitle>
-      {{prediction.name}}
-    </mat-card-subtitle>
-    <ncats-property-display [property]="{term: prediction.value.name, label: 'Name', internalLink: prediction.value.url}"></ncats-property-display>
-    <ncats-property-display *ngIf="prediction.value.alternateName" [property]="{term: prediction.value.alternateName, label: 'Alternate ID'}"></ncats-property-display>
-    <pharos-structure-view *ngIf="hasStructure(prediction)"
-                           [smiles]="prediction.value.hasRepresentation.value"
-                           [ligandName]="prediction.value.name">
-    </pharos-structure-view>
-    <ng-container *ngFor="let prop of identifiers(prediction)">
-      <ncats-property-display [property]="{term: prop.value, label: prop.name}"></ncats-property-display>
-    </ng-container>
-    <ncats-property-display [property]="{term: formatConfidence(prediction.confidence.value), label: prediction.confidence.alternateName}"></ncats-property-display>
-  </mat-card-content>
-</mat-card>
+@if (prediction) {
+  <mat-card class="prediction-card">
+    <mat-card-content fxLayout="column">
+      <mat-card-subtitle>
+        {{prediction.name}}
+      </mat-card-subtitle>
+      <ncats-property-display [property]="{term: prediction.value.name, label: 'Name', internalLink: prediction.value.url}"></ncats-property-display>
+      @if (prediction.value.alternateName) {
+        <ncats-property-display [property]="{term: prediction.value.alternateName, label: 'Alternate ID'}"></ncats-property-display>
+      }
+      @if (hasStructure(prediction)) {
+        <pharos-structure-view
+          [smiles]="prediction.value.hasRepresentation.value"
+          [ligandName]="prediction.value.name">
+        </pharos-structure-view>
+      }
+      @for (prop of identifiers(prediction); track prop) {
+        <ncats-property-display [property]="{term: prop.value, label: prop.name}"></ncats-property-display>
+      }
+      <ncats-property-display [property]="{term: formatConfidence(prediction.confidence.value), label: prediction.confidence.alternateName}"></ncats-property-display>
+    </mat-card-content>
+  </mat-card>
+}

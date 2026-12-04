@@ -11,13 +11,12 @@ import {
 import {AngularD3CloudModule} from 'angular-d3-cloud';
 
 @Component({
-  standalone: true,
-  imports: [
-    AngularD3CloudModule
-  ],
-  selector: 'pharos-word-cloud',
-  templateUrl: './word-cloud.component.html',
-  styleUrls: ['./word-cloud.component.scss']
+    imports: [
+        AngularD3CloudModule
+    ],
+    selector: 'pharos-word-cloud',
+    templateUrl: './word-cloud.component.html',
+    styleUrls: ['./word-cloud.component.scss']
 })
 export class WordCloudComponent implements OnInit, OnChanges, AfterViewInit {
   @ViewChild('wordcloudTooltip', {static: true}) tooltip: ElementRef;

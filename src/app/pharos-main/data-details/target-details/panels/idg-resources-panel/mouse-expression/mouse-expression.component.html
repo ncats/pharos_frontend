@@ -1,30 +1,36 @@
-<div class="content-container" *ngIf="mouseExpressions && mouseExpressions.length > 0">
-<div class="content-panel">
-  <pharos-anatomogram [species]="'mus_musculus'" [tissues]="this.tissues" [shadingMap]="this.shadingMap" [shadingKey]="this.shadingKey"
-                      [redrawAnatomogram]="this.redrawAnatomogram" [clickHandler]="this.tissueClicked.bind(this)"></pharos-anatomogram>
-</div>
-<div class="content-panel">
-  <div class="expression-card-list" #expression_card_list>
-    <div
-      *ngFor="let uberon of this.tissues">
-      <mat-expansion-panel [expanded]="this.clickedTissue === uberon">
-        <mat-expansion-panel-header
-          (mouseover)="this.setHover(uberon)"
-          (mouseleave)="this.setHover(null)">
-          <div class="panel-header">
-            <div class="">{{this.getExpressions(uberon)[0].tissue}}</div>
-            <div class="header-helptext" [ngClass]="{'hidden': !this.collapsed}" matTooltip="Number of experimental conditions showing expression for this tissue.">
-              {{this.expressionDataString(uberon)}}
-            </div>
+@if (mouseExpressions && mouseExpressions.length > 0) {
+  <div class="content-container">
+    <div class="content-panel">
+      <pharos-anatomogram [species]="'mus_musculus'" [tissues]="this.tissues" [shadingMap]="this.shadingMap" [shadingKey]="this.shadingKey"
+      [redrawAnatomogram]="this.redrawAnatomogram" [clickHandler]="this.tissueClicked.bind(this)"></pharos-anatomogram>
+    </div>
+    <div class="content-panel">
+      <div class="expression-card-list" #expression_card_list>
+        @for (uberon of this.tissues; track uberon) {
+          <div
+            >
+            <mat-expansion-panel [expanded]="this.clickedTissue === uberon">
+              <mat-expansion-panel-header
+                (mouseover)="this.setHover(uberon)"
+                (mouseleave)="this.setHover(null)">
+                <div class="panel-header">
+                  <div class="">{{this.getExpressions(uberon)[0].tissue}}</div>
+                  <div class="header-helptext" [ngClass]="{'hidden': !this.collapsed}" matTooltip="Number of experimental conditions showing expression for this tissue.">
+                    {{this.expressionDataString(uberon)}}
+                  </div>
+                </div>
+              </mat-expansion-panel-header>
+              <div class="expression-grid">
+                @for (expr of this.getExpressions(uberon); track expr) {
+                  <div>
+                    <pharos-data-resource-panel [dataResource]="expr"></pharos-data-resource-panel>
+                  </div>
+                }
+              </div>
+            </mat-expansion-panel>
           </div>
-        </mat-expansion-panel-header>
-        <div class="expression-grid">
-          <div *ngFor="let expr of this.getExpressions(uberon)">
-            <pharos-data-resource-panel [dataResource]="expr"></pharos-data-resource-panel>
-          </div>
-        </div>
-      </mat-expansion-panel>
+        }
+      </div>
     </div>
   </div>
-</div>
-</div>
+}

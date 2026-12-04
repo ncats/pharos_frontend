@@ -5,11 +5,10 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
 
 @Component({
-  standalone: true,
-  imports: [MatButtonModule, MatIcon],
-  selector: 'pharos-download-community-data-button',
-  templateUrl: './download-community-data-button.component.html',
-  styleUrls: ['./download-community-data-button.component.scss']
+    imports: [MatButtonModule, MatIcon],
+    selector: 'pharos-download-community-data-button',
+    templateUrl: './download-community-data-button.component.html',
+    styleUrls: ['./download-community-data-button.component.scss']
 })
 export class DownloadCommunityDataButtonComponent implements OnInit {
   @Input()

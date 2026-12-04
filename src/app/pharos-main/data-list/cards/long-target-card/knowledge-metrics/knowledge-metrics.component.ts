@@ -6,14 +6,13 @@ import {
 } from '../../../../../tools/generic-table/components/property-display/property-display.component';
 
 @Component({
-  standalone: true,
-  imports: [
-    MatCardSubtitle,
-    PropertyDisplayComponent
-  ],
-  selector: 'pharos-knowledge-metrics',
-  templateUrl: './knowledge-metrics.component.html',
-  styleUrls: ['../long-target-card.component.scss']
+    imports: [
+        MatCardSubtitle,
+        PropertyDisplayComponent
+    ],
+    selector: 'pharos-knowledge-metrics',
+    templateUrl: './knowledge-metrics.component.html',
+    styleUrls: ['../long-target-card.component.scss']
 })
 
 export class KnowledgeMetricsComponent extends GeneDetailsComponent implements OnInit {

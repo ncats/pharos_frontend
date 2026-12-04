@@ -6,23 +6,28 @@
     <mat-card id="load-card" >
       <mat-card-title>Load Chemical Structure</mat-card-title>
       <div fxLayout="row" fxLayout.lt-sm="column" fxLayoutAlign="start center">
-        <mat-form-field class="full-width-field" *ngIf="resolverService.resolverIsUp else resolverIsDown">
-          <input matInput placeholder="Input a Compound Name, SMILES, UNII, Chembl ID, etc."
-                 [formControl]="resolverCtrl" (change)="resolveCompound($event)">
-        </mat-form-field>
-        <ng-template #resolverIsDown>
+        @if (resolverService.resolverIsUp) {
+          <mat-form-field class="full-width-field">
+            <input matInput placeholder="Input a Compound Name, SMILES, UNII, Chembl ID, etc."
+              [formControl]="resolverCtrl" (change)="resolveCompound($event)">
+          </mat-form-field>
+        } @else {
           <mat-icon [color]="'accent'" class="help-icon">info</mat-icon>
           Error connecting to NCATSFind service. You can still input structures via the Sketcher, or the Query SMILES field.
-        </ng-template>
+        }
       </div>
-      <div class="resolver-results" *ngIf="resolverResults.hasOwnProperty('smiles')">
-        NCATSFind Results
-        <ul>
-          <li *ngFor="let item of this.resolverResults | keyvalue" [ngClass]="{bold: item.key === 'smilesParent'}">
-            {{item.key}}: {{item.value}}
-          </li>
-        </ul>
-      </div>
+      @if (resolverResults.hasOwnProperty('smiles')) {
+        <div class="resolver-results">
+          NCATSFind Results
+          <ul>
+            @for (item of this.resolverResults | keyvalue; track item) {
+              <li [ngClass]="{bold: item.key === 'smilesParent'}">
+                {{item.key}}: {{item.value}}
+              </li>
+            }
+          </ul>
+        </div>
+      }
     </mat-card>
     <div fxLayout="row" fxLayout.lt-sm="column" fxLayoutAlign="start center" class="sketcher-row" id="sketcher-row">
       <div fxFlex="100">
@@ -44,9 +49,9 @@
       <ng-container>
         <mat-card id="similar-structure-search">
           <mat-card-content class="linkContainer" fxLayout="column" fxLayoutAlign="space-around center">
-          <span class="mat-title">
-            Find Similar Structures
-          </span>
+            <span class="mat-title">
+              Find Similar Structures
+            </span>
             <div fxFlex="1"></div>
             <div class="toolImage">
               <img [src]="'./assets/affiliates/structure search.png'" width="100%" alt="Perform a structure based search for ligands"/>
@@ -64,43 +69,43 @@
               </mat-form-field>
             </div><div class="toolLinkButton">
             <div></div>
-              <button [disabled]="!smilesCtrl.value || (smilesCtrl.value.length === 0)"
-                      class="tool-button" mat-raised-button [color]="'primary'"
-                      (click)="searchLigands()">Search
-                <mat-icon>search</mat-icon>
-              </button>
-            </div>
-          </mat-card-content>
-        </mat-card>
-      </ng-container>
-      <ng-container>
-        <mat-card id="predicted-targets-search">
-          <mat-card-content class="linkContainer" fxLayout="column" fxLayoutAlign="space-around center">
+            <button [disabled]="!smilesCtrl.value || (smilesCtrl.value.length === 0)"
+              class="tool-button" mat-raised-button [color]="'primary'"
+              (click)="searchLigands()">Search
+              <mat-icon>search</mat-icon>
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </ng-container>
+    <ng-container>
+      <mat-card id="predicted-targets-search">
+        <mat-card-content class="linkContainer" fxLayout="column" fxLayoutAlign="space-around center">
           <span class="mat-title">
             Find Predicted Targets
           </span>
-            <div fxFlex="1"></div>
-            <div class="toolImage">
-              <img [src]="'./assets/affiliates/ncats-predictor.png'" width="100%" alt="Find targets predicted to interact with the query structure"/>
-            </div>
-            <div fxFlex="1"></div>
-            <div class="toolDescription">
-              Find targets predicted to have an activity against the query structure, based on a set of
-              Quantitative structure-activity relationship (QSAR) models. See
-              <a href="https://predictor.ncats.io/predictor/" target="_blank" rel="noopener noreferrer">NCATS Predictor</a> for details, or to download datasets and models.
-            </div>
-            <div fxFlex="1"></div>
-            <div class="toolLinkButton">
-              <div></div>
-              <button [disabled]="!smilesCtrl.value || (smilesCtrl.value.length === 0)"
-                      class="tool-button" mat-raised-button [color]="'primary'"
-                      (click)="searchTargets()">Search
-                <mat-icon>search</mat-icon>
-              </button>
-            </div>
-          </mat-card-content>
-        </mat-card>
-      </ng-container>
-    </div>
+          <div fxFlex="1"></div>
+          <div class="toolImage">
+            <img [src]="'./assets/affiliates/ncats-predictor.png'" width="100%" alt="Find targets predicted to interact with the query structure"/>
+          </div>
+          <div fxFlex="1"></div>
+          <div class="toolDescription">
+            Find targets predicted to have an activity against the query structure, based on a set of
+            Quantitative structure-activity relationship (QSAR) models. See
+            <a href="https://predictor.ncats.io/predictor/" target="_blank" rel="noopener noreferrer">NCATS Predictor</a> for details, or to download datasets and models.
+          </div>
+          <div fxFlex="1"></div>
+          <div class="toolLinkButton">
+            <div></div>
+            <button [disabled]="!smilesCtrl.value || (smilesCtrl.value.length === 0)"
+              class="tool-button" mat-raised-button [color]="'primary'"
+              (click)="searchTargets()">Search
+              <mat-icon>search</mat-icon>
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </ng-container>
   </div>
+</div>
 </div>

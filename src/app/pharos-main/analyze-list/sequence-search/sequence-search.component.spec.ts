@@ -11,8 +11,9 @@ import {PharosApiService} from '../../../pharos-services/pharos-api.service';
 import {AngularFireAuth} from '@angular/fire/compat/auth';
 import {AngularFirestore} from '@angular/fire/compat/firestore';
 import {FIRESTORESTUB} from '../../../../../test/firestore-stub';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import {ApolloTestingModule} from 'apollo-angular/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('SequenceAlignmentsComponent', () => {
   let component: SequenceSearchComponent;
@@ -20,20 +21,19 @@ describe('SequenceAlignmentsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        BrowserAnimationsModule,
-          HttpClientTestingModule,
-          ApolloTestingModule,
+    imports: [BrowserAnimationsModule,
+        ApolloTestingModule,
         RouterTestingModule,
-        AngularFireModule.initializeApp(COMMON_CONFIG)
-      ],
-      providers: [
+        AngularFireModule.initializeApp(COMMON_CONFIG)],
+    providers: [
         PharosApiService,
         AngularFireAuth,
-        {provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE},
-        { provide: AngularFirestore, useValue: FIRESTORESTUB }
-      ],
-    })
+        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE },
+        { provide: AngularFirestore, useValue: FIRESTORESTUB },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+})
     .compileComponents();
   });
 

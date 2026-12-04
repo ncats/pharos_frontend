@@ -1,5 +1,5 @@
 @use '@angular/material' as mat;
-@import '../../../../partials/ncats-theme';
+@use '../../../../partials/ncats-theme' as *;
 
   .radar-chart {
     overflow: visible;
@@ -19,7 +19,7 @@
   }
 
   .hovered {
-    fill: mat.get-color-from-palette($pharos-app-accent) !important;
+    fill: mat.m2-get-color-from-palette($pharos-app-accent) !important;
   }
 
 .content-row {

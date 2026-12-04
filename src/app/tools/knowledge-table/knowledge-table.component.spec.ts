@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { KnowledgeTableComponent } from './knowledge-table.component';
 import {ActivatedRoute} from '@angular/router';
@@ -8,7 +8,7 @@ describe('KnowledgeTableComponent', () => {
   let component: KnowledgeTableComponent;
   let fixture: ComponentFixture<KnowledgeTableComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       providers: [
         {provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE}

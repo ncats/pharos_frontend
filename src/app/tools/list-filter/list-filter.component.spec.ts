@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import * as test_data from '../../../../test/test-data-sources';
 import { ListFilterComponent } from './list-filter.component';
 import {Observable} from 'rxjs';
@@ -11,7 +11,7 @@ describe('ListFilterComponent', () => {
   let component: ListFilterComponent;
   let fixture: ComponentFixture<ListFilterComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [BrowserAnimationsModule]
     })

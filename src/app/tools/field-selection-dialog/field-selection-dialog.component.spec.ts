@@ -10,7 +10,8 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {RouterTestingModule} from '@angular/router/testing';
 import {MOCKACTIVATEDROUTE} from '../../../../test/mock-activate-route';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('FieldSelectionDialogComponent', () => {
   let component: FieldSelectionDialogComponent;
@@ -18,21 +19,19 @@ describe('FieldSelectionDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        ApolloTestingModule,
+    imports: [ApolloTestingModule,
         BrowserAnimationsModule,
         RouterTestingModule,
-        HttpClientTestingModule,
-        AngularFireModule.initializeApp(COMMON_CONFIG),
-      ],
-      providers:
-        [
-          AngularFireAuth,
-          {provide: AngularFirestore, useValue: FIRESTORESTUB},
-          {provide: MAT_DIALOG_DATA, useValue: {route: MOCKACTIVATEDROUTE}},
-          {provide: MatDialogRef, useValue: {}}
-          ]
-    })
+        AngularFireModule.initializeApp(COMMON_CONFIG)],
+    providers: [
+        AngularFireAuth,
+        { provide: AngularFirestore, useValue: FIRESTORESTUB },
+        { provide: MAT_DIALOG_DATA, useValue: { route: MOCKACTIVATEDROUTE } },
+        { provide: MatDialogRef, useValue: {} },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+})
       .compileComponents();
   });
 

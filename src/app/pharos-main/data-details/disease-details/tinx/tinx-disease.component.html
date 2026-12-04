@@ -1,34 +1,40 @@
-<ng-template #nodata>
-  <mat-card id={{field}}
-            class="section-card"
-            (pharosScrollspy)="active(field)"
-            #diseaseTINX>
-    <mat-card-content>
-      <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
-      No novelty measurements found
-    </mat-card-content>
-  </mat-card>
-</ng-template>
+
 <ng-template #headerrow>
   <pharos-component-header [description]="description" [field]="field" [headerText]="'Target Novelty (TIN-X)'"></pharos-component-header>
 </ng-template>
 <article>
-  <mat-card id={{field}}
-            class="section-card card-with-plot"
-            *ngIf="hasDOID(); else nodata"
-            (pharosScrollspy)="active(field)"
-            #diseaseTINX>
-    <mat-card-content>
-      <div *ngIf="loading" class = "loadingIcon" fxLayoutAlign="center center">
-        <img class="spinner rotating" alt="loading..."  src="./assets/images/pharos_spinner.svg">
-      </div>
-      <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
-      <mat-card-title>
-      </mat-card-title>
-      <div class="scatter-plot-holder" *ngIf="!hasTooMuchData(); else tooMuchData">
-        <pharos-scatter-plot [svgID]="'target-tinx-svg'" [data]="this.tinx" [options]="chartOptions"></pharos-scatter-plot>
-      </div>
-      <ng-template #tooMuchData><div><mat-card-subtitle>Too many associated targets</mat-card-subtitle></div></ng-template>
-    </mat-card-content>
-  </mat-card>
+  @if (hasDOID()) {
+    <mat-card id={{field}}
+      class="section-card card-with-plot"
+      (pharosScrollspy)="active(field)"
+      #diseaseTINX>
+      <mat-card-content>
+        @if (loading) {
+          <div class = "loadingIcon" fxLayoutAlign="center center">
+            <img class="spinner rotating" alt="loading..."  src="./assets/images/pharos_spinner.svg">
+          </div>
+        }
+        <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
+        <mat-card-title>
+        </mat-card-title>
+        @if (!hasTooMuchData()) {
+          <div class="scatter-plot-holder">
+            <pharos-scatter-plot [svgID]="'target-tinx-svg'" [data]="this.tinx" [options]="chartOptions"></pharos-scatter-plot>
+          </div>
+        } @else {
+          <div><mat-card-subtitle>Too many associated targets</mat-card-subtitle></div>
+        }
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <mat-card id={{field}}
+      class="section-card"
+      (pharosScrollspy)="active(field)"
+      #diseaseTINX>
+      <mat-card-content>
+        <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
+        No novelty measurements found
+      </mat-card-content>
+    </mat-card>
+  }
 </article>

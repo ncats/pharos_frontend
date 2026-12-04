@@ -9,11 +9,13 @@
               <mat-card-title class="mat-card-title">Use Cases</mat-card-title>
             </mat-card-header>
             <ul>
-              <li *ngFor="let usecase of usecases">{{usecase.title}}
-                <ul>
-                  <a [href]="'usecases/' + usecase.anchor">{{'usecases/' + usecase.anchor}}</a>
-                </ul>
-              </li>
+              @for (usecase of usecases; track usecase) {
+                <li>{{usecase.title}}
+                  <ul>
+                    <a [href]="'usecases/' + usecase.anchor">{{'usecases/' + usecase.anchor}}</a>
+                  </ul>
+                </li>
+              }
             </ul>
 
             <mat-card-header>

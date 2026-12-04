@@ -1,8 +1,9 @@
-import {DOCUMENT, isPlatformBrowser} from '@angular/common';
+import {isPlatformBrowser} from '@angular/common';
 import {
   AfterViewInit, Directive,
   ElementRef, EventEmitter, Inject,
-  NgZone, OnDestroy, Output, PLATFORM_ID
+  NgZone, OnDestroy, Output, PLATFORM_ID,
+  DOCUMENT
 } from '@angular/core';
 import {fromEvent, Subscription} from 'rxjs';
 import {debounceTime} from 'rxjs/operators';

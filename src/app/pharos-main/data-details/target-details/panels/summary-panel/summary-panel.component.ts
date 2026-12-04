@@ -17,7 +17,7 @@ import {GeneSummaryComponent} from '../gene-summary/gene-summary.component';
 import {RadarChartComponent} from '../../../../../tools/visualizations/radar-chart/radar-chart.component';
 import {KnowledgeTableComponent} from '../../../../../tools/knowledge-table/knowledge-table.component';
 import {MatIcon} from '@angular/material/icon';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {CommunityDataPanelComponent} from '../../../../../tools/community-data-panel/community-data-panel.component';
 
 
@@ -26,15 +26,14 @@ import {CommunityDataPanelComponent} from '../../../../../tools/community-data-p
  * also contains radar chart knowledge graph and knowledge table if available
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, ScrollspyDirective, ComponentHeaderComponent, MatCardModule, FlexLayoutModule, MatIcon,
-    PropertyDisplayComponent, MatTooltip, GeneSummaryComponent, RadarChartComponent, KnowledgeTableComponent,
-    CommunityDataPanelComponent],
-  selector: 'pharos-summary-panel',
-  templateUrl: './summary-panel.component.html',
-  styleUrls: ['./summary-panel.component.scss'],
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush
+    imports: [CommonModule, ScrollspyDirective, ComponentHeaderComponent, MatCardModule, FlexLayoutModule, MatIcon,
+        PropertyDisplayComponent, MatTooltip, GeneSummaryComponent, RadarChartComponent, KnowledgeTableComponent,
+        CommunityDataPanelComponent],
+    selector: 'pharos-summary-panel',
+    templateUrl: './summary-panel.component.html',
+    styleUrls: ['./summary-panel.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 
 /**

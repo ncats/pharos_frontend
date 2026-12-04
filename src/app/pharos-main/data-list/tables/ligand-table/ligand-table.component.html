@@ -1,20 +1,22 @@
 <section class="model-list">
-<div fxLayout="row" fxLayout.xs="column" fxLayoutGap="10px" fxLayoutAlign="space-around start" class="body-row ligand-table">
-  <div fxFlex="25">
-  </div>
-  <div fxFlex="65" fxFlexAlign="end">
-    <mat-paginator class="model-list-paginator"
-      [pageSize]= pageData.top
-      [pageIndex]="pageData.skip / pageData.top"
-      [length]= pageData.total
-      [pageSizeOptions]="[10, 20, 50, 100]"
-      [showFirstLastButtons]="true"
+  <div fxLayout="row" fxLayout.xs="column" fxLayoutGap="10px" fxLayoutAlign="space-around start" class="body-row ligand-table">
+    <div fxFlex="25">
+    </div>
+    <div fxFlex="65" fxFlexAlign="end">
+      <mat-paginator class="model-list-paginator"
+        [pageSize]= pageData.top
+        [pageIndex]="pageData.skip / pageData.top"
+        [length]= pageData.total
+        [pageSizeOptions]="[10, 20, 50, 100]"
+        [showFirstLastButtons]="true"
       (page)="changePage($event)"></mat-paginator>
+    </div>
   </div>
-</div>
-      <div class ="structure-grid model-list-table">
-        <div *ngFor="let ligand of ligands">
-          <pharos-ligand-card [ligand]="ligand" [internalLink]="true"></pharos-ligand-card>
+  <div class ="structure-grid model-list-table">
+    @for (ligand of ligands; track ligand) {
+      <div>
+        <pharos-ligand-card [ligand]="ligand" [internalLink]="true"></pharos-ligand-card>
       </div>
-      </div>
+    }
+  </div>
 </section>

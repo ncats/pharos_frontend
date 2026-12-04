@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { VirusDetailsComponent } from './virus-details.component';
 import {ViralInteractionDetails, VirusDetails} from '../../../../../../models/virus-interactions';
@@ -8,7 +8,7 @@ describe('VirusDetailsComponent', () => {
   let component: VirusDetailsComponent;
   let fixture: ComponentFixture<VirusDetailsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
           BrowserAnimationsModule

@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TargetDevelopmentArticleComponent } from './target-development-article.component';
 
@@ -6,7 +6,7 @@ describe('TargetDevelopmentArticleComponent', () => {
   let component: TargetDevelopmentArticleComponent;
   let fixture: ComponentFixture<TargetDevelopmentArticleComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({ })
     .compileComponents();
   }));

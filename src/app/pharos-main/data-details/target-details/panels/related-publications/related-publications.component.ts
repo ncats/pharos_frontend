@@ -21,13 +21,13 @@ import {ActivatedRoute} from '@angular/router';
 import {ScatterPlotComponent} from '../../../../../tools/visualizations/scatter-plot/scatter-plot.component';
 import {takeUntil} from 'rxjs/operators';
 import {TargetComponents} from '../../../../../models/target-components';
-import {CommonModule, isPlatformBrowser} from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {DynamicServicesService} from '../../../../../pharos-services/dynamic-services.service';
 import {FieldSelectionDialogComponent} from '../../../../../tools/field-selection-dialog/field-selection-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import {MatPaginator, PageEvent} from '@angular/material/paginator';
 import {MatCardModule} from '@angular/material/card';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {ComponentHeaderComponent} from '../../../../../tools/component-header/component-header.component';
 import {MatIcon} from '@angular/material/icon';
 import {PublicationCardComponent} from './publication-card/publication-card.component';
@@ -37,14 +37,13 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatTooltip} from '@angular/material/tooltip';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatCardModule, FlexLayoutModule, MatCardModule, ComponentHeaderComponent, MatIcon,
-    MatPaginator, PublicationCardComponent, ScrollspyDirective, TargetWordCloudComponent, MatButtonModule, MatTooltip],
-  selector: 'pharos-related-publications',
-  templateUrl: './related-publications.component.html',
-  styleUrls: ['./related-publications.component.scss'],
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush
+    imports: [CommonModule, MatCardModule, FlexLayoutModule, MatCardModule, ComponentHeaderComponent, MatIcon,
+        MatPaginator, PublicationCardComponent, ScrollspyDirective, TargetWordCloudComponent, MatButtonModule, MatTooltip],
+    selector: 'pharos-related-publications',
+    templateUrl: './related-publications.component.html',
+    styleUrls: ['./related-publications.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RelatedPublicationsComponent extends DynamicTablePanelComponent implements OnInit, OnDestroy {
 

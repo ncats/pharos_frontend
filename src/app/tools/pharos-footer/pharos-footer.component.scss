@@ -1,9 +1,9 @@
 @use '@angular/material' as mat;
-@import '../../../partials/ncats-theme';
+@use '../../../partials/ncats-theme' as *;
 
 .pharos-footer {
   color: white;
-  background-color: mat.get-color-from-palette($pharos-app-primary);
+  background-color: mat.m2-get-color-from-palette($pharos-app-primary);
   padding: 5vh 1vw 5vh 1vw;
   margin: 0!important;
   position: relative;

@@ -1,16 +1,21 @@
 import {
   Component,
   ElementRef,
+  EnvironmentInjector,
+  Inject,
   OnDestroy,
   OnInit,
+  PLATFORM_ID,
+  runInInjectionContext,
   QueryList,
   ViewChildren
 } from '@angular/core';
 import {AngularFirestore} from '@angular/fire/compat/firestore';
+import {isPlatformBrowser} from '@angular/common';
 import {Subscription} from 'rxjs';
-import {CommonModule} from '@angular/common';
+
 import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatDivider} from '@angular/material/divider';
 import {ReviewBannerService} from '../pharos-services/review-banner.service';
 
@@ -38,11 +43,10 @@ export interface Question {
  * page to display faqs section of pharos
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatAccordion, MatExpansionModule, FlexLayoutModule, MatDivider],
-  selector: 'pharos-faq-page',
-  templateUrl: './faq-page.component.html',
-  styleUrls: ['./faq-page.component.scss']
+    imports: [MatAccordion, MatExpansionModule, FlexLayoutModule, MatDivider],
+    selector: 'pharos-faq-page',
+    templateUrl: './faq-page.component.html',
+    styleUrls: ['./faq-page.component.scss']
 })
 
 export class FaqPageComponent implements OnInit, OnDestroy {
@@ -68,15 +72,20 @@ export class FaqPageComponent implements OnInit, OnDestroy {
    * @param {AngularFirestore} db
    */
   constructor(private db: AngularFirestore,
-              public bannerService: ReviewBannerService) {
+              public bannerService: ReviewBannerService,
+              @Inject(PLATFORM_ID) private platformID: object,
+              private injector: EnvironmentInjector) {
   }
 
   /**
    * retrieve questions from database, and watch for changes
    */
   ngOnInit() {
+    if (!isPlatformBrowser(this.platformID)) {
+      return;
+    }
     // @ts-ignore
-    this.dbSubscription = this.db.collection<Question>('faqs').valueChanges()
+    this.dbSubscription = runInInjectionContext(this.injector, () => this.db.collection<Question>('faqs').valueChanges())
       .subscribe(items => {
         // create and map questions by subject
         if (items && items.length) {

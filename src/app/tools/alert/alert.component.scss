@@ -1,5 +1,5 @@
 @use '@angular/material' as mat;
-@import './../../../partials/ncats-theme';
+@use './../../../partials/ncats-theme' as *;
 
 :host{
   display: flex;
@@ -36,7 +36,7 @@
 
 .alert-warning {
   color: black;
-  background-color: mat.get-color-from-palette($pharos-app-accent);
+  background-color: mat.m2-get-color-from-palette($pharos-app-accent);
 }
 
 .alert-danger {

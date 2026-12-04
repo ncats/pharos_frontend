@@ -3,7 +3,8 @@ import {RouterTestingModule} from '@angular/router/testing';
 import {ApolloTestingModule} from 'apollo-angular/testing'; import {COMMON_CONFIG} from '../../../../../test/test-config';
 
 import { SequenceAlignmentsComponent } from './sequence-alignments.component';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('SequenceAlignmentsComponent', () => {
   let component: SequenceAlignmentsComponent;
@@ -11,12 +12,10 @@ describe('SequenceAlignmentsComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [
-        ApolloTestingModule,
-        HttpClientTestingModule,
-        RouterTestingModule
-      ]
-    })
+    imports: [ApolloTestingModule,
+        RouterTestingModule],
+    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+})
     .compileComponents();
   });
 

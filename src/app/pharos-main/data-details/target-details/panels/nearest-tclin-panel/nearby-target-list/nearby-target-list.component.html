@@ -5,10 +5,12 @@
   [hidePageSize]="true"
   [showFirstLastButtons]=true
   (page)="paginate($event)"
-  #ppipaginator></mat-paginator>
+#ppipaginator></mat-paginator>
 
 <div class="target-ppi-grid">
-  <div *ngFor="let each of filteredList">
-    <pharos-target-card [target]="each.tClinTarget" [apiSources]="apiSources"></pharos-target-card>
-  </div>
+  @for (each of filteredList; track each) {
+    <div>
+      <pharos-target-card [target]="each.tClinTarget" [apiSources]="apiSources"></pharos-target-card>
+    </div>
+  }
 </div>

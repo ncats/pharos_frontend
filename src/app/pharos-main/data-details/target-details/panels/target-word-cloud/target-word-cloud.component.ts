@@ -1,7 +1,7 @@
 import {ChangeDetectorRef, Component, Inject, Input, OnInit, PLATFORM_ID} from '@angular/core';
 import {Target} from '../../../../../models/target';
 import {PharosApiService} from '../../../../../pharos-services/pharos-api.service';
-import {CommonModule, isPlatformBrowser} from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import {ActivatedRoute, NavigationEnd, Router} from '@angular/router';
 import {DynamicPanelComponent} from '../../../../../tools/dynamic-panel/dynamic-panel.component';
 import {DynamicServicesService} from '../../../../../pharos-services/dynamic-services.service';
@@ -10,14 +10,13 @@ import {BreakpointObserver} from '@angular/cdk/layout';
 import {MatCardModule} from '@angular/material/card';
 import {WordCloudComponent} from '../../../../../tools/visualizations/word-cloud/word-cloud.component';
 import {MatTooltip} from '@angular/material/tooltip';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 
 @Component({
-    standalone: true,
-    imports: [CommonModule, MatCardModule, WordCloudComponent, MatTooltip, FlexLayoutModule],
-  selector: 'pharos-target-word-cloud',
-  templateUrl: './target-word-cloud.component.html',
-  styleUrls: ['./target-word-cloud.component.scss']
+    imports: [MatCardModule, WordCloudComponent, MatTooltip, FlexLayoutModule],
+    selector: 'pharos-target-word-cloud',
+    templateUrl: './target-word-cloud.component.html',
+    styleUrls: ['./target-word-cloud.component.scss']
 })
 export class TargetWordCloudComponent extends DynamicPanelComponent implements OnInit {
   @Input() target: Target;

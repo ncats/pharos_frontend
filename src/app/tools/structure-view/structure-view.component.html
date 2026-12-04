@@ -1,9 +1,10 @@
 <div class="image-holder">
-  <div *ngIf= "url; else placeholder">
-<img [src]="url" [alt]="'Rendered image for ' + ligandName" class="ligand-image" [ngClass]="{roundCorners: rounded}">
-</div>
-<ng-template #placeholder>
-  <img [src] = "'assets/images/benzene.svg'"
-       alt = "no chemical structure image available" class="placeholder-thumb">
-</ng-template>
+  @if (url) {
+    <div>
+      <img [src]="url" [alt]="'Rendered image for ' + ligandName" class="ligand-image" [ngClass]="{roundCorners: rounded}">
+    </div>
+  } @else {
+    <img [src] = "'assets/images/benzene.svg'"
+      alt = "no chemical structure image available" class="placeholder-thumb">
+  }
 </div>

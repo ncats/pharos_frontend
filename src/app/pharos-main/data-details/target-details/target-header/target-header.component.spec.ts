@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TargetHeaderComponent } from './target-header.component';
 import {TESTTARGET, TESTTARGETPROPS} from '../../../../../../test/test-target';
@@ -12,7 +12,7 @@ describe('TargetHeaderComponent', () => {
   let component: TargetHeaderComponent;
   let fixture: ComponentFixture<TargetHeaderComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         MatDialogModule,

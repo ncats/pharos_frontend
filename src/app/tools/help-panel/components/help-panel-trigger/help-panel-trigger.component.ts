@@ -11,11 +11,10 @@ import {HelpPanelComponent} from '../../help-panel.component';
  * button to pass help panel toggle info
  */
 @Component({
-  standalone: true,
-  imports: [MatTooltip, MatButtonModule, MatIconModule, HelpPanelComponent],
-  selector: 'pharos-help-panel-trigger',
-  templateUrl: './help-panel-trigger.component.html',
-  styleUrls: ['./help-panel-trigger.component.scss']
+    imports: [MatTooltip, MatButtonModule, MatIconModule, HelpPanelComponent],
+    selector: 'pharos-help-panel-trigger',
+    templateUrl: './help-panel-trigger.component.html',
+    styleUrls: ['./help-panel-trigger.component.scss']
 })
 export class HelpPanelTriggerComponent {
   /**

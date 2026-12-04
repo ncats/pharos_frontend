@@ -7,19 +7,18 @@ import {Disease} from '../../../../models/disease';
 import {DynamicServicesService} from '../../../../pharos-services/dynamic-services.service';
 import {JsonldService} from '../../../../pharos-services/jsonld.service';
 import {MatDialog} from '@angular/material/dialog';
-import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatTooltip} from '@angular/material/tooltip';
 import {MatIcon} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import {ReviewBannerService} from '../../../../pharos-services/review-banner.service';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatTooltip, MatIcon, MatButtonModule],
-  selector: 'pharos-disease-header',
-  templateUrl: './disease-header.component.html',
-  styleUrls: ['./disease-header.component.scss']
+    imports: [FlexLayoutModule, MatTooltip, MatIcon, MatButtonModule],
+    selector: 'pharos-disease-header',
+    templateUrl: './disease-header.component.html',
+    styleUrls: ['./disease-header.component.scss']
 })
 export class DiseaseHeaderComponent extends DynamicPanelComponent implements OnInit {
   /**

@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {AaSequencePanelComponent} from './aa-sequence-panel.component';
 import {TESTTARGET, TESTTARGETPROPS} from '../../../../../../../test/test-target';
@@ -10,7 +10,7 @@ describe('AaSequencePanelComponent', () => {
   let component: AaSequencePanelComponent;
   let fixture: ComponentFixture<AaSequencePanelComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
           BrowserAnimationsModule,

@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PharosMainComponent } from './pharos-main.component';
 import {ActivatedRoute, RouterModule} from '@angular/router';
@@ -12,28 +12,28 @@ import {AngularFireAuth} from '@angular/fire/compat/auth';
 import {COMMON_CONFIG} from '../../../test/test-config';
 import {AngularFireModule} from '@angular/fire/compat';
 import {NavSectionsService} from '../tools/sidenav-panel/services/nav-sections.service';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('PharosMainComponent', () => {
   let component: PharosMainComponent;
   let fixture: ComponentFixture<PharosMainComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      providers: [
+    imports: [BrowserAnimationsModule,
+        RouterTestingModule,
+        ApolloTestingModule,
+        AngularFireModule.initializeApp(COMMON_CONFIG)],
+    providers: [
         NavSectionsService,
         AngularFireAuth,
         { provide: AngularFirestore, useValue: FIRESTORESTUB },
-        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE }
-      ],
-      imports: [
-        BrowserAnimationsModule,
-        RouterTestingModule,
-        HttpClientTestingModule,
-        ApolloTestingModule,
-        AngularFireModule.initializeApp(COMMON_CONFIG)
-      ]
-    })
+        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+})
     .compileComponents();
   }));
 

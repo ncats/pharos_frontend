@@ -1,9 +1,9 @@
 @use '@angular/material' as mat;
-@import '../../partials/ncats-theme';
+@use '../../partials/ncats-theme' as *;
 
 .dashboard-main-div {
   height:100vh;
-  background-color: mat.get-color-from-palette($pharos-app-primary);
+  background-color: mat.m2-get-color-from-palette($pharos-app-primary);
   background-repeat: no-repeat;
   background-size: cover;
 }
@@ -31,7 +31,7 @@
 }
 
 button.more-topics.mat-fab.mat-primary:hover {
-  background-color: mat.get-color-from-palette($pharos-app-accent);
+  background-color: mat.m2-get-color-from-palette($pharos-app-accent);
   color:black;
 }
 
@@ -44,7 +44,7 @@ button.more-topics.mat-fab.mat-primary:hover {
   padding-left: 3vw;
   padding-right: 3vw;
   border-radius: 50px;
-  border: 2px solid mat.get-color-from-palette($pharos-app-primary);
+  border: 2px solid mat.m2-get-color-from-palette($pharos-app-primary);
 }
 
 .toi-grid-list {
@@ -88,7 +88,7 @@ button.more-topics.mat-fab.mat-primary:hover {
 
 .scrolled-banner {
 background-color: whitesmoke;
-  color: mat.get-color-from-palette($pharos-app-primary);
+  color: mat.m2-get-color-from-palette($pharos-app-primary);
 
 }
 
@@ -113,7 +113,7 @@ background-color: whitesmoke;
   }
 
   button.more-topics.mat-fab.mat-primary {
-    background-color: mat.get-color-from-palette($pharos-app-accent);
+    background-color: mat.m2-get-color-from-palette($pharos-app-accent);
     color:black;
   }
 

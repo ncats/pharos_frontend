@@ -36,22 +36,21 @@ import {MatIconModule} from '@angular/material/icon';
  * also handles standard table operations, primarily with event emitters for the end user to react to
  */
 @Component({
-  standalone: true,
-  imports: [
-    CommonModule, MatTableModule, MatPaginatorModule, MatSortModule,
-    MatCheckboxModule, PortalModule, PropertyDisplayComponent, MatIconModule
-  ],
-  selector: 'pharos-generic-table',
-  templateUrl: './generic-table.component.html',
-  styleUrls: ['./generic-table.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  animations: [
-    trigger('detailExpand', [
-      state('collapsed', style({height: '0px', minHeight: '0', display: 'none'})),
-      state('expanded', style({height: '*'})),
-      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
-    ]),
-  ]
+    imports: [
+        CommonModule, MatTableModule, MatPaginatorModule, MatSortModule,
+        MatCheckboxModule, PortalModule, PropertyDisplayComponent, MatIconModule
+    ],
+    selector: 'pharos-generic-table',
+    templateUrl: './generic-table.component.html',
+    styleUrls: ['./generic-table.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    animations: [
+        trigger('detailExpand', [
+            state('collapsed', style({ height: '0px', minHeight: '0', display: 'none' })),
+            state('expanded', style({ height: '*' })),
+            transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+        ]),
+    ]
 })
 
 /**

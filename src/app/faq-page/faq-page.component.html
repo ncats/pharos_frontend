@@ -3,16 +3,20 @@
     <div fxFlex="65" fxFlex.lt-md="90" class="faq-wrapper">
       <div class="faq-header">FAQs</div>
       <mat-accordion [multi]="true">
-        <mat-expansion-panel *ngFor="let subject of subjects" class="subject-panel" [expanded]="true">
-          <mat-expansion-panel-header class="field-label">
-            {{subject}}
-          </mat-expansion-panel-header>
-          <div *ngFor="let question of questionsMap.get(subject)" class="question-holder">
-            <div [innerHTML]="question.question" class="faq-question"></div>
-            <div [innerHTML]="question.answer" class="faq-answer" #faqAnswer></div>
-            <mat-divider class="question-divider"></mat-divider>
-          </div>
-        </mat-expansion-panel>
+        @for (subject of subjects; track subject) {
+          <mat-expansion-panel class="subject-panel" [expanded]="true">
+            <mat-expansion-panel-header class="field-label">
+              {{subject}}
+            </mat-expansion-panel-header>
+            @for (question of questionsMap.get(subject); track question) {
+              <div class="question-holder">
+                <div [innerHTML]="question.question" class="faq-question"></div>
+                <div [innerHTML]="question.answer" class="faq-answer" #faqAnswer></div>
+                <mat-divider class="question-divider"></mat-divider>
+              </div>
+            }
+          </mat-expansion-panel>
+        }
       </mat-accordion>
     </div>
   </div>

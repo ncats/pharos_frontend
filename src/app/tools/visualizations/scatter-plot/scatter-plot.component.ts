@@ -14,7 +14,7 @@ import * as d3 from 'd3v7';
 import {ScatterOptions} from './models/scatter-options';
 import {BehaviorSubject, Subject} from 'rxjs';
 import {takeUntil} from 'rxjs/operators';
-import {CommonModule, isPlatformBrowser} from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import {PharosPoint} from '../../../models/pharos-point';
 import {CentralStorageService} from "../../../pharos-services/central-storage.service";
 import {partition} from "lodash";
@@ -24,17 +24,11 @@ import {MatTooltip} from '@angular/material/tooltip';
 import {MatIcon} from '@angular/material/icon';
 
 @Component({
-  standalone: true,
-  imports: [ CommonModule,
-    MatRadioButton,
-    MatButton,
-    MatTooltip,
-    MatIcon
-  ],
-  selector: 'pharos-scatter-plot',
-  templateUrl: './scatter-plot.component.html',
-  styleUrls: ['./scatter-plot.component.scss'],
-  encapsulation: ViewEncapsulation.None
+    imports: [MatRadioButton, MatButton, MatTooltip, MatIcon],
+    selector: 'pharos-scatter-plot',
+    templateUrl: './scatter-plot.component.html',
+    styleUrls: ['./scatter-plot.component.scss'],
+    encapsulation: ViewEncapsulation.None
 })
 export class ScatterPlotComponent implements OnInit, OnDestroy {
 

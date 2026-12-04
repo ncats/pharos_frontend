@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LongTargetCardComponent } from './long-target-card.component';
 
@@ -6,7 +6,7 @@ describe('LongTargetCardComponent', () => {
   let component: LongTargetCardComponent;
   let fixture: ComponentFixture<LongTargetCardComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({ })
         .compileComponents();
   }));

@@ -3,7 +3,7 @@
     <div class="panel-header">
       <div>{{virus.name}}</div>
       <div class="header-helptext" [ngClass]="{'hidden': !this.collapsed}"
-           matTooltip="Data sources for this disease. Click for details.">{{this.virusDetailsString()}}</div>
+      matTooltip="Data sources for this disease. Click for details.">{{this.virusDetailsString()}}</div>
     </div>
   </mat-expansion-panel-header>
   <div class="content" fxFlex="95">
@@ -11,38 +11,52 @@
       <mat-card-subtitle>Virus Details</mat-card-subtitle>
       <div class="virus-details">
         <ncats-property-display [property]="{label:'Virus type', term:virus.nucleic2}"></ncats-property-display>
-        <ncats-property-display *ngIf="virus.taxonomyID"
-                                [property]="{label:'Taxonomy ID', term:virus.taxonomyID}"></ncats-property-display>
-        <ncats-property-display *ngIf="virus.order"
-                                [property]="{label:'Order', term:virus.order}"></ncats-property-display>
-        <ncats-property-display *ngIf="virus.family"
-                                [property]="{label:'Family', term:virus.family}"></ncats-property-display>
-        <ncats-property-display *ngIf="virus.subfamily"
-                                [property]="{label:'Subfamily', term:virus.subfamily}"></ncats-property-display>
-        <ncats-property-display *ngIf="virus.genus"
-                                [property]="{label:'Genus', term:virus.genus}"></ncats-property-display>
-        <ncats-property-display *ngIf="virus.species"
-                                [property]="{label:'Species', term:virus.species}"></ncats-property-display>
+        @if (virus.taxonomyID) {
+          <ncats-property-display
+          [property]="{label:'Taxonomy ID', term:virus.taxonomyID}"></ncats-property-display>
+        }
+        @if (virus.order) {
+          <ncats-property-display
+          [property]="{label:'Order', term:virus.order}"></ncats-property-display>
+        }
+        @if (virus.family) {
+          <ncats-property-display
+          [property]="{label:'Family', term:virus.family}"></ncats-property-display>
+        }
+        @if (virus.subfamily) {
+          <ncats-property-display
+          [property]="{label:'Subfamily', term:virus.subfamily}"></ncats-property-display>
+        }
+        @if (virus.genus) {
+          <ncats-property-display
+          [property]="{label:'Genus', term:virus.genus}"></ncats-property-display>
+        }
+        @if (virus.species) {
+          <ncats-property-display
+          [property]="{label:'Species', term:virus.species}"></ncats-property-display>
+        }
       </div>
     </mat-card>
     <mat-card class="protein-panel">
       <mat-card-subtitle>Interacting Viral Proteins ({{virus.interactionDetails.length}})</mat-card-subtitle>
       <div class="protein-grid">
-        <ng-container *ngFor="let interaction of virus.interactionDetails">
+        @for (interaction of virus.interactionDetails; track interaction) {
           <div class="protein-details"
-          >
-          <!--               [ngClass]="{prediction: isPrediction(interaction)}"-->
+            >
+            <!--               [ngClass]="{prediction: isPrediction(interaction)}"-->
             <mat-card-subtitle>{{interaction.protein_name}}</mat-card-subtitle>
             <ncats-property-display
-              [property]="{term: interaction.protein_ncbi, label:'NCBI'}"></ncats-property-display>
+            [property]="{term: interaction.protein_ncbi, label:'NCBI'}"></ncats-property-display>
             <ncats-property-display
-              [property]="{term: interaction.finalLR.toFixed(2), label:'finalLR'}"></ncats-property-display>
-            <div *ngFor="let pdb of interaction.pdbIDs">
-              <ncats-property-display
+            [property]="{term: interaction.finalLR.toFixed(2), label:'finalLR'}"></ncats-property-display>
+            @for (pdb of interaction.pdbIDs; track pdb) {
+              <div>
+                <ncats-property-display
                 [property]="{term: pdb, label: 'PDB', externalLink: 'https://www.rcsb.org/structure/' + pdb}"></ncats-property-display>
-            </div>
+              </div>
+            }
           </div>
-        </ng-container>
+        }
       </div>
     </mat-card>
   </div>

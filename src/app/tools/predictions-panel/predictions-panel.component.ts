@@ -10,16 +10,15 @@ import {ScrollspyDirective} from '../sidenav-panel/directives/scrollspy.directiv
 import {CommonModule} from '@angular/common';
 
 @Component({
-  standalone: true,
-  imports: [
-      CommonModule,
-    MatCardModule,
-    ComponentHeaderComponent,
-    PredictionSetComponent, ScrollspyDirective
-  ],
-  selector: 'pharos-predictions-panel',
-  templateUrl: './predictions-panel.component.html',
-  styleUrls: ['./predictions-panel.component.scss']
+    imports: [
+        CommonModule,
+        MatCardModule,
+        ComponentHeaderComponent,
+        PredictionSetComponent, ScrollspyDirective
+    ],
+    selector: 'pharos-predictions-panel',
+    templateUrl: './predictions-panel.component.html',
+    styleUrls: ['./predictions-panel.component.scss']
 })
 export class PredictionsPanelComponent extends DynamicPanelComponent implements OnInit, OnChanges
 {

@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import {APP_BASE_HREF} from '@angular/common';
 import {RouterTestingModule} from '@angular/router/testing';
 import { FacetTableComponent } from './facet-table.component';
@@ -14,7 +14,8 @@ import {FIRESTORESTUB} from '../../../../../../test/firestore-stub';
 import {AngularFireModule} from '@angular/fire/compat';
 import {Apollo} from 'apollo-angular';
 import {TESTFACET} from '../../../../../../test/test-facet';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 
 
@@ -22,15 +23,12 @@ describe('FacetTableComponent', () => {
   let component: FacetTableComponent;
   let fixture: ComponentFixture<FacetTableComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        RouterTestingModule,
+    imports: [RouterTestingModule,
         BrowserAnimationsModule,
-        HttpClientTestingModule,
-        AngularFireModule.initializeApp(COMMON_CONFIG)
-      ],
-      providers: [
+        AngularFireModule.initializeApp(COMMON_CONFIG)],
+    providers: [
         PharosApiService,
         LoadingService,
         SelectedFacetService,
@@ -38,9 +36,11 @@ describe('FacetTableComponent', () => {
         AngularFireAuth,
         Apollo,
         { provide: AngularFirestore, useValue: FIRESTORESTUB },
-        {provide: APP_BASE_HREF, useValue: '/targets' }
-      ]
-    })
+        { provide: APP_BASE_HREF, useValue: '/targets' },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+})
     .compileComponents();
   }));
 

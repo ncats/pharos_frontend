@@ -3,9 +3,11 @@
     id="filter-representation"
     #filterRepresentation>
     <mat-card-content>
-      <div *ngIf="loading" class="loadingIcon" fxLayoutAlign="center center">
-        <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
-      </div>
+      @if (loading) {
+        <div class="loadingIcon" fxLayoutAlign="center center">
+          <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
+        </div>
+      }
       <pharos-component-header [description]="description" [tourType]="tourType" [headerText]="label"></pharos-component-header>
       <mat-card-subtitle>Instructions</mat-card-subtitle>
       <p>
@@ -17,61 +19,65 @@
         observing a given count of values is presented, as is as the p-value using Fisher's Exact test. Significance is
         determined according to the adjusted p-value, using the
         <a href="https://www.sciencedirect.com/science/article/abs/pii/S0378375899000415" target="_blank">
-          Benjamini-Hochberg procedure</a> to limit the False Discovery Rate to &alpha; = 0.05.</p>
+        Benjamini-Hochberg procedure</a> to limit the False Discovery Rate to &alpha; = 0.05.</p>
 
-      <mat-card-subtitle>Potential Use Cases</mat-card-subtitle>
+        <mat-card-subtitle>Potential Use Cases</mat-card-subtitle>
 
-      <ul>
-        <li>
-          For a list of interacting proteins to a target of interest (click 'Explore Interacting Targets' from a target
-          details page), what values for 'Associated Disease' are overrepresented in the list?
-        </li>
-        <li>
-          For a list of targets generated from your RNA-SEQ experiment, and uploaded to your profile as a custom target
-          list (see the tutorial 'Uploading a Custom Target List' for a walkthrough), what 'Reactome Pathways' are
-          overrepresented?
-        </li>
-        <li>
-          For a list of ligands that are structurally similar to a compound of interest (see the tutorial 'Searching by
-          Chemical Structure' for a walkthrough),
-          what Targets have activity against those ligands?
-        </li>
-      </ul>
+        <ul>
+          <li>
+            For a list of interacting proteins to a target of interest (click 'Explore Interacting Targets' from a target
+            details page), what values for 'Associated Disease' are overrepresented in the list?
+          </li>
+          <li>
+            For a list of targets generated from your RNA-SEQ experiment, and uploaded to your profile as a custom target
+            list (see the tutorial 'Uploading a Custom Target List' for a walkthrough), what 'Reactome Pathways' are
+            overrepresented?
+          </li>
+          <li>
+            For a list of ligands that are structurally similar to a compound of interest (see the tutorial 'Searching by
+            Chemical Structure' for a walkthrough),
+            what Targets have activity against those ligands?
+          </li>
+        </ul>
 
-      <div *ngIf="listIsFiltered; else noFiltering">
-        <div fxLayout="row" fxLayoutAlign="start stretch" class="enrichment-filter-select">
-          <mat-form-field class="facet-dropdown">
-            <mat-select [(value)]="this.selectedFacetName" (valueChange)="facetChanged($event)"
-                        placeholder="Select a filter" class="filterOption">
-              <mat-option *ngFor="let filterName of fullFacetList" [value]="filterName">
-                {{filterName}}
-              </mat-option>
-            </mat-select>
-          </mat-form-field>
-          <mat-checkbox [checked]="!filterEnrichment" (change)="filterEnrichment = !filterEnrichment">Show results for
-            values with less than {{enrichmentCutoff}} {{plural_model_name}}</mat-checkbox>
-        </div>
-        <div *ngIf="filterIsInUse(this.selectedFacetName); else filterTable">
-          <mat-card-subtitle>Note</mat-card-subtitle>
-          <p>The current list is being filtered by {{this.selectedFacetName}}. Select another filter to calculate filter
-            value enrichment.
-          </p>
-        </div>
-        <ng-template #filterTable>
-          <div class="content">
-            <pharos-generic-table [data]="this.filteredSelectedFacetProps" (sortChange)="changeSort($event)"
-                                  [fieldsConfig]="facetFields"></pharos-generic-table>
+        @if (listIsFiltered) {
+          <div>
+            <div fxLayout="row" fxLayoutAlign="start stretch" class="enrichment-filter-select">
+              <mat-form-field class="facet-dropdown">
+                <mat-select [(value)]="this.selectedFacetName" (valueChange)="facetChanged($event)"
+                  placeholder="Select a filter" class="filterOption">
+                  @for (filterName of fullFacetList; track filterName) {
+                    <mat-option [value]="filterName">
+                      {{filterName}}
+                    </mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+              <mat-checkbox [checked]="!filterEnrichment" (change)="filterEnrichment = !filterEnrichment">Show results for
+              values with less than {{enrichmentCutoff}} {{plural_model_name}}</mat-checkbox>
+            </div>
+            @if (filterIsInUse(this.selectedFacetName)) {
+              <div>
+                <mat-card-subtitle>Note</mat-card-subtitle>
+                <p>The current list is being filtered by {{this.selectedFacetName}}. Select another filter to calculate filter
+                  value enrichment.
+                </p>
+              </div>
+            } @else {
+              <div class="content">
+                <pharos-generic-table [data]="this.filteredSelectedFacetProps" (sortChange)="changeSort($event)"
+                [fieldsConfig]="facetFields"></pharos-generic-table>
+              </div>
+            }
           </div>
-        </ng-template>
-      </div>
-      <ng-template #noFiltering>
-        <mat-card-subtitle>Note</mat-card-subtitle>
-        <p>You are viewing the full list. Filter value representation is done by comparing a filtered list to the full
-          list.
-          Select some filter options, or generate a list based on an associated target, disease, or ligand, etc. to see
-          which
+        } @else {
+          <mat-card-subtitle>Note</mat-card-subtitle>
+          <p>You are viewing the full list. Filter value representation is done by comparing a filtered list to the full
+            list.
+            Select some filter options, or generate a list based on an associated target, disease, or ligand, etc. to see
+            which
           filter values are over-represented in the list.</p>
-      </ng-template>
-    </mat-card-content>
-  </mat-card>
-</article>
+        }
+      </mat-card-content>
+    </mat-card>
+  </article>

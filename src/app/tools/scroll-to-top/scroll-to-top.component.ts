@@ -1,5 +1,5 @@
-import {Component, HostListener, Inject} from '@angular/core';
-import {CommonModule, DOCUMENT} from '@angular/common';
+import {Component, HostListener, Inject, DOCUMENT} from '@angular/core';
+import {CommonModule} from '@angular/common';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 
@@ -8,11 +8,10 @@ import {MatIconModule} from '@angular/material/icon';
  * to the top of the page
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatButtonModule, MatIconModule],
-  selector: 'pharos-scroll-to-top',
-  templateUrl: './scroll-to-top.component.html',
-  styleUrls: ['./scroll-to-top.component.css']
+    imports: [CommonModule, MatButtonModule, MatIconModule],
+    selector: 'pharos-scroll-to-top',
+    templateUrl: './scroll-to-top.component.html',
+    styleUrls: ['./scroll-to-top.component.css']
 })
 export class ScrollToTopComponent {
   /**

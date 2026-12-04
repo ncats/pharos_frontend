@@ -29,14 +29,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
-import {
-  CanColor,
-  CanDisable,
-  HasTabIndex,
-  mixinColor,
-  mixinDisabled,
-  mixinTabIndex, ThemePalette,
-} from '@angular/material/core';
+import {ThemePalette} from '@angular/material/core';
 import {ANIMATION_MODULE_TYPE} from '@angular/platform-browser/animations';
 import {Subscription} from 'rxjs';
 import {CommonModule} from '@angular/common';
@@ -83,62 +76,57 @@ export class RangeSliderComponentBase {
   }
 }
 
-export const _RangeSliderComponentMixinBase:
-  typeof RangeSliderComponentBase =
-  mixinTabIndex(mixinColor(mixinDisabled(RangeSliderComponentBase), 'accent'));
-
 /**
  * Allows users to select from a range of values by moving the slider thumb. It is similar in
  * behavior to the native `<input type="range">` element.
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule],
-  selector: 'range-slider',
-  exportAs: 'rangeSlider',
-  providers: [MAT_SLIDER_VALUE_ACCESSOR],
-  host: {
-    '(focus)': '_onFocus()',
-    '(blur)': '_onBlur()',
-    '(click)': '_onClick($event)',
-    '(keydown)': '_onKeydown($event)',
-    '(keyup)': '_onKeyup()',
-    '(mouseenter)': '_onMouseenter()',
-    '(mousedown)': '_onMouseDown($event)',
-    '(slide)': '_onSlide($event)',
-    '(slidestart)': '_onSlideStart($event)',
-    '(slideend)': '_onSlideEnd()',
-    'class': 'mat-slider',
-    'role': 'slider',
-    '[tabIndex]': 'tabIndex',
-    '[attr.aria-disabled]': 'disabled',
-    '[attr.aria-valuemax]': 'max',
-    '[attr.aria-valuemin]': 'min',
-    '[attr.aria-valuenow]': 'value',
-    '[attr.aria-orientation]': 'vertical ? "vertical" : "horizontal"',
-    '[class.mat-slider-disabled]': 'disabled',
-    '[class.mat-slider-has-ticks]': 'tickInterval',
-    '[class.mat-slider-horizontal]': '!vertical',
-    '[class.mat-slider-axis-inverted]': '_invertAxis',
-    '[class.mat-slider-sliding]': '_isSliding',
-    '[class.mat-slider-thumb-label-showing]': 'thumbLabel',
-    '[class.mat-slider-vertical]': 'vertical',
-    '[class.mat-slider-min-value]': '_isMinValue',
-    '[class.mat-range-slider]': 'isRangeSlider()',
-    '[class.mat-slider-hide-last-tick]': 'disabled || _isMinValue && _thumbGap && _invertAxis',
-    // '[class._mat-animation-noopable]': '_animationMode === "NoopAnimations"',
-  },
-  templateUrl: './range-slider.component.html',
-  styleUrls: ['./range-slider.component.scss'],
-  inputs: ['disabled', 'color', 'tabIndex'],
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CommonModule],
+    selector: 'range-slider',
+    exportAs: 'rangeSlider',
+    providers: [MAT_SLIDER_VALUE_ACCESSOR],
+    host: {
+        '(focus)': '_onFocus()',
+        '(blur)': '_onBlur()',
+        '(click)': '_onClick($event)',
+        '(keydown)': '_onKeydown($event)',
+        '(keyup)': '_onKeyup()',
+        '(mouseenter)': '_onMouseenter()',
+        '(mousedown)': '_onMouseDown($event)',
+        '(slide)': '_onSlide($event)',
+        '(slidestart)': '_onSlideStart($event)',
+        '(slideend)': '_onSlideEnd()',
+        'class': 'mat-slider',
+        'role': 'slider',
+        '[tabIndex]': 'tabIndex',
+        '[attr.aria-disabled]': 'disabled',
+        '[attr.aria-valuemax]': 'max',
+        '[attr.aria-valuemin]': 'min',
+        '[attr.aria-valuenow]': 'value',
+        '[attr.aria-orientation]': 'vertical ? "vertical" : "horizontal"',
+        '[class.mat-slider-disabled]': 'disabled',
+        '[class.mat-slider-has-ticks]': 'tickInterval',
+        '[class.mat-slider-horizontal]': '!vertical',
+        '[class.mat-slider-axis-inverted]': '_invertAxis',
+        '[class.mat-slider-sliding]': '_isSliding',
+        '[class.mat-slider-thumb-label-showing]': 'thumbLabel',
+        '[class.mat-slider-vertical]': 'vertical',
+        '[class.mat-slider-min-value]': '_isMinValue',
+        '[class.mat-range-slider]': 'isRangeSlider()',
+        '[class.mat-slider-hide-last-tick]': 'disabled || _isMinValue && _thumbGap && _invertAxis',
+        // '[class._mat-animation-noopable]': '_animationMode === "NoopAnimations"',
+    },
+    templateUrl: './range-slider.component.html',
+    styleUrls: ['./range-slider.component.scss'],
+    inputs: ['disabled', 'color', 'tabIndex'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 
-export class RangeSliderComponent extends _RangeSliderComponentMixinBase
-  implements ControlValueAccessor, OnDestroy, CanDisable, CanColor, OnInit, HasTabIndex {
+export class RangeSliderComponent extends RangeSliderComponentBase
+  implements ControlValueAccessor, OnDestroy, OnInit {
 
-  color: ThemePalette;
+  color: ThemePalette = 'accent';
   defaultColor: ThemePalette;
   disabled = false;
   tabIndex: number;

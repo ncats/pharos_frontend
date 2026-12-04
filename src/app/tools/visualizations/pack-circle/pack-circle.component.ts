@@ -13,17 +13,16 @@ import * as d3 from 'd3v7';
 import {ExpressionInfoService} from '../../../pharos-services/expression-info.service';
 import {CentralStorageService} from '../../../pharos-services/central-storage.service';
 import {MatCardModule} from '@angular/material/card';
-import {FlexLayoutModule} from '@angular/flex-layout';
-import {CommonModule} from '@angular/common';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
+
 import {partition} from 'lodash';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatCardModule, FlexLayoutModule],
-  selector: 'pharos-pack-circle',
-  templateUrl: './pack-circle.component.html',
-  styleUrls: ['./pack-circle.component.scss'],
-  encapsulation: ViewEncapsulation.None
+    imports: [MatCardModule, FlexLayoutModule],
+    selector: 'pharos-pack-circle',
+    templateUrl: './pack-circle.component.html',
+    styleUrls: ['./pack-circle.component.scss'],
+    encapsulation: ViewEncapsulation.None
 })
 export class PackCircleComponent implements OnInit, OnDestroy, OnChanges {
 

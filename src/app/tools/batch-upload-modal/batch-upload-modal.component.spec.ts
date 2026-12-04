@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {BatchUploadModalComponent} from './batch-upload-modal.component';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
@@ -11,28 +11,28 @@ import {MOCKACTIVATEDROUTE} from '../../../../test/mock-activate-route';
 import {AngularFirestore} from '@angular/fire/compat/firestore';
 import {FIRESTORESTUB} from '../../../../test/firestore-stub';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('BatchUploadModalComponent', () => {
   let component: BatchUploadModalComponent;
   let fixture: ComponentFixture<BatchUploadModalComponent>;
   const matDialogRefStub = {};
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        BrowserAnimationsModule,
-        HttpClientTestingModule,
-        AngularFireModule.initializeApp(COMMON_CONFIG)
-      ],
-      providers: [
+    imports: [BrowserAnimationsModule,
+        AngularFireModule.initializeApp(COMMON_CONFIG)],
+    providers: [
         PharosApiService,
         AngularFireAuth,
-        {provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE},
-        {provide: AngularFirestore, useValue: FIRESTORESTUB},
-        {provide: MAT_DIALOG_DATA, useValue: {models: 'Targets'}},
-        {provide: MatDialogRef, useValue: matDialogRefStub},
-      ]
-    })
+        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE },
+        { provide: AngularFirestore, useValue: FIRESTORESTUB },
+        { provide: MAT_DIALOG_DATA, useValue: { models: 'Targets' } },
+        { provide: MatDialogRef, useValue: matDialogRefStub },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting(),
+    ]
+})
       .compileComponents();
   }));
 

@@ -7,7 +7,7 @@ import {AngularFireModule} from '@angular/fire/compat';
 import {COMMON_CONFIG} from '../../../../../test/test-config';
 import {ApolloTestingModule} from 'apollo-angular/testing';
 import {RouterTestingModule} from '@angular/router/testing';
-import {HttpClientModule} from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import {PharosApiService} from '../../../pharos-services/pharos-api.service';
 import {LoadingService} from '../../../pharos-services/loading.service';
 import {SelectedFacetService} from '../../../pharos-main/data-list/filter-panel/selected-facet.service';
@@ -22,21 +22,21 @@ describe('HeatMapComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        AngularFireModule.initializeApp(COMMON_CONFIG),
+    imports: [AngularFireModule.initializeApp(COMMON_CONFIG),
         ApolloTestingModule,
         BrowserAnimationsModule,
-        RouterTestingModule,
-        HttpClientModule],
-      providers: [
+        RouterTestingModule],
+    providers: [
         DynamicServicesService,
         PharosApiService,
         LoadingService,
         SelectedFacetService,
         SuggestApiService,
         AngularFireAuth,
-        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE }
-    ]})
+        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE },
+        provideHttpClient(withInterceptorsFromDi())
+    ]
+})
     .compileComponents();
   });
 

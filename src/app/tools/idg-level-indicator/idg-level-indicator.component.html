@@ -1,4 +1,5 @@
-<span *ngIf="!disabled; else disabledIcon" class = "tdl mat-title" [ngClass] = level?.toLowerCase()>{{level}}</span>
-<ng-template #disabledIcon>
+@if (!disabled) {
+  <span class = "tdl mat-title" [ngClass] = level?.toLowerCase()>{{level}}</span>
+} @else {
   <span class = "tdl mat-title disabled-icon">{{level}}</span>
-</ng-template>
+}

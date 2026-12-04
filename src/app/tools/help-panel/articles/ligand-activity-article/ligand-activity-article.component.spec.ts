@@ -1,11 +1,11 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { LigandActivityArticleComponent } from './ligand-activity-article.component';
 
 describe('LigandActivityArticleComponent', () => {
   let component: LigandActivityArticleComponent;
   let fixture: ComponentFixture<LigandActivityArticleComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({ })
     .compileComponents();
   }));

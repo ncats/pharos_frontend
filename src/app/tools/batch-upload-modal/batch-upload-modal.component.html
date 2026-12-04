@@ -7,48 +7,57 @@
       <mat-icon>close</mat-icon>
     </button>
   </div>
-  <div *ngIf="models === 'Ligands'">
-    <div class="note" *ngIf="resolverService.resolverIsUp; else resolverIsDown">
-      <mat-icon [color]="'primary'" class="help-icon">info</mat-icon>
-      Ligands are resolved through NCATSFind, which can resolve inputs in many formats,
-      including SMILES, common name, CAS Number, ChEMBL etc.
+  @if (models === 'Ligands') {
+    <div>
+      @if (resolverService.resolverIsUp) {
+        <div class="note">
+          <mat-icon [color]="'primary'" class="help-icon">info</mat-icon>
+          Ligands are resolved through NCATSFind, which can resolve inputs in many formats,
+          including SMILES, common name, CAS Number, ChEMBL etc.
+        </div>
+      } @else {
+        <div class="note">
+          <mat-icon [color]="'accent'" class="help-icon">info</mat-icon>
+          Error connecting to NCATSFind service. If you need your list to be resolved, please try again later. Without
+          resolving your input, the lists can still work with drug name, ChEMBL ID, PubChem ID, or UNII.
+        </div>
+      }
     </div>
-    <ng-template #resolverIsDown>
-      <div class="note">
-        <mat-icon [color]="'accent'" class="help-icon">info</mat-icon>
-        Error connecting to NCATSFind service. If you need your list to be resolved, please try again later. Without
-        resolving your input, the lists can still work with drug name, ChEMBL ID, PubChem ID, or UNII.
+  }
+  @if (nameable === true) {
+    <div fxLayout="row" fxLayoutAlign="space-around center">
+      <div fxFlex="90">
+        <mat-form-field class="full-width">
+          <input matInput
+            [formControl]=collectionNameCtrl
+            [required]="nameable"
+            placeholder="Name this collection to save it to your profile"/>
+          @if (collectionNameCtrl.touched && collectionNameCtrl.hasError('required')) {
+            <mat-error>
+              required*
+            </mat-error>
+          }
+        </mat-form-field>
       </div>
-    </ng-template>
-  </div>
-  <div fxLayout="row" fxLayoutAlign="space-around center" *ngIf="nameable === true">
-    <div fxFlex="90">
-      <mat-form-field class="full-width">
-        <input matInput
-               [formControl]=collectionNameCtrl
-               [required]="nameable"
-               placeholder="Name this collection to save it to your profile"/>
-        <mat-error *ngIf="collectionNameCtrl.touched && collectionNameCtrl.hasError('required')">
-          required*
-        </mat-error>
-      </mat-form-field>
     </div>
-  </div>
+  }
   <div mat-dialog-content class="upload-form-content">
     <div fxLayout="row" fxLayoutAlign="space-around center">
       <div fxFlex="90">
         <mat-form-field class="full-width">
           <div class="upload-targets-field">
-        <textarea
-          cdkTextareaAutosize
-          matInput
-          [required]="true"
-          [formControl]=targetListCtrl
-          [rows]="10"
-          [placeholder]="'Enter your list of ' + models.toLowerCase() + ' separated by commas or newlines'"></textarea>
-            <mat-error *ngIf="targetListCtrl.touched && targetListCtrl.hasError('required')">
-              required*
-            </mat-error>
+            <textarea
+              cdkTextareaAutosize
+              matInput
+              [required]="true"
+              [formControl]=targetListCtrl
+              [rows]="10"
+            [placeholder]="'Enter your list of ' + models.toLowerCase() + ' separated by commas or newlines'"></textarea>
+            @if (targetListCtrl.touched && targetListCtrl.hasError('required')) {
+              <mat-error>
+                required*
+              </mat-error>
+            }
           </div>
         </mat-form-field>
       </div>
@@ -61,15 +70,15 @@
           cdkTextareaAutosize
           matInput
           [formControl]=descriptionCtrl
-          placeholder="Enter a description of this list. (optional)"></textarea>
+        placeholder="Enter a description of this list. (optional)"></textarea>
       </mat-form-field>
     </div>
   </div>
   <div mat-dialog-actions [dir]="'rtl'">
     <button mat-flat-button
-            [color]="'primary'"
-            [disabled]="(nameable && collectionNameCtrl.hasError('required')) || targetListCtrl.hasError('required')"
-            (click)="submitList()">Submit
+      [color]="'primary'"
+      [disabled]="(nameable && collectionNameCtrl.hasError('required')) || targetListCtrl.hasError('required')"
+      (click)="submitList()">Submit
     </button>
     <button mat-flat-button (click)="cancel()">Cancel</button>
   </div>

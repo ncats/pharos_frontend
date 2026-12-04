@@ -1,5 +1,5 @@
 @use '@angular/material' as mat;
-@import '../../partials/ncats-theme';
+@use '../../partials/ncats-theme' as *;
 
 .search-content {
   display: flex;
@@ -17,7 +17,7 @@
 }
 
 .active {
-  border-left: 8px solid mat.get-color-from-palette($pharos-app-primary);
+  border-left: 8px solid mat.m2-get-color-from-palette($pharos-app-primary);
 }
 
 .header-row {

@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 import {TinxDiseaseComponent} from './tinx-disease.component';
 import {ActivatedRoute} from '@angular/router';
 import {MOCKACTIVATEDROUTE} from '../../../../../../test/mock-activate-route';
@@ -7,31 +7,31 @@ import {TESTDISEASE} from '../../../../../../test/test-disease';
 import {PharosApiService} from '../../../../pharos-services/pharos-api.service';
 import {AngularFireModule} from '@angular/fire/compat';
 import {COMMON_CONFIG} from '../../../../../../test/test-config';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import {Apollo} from 'apollo-angular';
 import {AngularFireAuth} from '@angular/fire/compat/auth';
 import {AngularFirestore} from '@angular/fire/compat/firestore';
 import {FIRESTORESTUB} from '../../../../../../test/firestore-stub';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('TinxDiseaseComponent', () => {
   let component: TinxDiseaseComponent;
   let fixture: ComponentFixture<TinxDiseaseComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        HttpClientTestingModule,
-        RouterTestingModule,
-        AngularFireModule.initializeApp(COMMON_CONFIG)
-      ],
-      providers: [
+    imports: [RouterTestingModule,
+        AngularFireModule.initializeApp(COMMON_CONFIG)],
+    providers: [
         AngularFireAuth,
         { provide: AngularFirestore, useValue: FIRESTORESTUB },
         PharosApiService,
         Apollo,
-        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE }
-        ]
-    })
+        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+})
       .compileComponents();
   }));
 

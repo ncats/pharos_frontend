@@ -10,7 +10,7 @@ import {FeatureTrackingService} from '../../../pharos-services/feature-tracking.
 import {TourType} from '../../../models/tour-type';
 import {MatDialog} from '@angular/material/dialog';
 import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatCardModule} from '@angular/material/card';
 import {ComponentHeaderComponent} from '../../../tools/component-header/component-header.component';
 import {MatButtonModule} from '@angular/material/button';
@@ -18,12 +18,11 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatTooltip} from '@angular/material/tooltip';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatCardModule, ComponentHeaderComponent, MatButtonModule,
-    MatIconModule, MatTooltip, HeatMapComponent],
-  selector: 'pharos-cross-list-heatmap',
-  templateUrl: './cross-list-heatmap.component.html',
-  styleUrls: ['./cross-list-heatmap.component.scss']
+    imports: [CommonModule, FlexLayoutModule, MatCardModule, ComponentHeaderComponent, MatButtonModule,
+        MatIconModule, MatTooltip, HeatMapComponent],
+    selector: 'pharos-cross-list-heatmap',
+    templateUrl: './cross-list-heatmap.component.html',
+    styleUrls: ['./cross-list-heatmap.component.scss']
 })
 export class CrossListHeatmapComponent extends DynamicPanelComponent implements OnInit {
 

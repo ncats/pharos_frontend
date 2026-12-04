@@ -1,7 +1,7 @@
 @use '@angular/material' as mat;
 @use '@angular/cdk' as cdk;
 @use 'sass:math';
-@import '../../../partials/ncats-theme';
+@use '../../../partials/ncats-theme' as *;
 // Custom Theming for Angular Material
 // For more information: https://material.angular.io/guide/theming
 
@@ -13,7 +13,7 @@
   }
 
   .mat-slider-thumb-label-text {
-    color: mat.get-color-from-palette($palette, default-contrast);
+    color: mat.m2-get-color-from-palette($palette, default-contrast);
   }
 }
 
@@ -24,14 +24,14 @@
   $background: #265668;
   $foreground: map-get($theme, foreground);
 
-  $mat-slider-off-color: mat.get-color-from-palette($foreground, slider-off);
-  $mat-slider-off-focused-color: mat.get-color-from-palette($foreground, slider-off-active);
-  $mat-slider-disabled-color: mat.get-color-from-palette($foreground, slider-off);
-  $mat-slider-labeled-min-value-thumb-color: mat.get-color-from-palette($foreground, slider-min);
-  $mat-slider-labeled-min-value-thumb-label-color: mat.get-color-from-palette($foreground, slider-off);
-  $mat-slider-focus-ring-color: mat.get-color-from-palette($accent, default, 0.2);
-  $mat-slider-focus-ring-min-value-color: mat.get-color-from-palette($foreground, base, 0.12);
-  $mat-slider-tick-color: mat.get-color-from-palette($foreground, base, 0.7);
+  $mat-slider-off-color: mat.m2-get-color-from-palette($foreground, slider-off);
+  $mat-slider-off-focused-color: mat.m2-get-color-from-palette($foreground, slider-off-active);
+  $mat-slider-disabled-color: mat.m2-get-color-from-palette($foreground, slider-off);
+  $mat-slider-labeled-min-value-thumb-color: mat.m2-get-color-from-palette($foreground, slider-min);
+  $mat-slider-labeled-min-value-thumb-label-color: mat.m2-get-color-from-palette($foreground, slider-off);
+  $mat-slider-focus-ring-color: mat.m2-get-color-from-palette($accent, default, 0.2);
+  $mat-slider-focus-ring-min-value-color: mat.m2-get-color-from-palette($foreground, base, 0.12);
+  $mat-slider-tick-color: mat.m2-get-color-from-palette($foreground, base, 0.7);
   $mat-slider-tick-size: 2px;
 
   .mat-slider-track-background {
@@ -135,9 +135,9 @@
 @mixin mat-slider-typography($config) {
   .mat-slider-thumb-label-text {
     font: {
-      family: mat.font-family($config);
-      size: mat.font-size($config, caption);
-      weight: mat.font-weight($config, body-2);
+      family: mat.m2-font-family($config);
+      size: mat.m2-font-size($config, caption);
+      weight: mat.m2-font-weight($config, body-2);
     }
   }
 }
@@ -662,7 +662,7 @@ $mat-slider-focus-ring-size: 30px !default;
 }
 
 .pink {
-  background-color: mat.get-color-from-palette($pharos-app-primary) !important;
+  background-color: mat.m2-get-color-from-palette($pharos-app-primary) !important;
 }
 
 .show {

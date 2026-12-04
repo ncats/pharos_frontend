@@ -1,7 +1,7 @@
 
 // Import your custom theme
 @use '@angular/material' as mat;
-@import '../../../../../partials/ncats-theme';
+@use '../../../../../partials/ncats-theme' as *;
 
 .sticky {
   z-index: 666;
@@ -16,7 +16,7 @@
 .disease-header {
   background-color: #f7f7f7;
   width: 100vw;
-  border-bottom: mat.get-color-from-palette($pharos-app-primary) 6px solid;
+  border-bottom: mat.m2-get-color-from-palette($pharos-app-primary) 6px solid;
 }
 
 .pharos-title {

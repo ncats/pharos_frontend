@@ -6,18 +6,14 @@ import {
   PropertyDisplayComponent
 } from '../../../../../../tools/generic-table/components/property-display/property-display.component';
 import {MatCardSubtitle} from '@angular/material/card';
-import {CommonModule} from '@angular/common';
+
 import {DiseaseAssociationComponent} from '../disease-association/disease-association.component';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule,
-    PropertyDisplayComponent,
-    MatCardSubtitle, DiseaseAssociationComponent
-  ],
-  selector: 'pharos-disease-association-grid',
-  templateUrl: './disease-association-grid.component.html',
-  styleUrls: ['./disease-association-grid.component.scss']
+    imports: [PropertyDisplayComponent, MatCardSubtitle, DiseaseAssociationComponent],
+    selector: 'pharos-disease-association-grid',
+    templateUrl: './disease-association-grid.component.html',
+    styleUrls: ['./disease-association-grid.component.scss']
 })
 export class DiseaseAssociationGridComponent implements OnInit, OnDestroy {
 

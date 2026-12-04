@@ -1,15 +1,21 @@
 <div class="association-grid">
-  <div *ngIf="this.drugs.length > 0">
-    <mat-card-subtitle>{{this.drugType}}</mat-card-subtitle>
-    <ul>
-      <li *ngFor="let assoc of this.drugs">
-        <ncats-property-display
-          [property]="{label:'Drug' ,term:assoc.drug, internalLink:'/ligands/' + assoc.drug, tooltip:'Navigate to drug details'}"
-          [showLabel]="false"></ncats-property-display>
-      </li>
-    </ul>
-  </div>
-  <div *ngFor="let assoc of this.nonDrugs">
-    <pharos-disease-association [apiSources]="apiSources" [association]="assoc"></pharos-disease-association>
-  </div>
+  @if (this.drugs.length > 0) {
+    <div>
+      <mat-card-subtitle>{{this.drugType}}</mat-card-subtitle>
+      <ul>
+        @for (assoc of this.drugs; track assoc) {
+          <li>
+            <ncats-property-display
+              [property]="{label:'Drug' ,term:assoc.drug, internalLink:'/ligands/' + assoc.drug, tooltip:'Navigate to drug details'}"
+            [showLabel]="false"></ncats-property-display>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+  @for (assoc of this.nonDrugs; track assoc) {
+    <div>
+      <pharos-disease-association [apiSources]="apiSources" [association]="assoc"></pharos-disease-association>
+    </div>
+  }
 </div>

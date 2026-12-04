@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { IdgResourcesPanelComponent } from './idg-resources-panel.component';
 import {TESTTARGET, TESTTARGETPROPS} from '../../../../../../../test/test-target';
@@ -17,7 +17,7 @@ describe('IdgResourcesPanelComponent', () => {
   let component: IdgResourcesPanelComponent;
   let fixture: ComponentFixture<IdgResourcesPanelComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         BrowserAnimationsModule,

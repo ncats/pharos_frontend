@@ -17,7 +17,7 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatMenuModule} from '@angular/material/menu';
 import {SearchComponent} from '../search-component/search.component';
 import {MatToolbarModule} from '@angular/material/toolbar';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatTooltip} from '@angular/material/tooltip';
 import {ReviewBannerComponent} from './review-banner/review-banner.component';
 import {ReviewBannerService} from '../../pharos-services/review-banner.service';
@@ -27,13 +27,12 @@ import {ReviewBannerService} from '../../pharos-services/review-banner.service';
  * Component that contains basic NCATS branded menu, also contains pharos options
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, RouterModule, MatButtonModule, MatIconModule, MatMenuModule, MatSidenavModule,
-    SearchComponent, MatToolbarModule, FlexLayoutModule, MatTooltip, ReviewBannerComponent],
-  selector: 'app-ncats-header',
-  templateUrl: './ncats-header.component.html',
-  styleUrls: ['./ncats-header.component.scss'],
-  animations: [slideInOutAnimation]
+    imports: [CommonModule, RouterModule, MatButtonModule, MatIconModule, MatMenuModule, MatSidenavModule,
+        SearchComponent, MatToolbarModule, FlexLayoutModule, MatTooltip, ReviewBannerComponent],
+    selector: 'app-ncats-header',
+    templateUrl: './ncats-header.component.html',
+    styleUrls: ['./ncats-header.component.scss'],
+    animations: [slideInOutAnimation]
 })
 export class NcatsHeaderComponent implements OnInit, OnDestroy {
   protected ngUnsubscribe: Subject<any> = new Subject();
@@ -86,7 +85,11 @@ export class NcatsHeaderComponent implements OnInit, OnDestroy {
     this.profileService.profile$
       .pipe(takeUntil(this.ngUnsubscribe))
       .subscribe(profile => {
-      this.profile = profile && profile.data() ? profile.data() : profile;
+      const profileData = profile?.data ? profile.data() : profile;
+      this.profile = profileData ? {
+        ...profileData,
+        profilePic: this.profileService.currentPhotoURL || profileData.profilePic
+      } : null;
     });
 
     this.headerOptionsService.headerOptions$
@@ -94,6 +97,12 @@ export class NcatsHeaderComponent implements OnInit, OnDestroy {
       .subscribe(res => {
       Object.entries(res).forEach((prop) => this[prop[0]] = prop[1]);
     });
+  }
+
+  onProfileImageError() {
+    if (this.profile) {
+      this.profile = {...this.profile, profilePic: null};
+    }
   }
 
   getRouterLink(path: string) {

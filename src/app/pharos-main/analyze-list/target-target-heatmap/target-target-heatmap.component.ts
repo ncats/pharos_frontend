@@ -6,15 +6,14 @@ import {
   PropertyDisplayComponent
 } from '../../../tools/generic-table/components/property-display/property-display.component';
 import {MatCardModule} from '@angular/material/card';
-import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, CrossListHeatmapComponent, MatCardModule, PropertyDisplayComponent],
-  selector: 'pharos-target-target-heatmap',
-  templateUrl: './target-target-heatmap.component.html',
-  styleUrls: ['./target-target-heatmap.component.scss']
+    imports: [CrossListHeatmapComponent, MatCardModule, PropertyDisplayComponent],
+    selector: 'pharos-target-target-heatmap',
+    templateUrl: './target-target-heatmap.component.html',
+    styleUrls: ['./target-target-heatmap.component.scss']
 })
 export class TargetTargetHeatmapComponent extends DynamicPanelComponent implements OnInit {
 

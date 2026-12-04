@@ -78,8 +78,6 @@ export class AnatomogramImageComponent implements OnInit, OnChanges {
 
   id = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
 
-  normalizedCount = 0;
-
   /**
    * set url and retrieve svg image
    * since the svg is generated externally, the xml needs to be parsed by d3, then injected into the element
@@ -117,18 +115,6 @@ export class AnatomogramImageComponent implements OnInit, OnChanges {
       }
     });
   }
-  normalizeMaps(){
-    if (this.tissues.length > this.normalizedCount){
-      this.shadingMap.forEach((oneMap) => {
-        const maxVal = Math.max(...Array.from(oneMap.values()));
-        oneMap.forEach((value, key) => {
-            oneMap.set(key, this.maxOpacity * value / maxVal);
-          }
-        );
-      });
-      this.normalizedCount = this.tissues.length;
-    }
-  }
   /**
    * iterate over the tissue ids and find them in d3
    * every path in the parent needs to be selected, since the tissues cna be made of multiple paths
@@ -138,7 +124,6 @@ export class AnatomogramImageComponent implements OnInit, OnChanges {
     if (!this.svg) {
       return;
     }
-    this.normalizeMaps();
     this.tissues.forEach(tissue => {
         const selection = this.unhighlight_tissue(this.svg.select(`#${tissue}`).selectAll('path'), tissue);
         selection.on('mouseover', (event, d) => {
@@ -174,18 +159,18 @@ export class AnatomogramImageComponent implements OnInit, OnChanges {
 
   private highlight_tissue(segment: any): any {
     segment
-      .style('stroke', 'rgba(255, 178, 89, 1')
+      .style('stroke', 'rgba(255, 178, 89, 1)')
       .style('stroke-width', '.5')
-      .style('fill', 'rgba(255, 178, 89, 1');
+      .style('fill', 'rgba(255, 178, 89, 1)');
     return segment;
   }
 
   private unhighlight_tissue(segment: any, tissue: string): any {
     const opacity = this.getOpacity(tissue);
     segment
-      .style('stroke', 'rgba(35, 54, 78, ' + opacity)
+      .style('stroke', 'rgba(35, 54, 78, ' + opacity + ')')
       .style('stroke-width', '.5')
-      .style('fill', 'rgba(35, 54, 78, ' + opacity);
+      .style('fill', 'rgba(35, 54, 78, ' + opacity + ')');
     return segment;
   }
 
@@ -212,7 +197,9 @@ export class AnatomogramImageComponent implements OnInit, OnChanges {
     }
     if (this.shadingMap) {
       const shadingMap = this.shadingMap?.get(this.shadingKey);
-      opacity = shadingMap?.get(tissue) || 0;
+      const value = shadingMap?.get(tissue) || 0;
+      const maxValue = shadingMap?.size ? Math.max(...shadingMap.values()) : 0;
+      opacity = maxValue > 0 ? this.maxOpacity * value / maxValue : 0;
     }
     return opacity;
   }

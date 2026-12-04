@@ -15,7 +15,7 @@ import {ActivatedRoute} from '@angular/router';
 import {DiseaseSerializer} from '../../../../../models/disease';
 import {takeUntil} from 'rxjs/operators';
 import {TargetComponents} from '../../../../../models/target-components';
-import {CommonModule, isPlatformBrowser} from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {DynamicServicesService} from '../../../../../pharos-services/dynamic-services.service';
 import {PackCircleConfig} from '../../../../../tools/visualizations/pack-circle/pack-circle.component';
 import {MatPaginatorModule, PageEvent} from '@angular/material/paginator';
@@ -30,13 +30,12 @@ import {DiseaseCardComponent} from './disease-card/disease-card.component';
  * component to display disease source data
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatCardModule, ScrollspyDirective, ComponentHeaderComponent, ExploreListButtonComponent,
-    MatPaginatorModule, CommunityDataPanelComponent, DiseaseCardComponent],
-  selector: 'pharos-disease-source',
-  templateUrl: './disease-source-panel.component.html',
-  styleUrls: ['./disease-source-panel.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+    imports: [CommonModule, MatCardModule, ScrollspyDirective, ComponentHeaderComponent, ExploreListButtonComponent,
+        MatPaginatorModule, CommunityDataPanelComponent, DiseaseCardComponent],
+    selector: 'pharos-disease-source',
+    templateUrl: './disease-source-panel.component.html',
+    styleUrls: ['./disease-source-panel.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DiseaseSourceComponent extends DynamicPanelComponent implements OnInit, OnDestroy {
 

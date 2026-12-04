@@ -1,8 +1,8 @@
 <ng-container id="headertemplate" #headertemplate cdkPortalOutlet></ng-container>
 <mat-sidenav-container class="main-content" [ngClass]="{topMargin: isList()}" [autosize]= autosize>
   <mat-sidenav #leftpanel id="left-panel" [class.banner]="bannerService.bannerVisible()"
-               [mode]="isSmallScreen!==true ? 'side' : 'over'"
-               [opened]="isSmallScreen !== true">
+    [mode]="isSmallScreen!==true ? 'side' : 'over'"
+    [opened]="isSmallScreen !== true">
     <!-- sidenav content -->
     <nav>
       <ng-container id="lefttemplate" #lefttemplate cdkPortalOutlet></ng-container>
@@ -17,13 +17,15 @@
   </mat-sidenav>
 
   <mat-sidenav-content [ngClass]="this.getClassForMarginsOnServer()" (click)="close()" class="pharos-sidenav-content" role="main" id="scrollspy-main"
-                       [class.banner]="bannerService.bannerVisible()">
+    [class.banner]="bannerService.bannerVisible()">
 
     <div fxLayout="row" fxLayoutAlign="start start" class="sidenav-buttons">
       <div fxFlex="5">
-        <button type="button"  *ngIf="!leftpanel.opened" class="sidenavToggle" mat-raised-button [color]="'primary'" (click)="leftpanel.toggle()">
-          Show Shortcuts <mat-icon>filter_list</mat-icon>
-        </button>
+        @if (!leftpanel.opened) {
+          <button type="button"  class="sidenavToggle" mat-raised-button [color]="'primary'" (click)="leftpanel.toggle()">
+            Show Shortcuts <mat-icon>filter_list</mat-icon>
+          </button>
+        }
       </div>
     </div>
 

@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ModelDetailsComponent } from './model-details.component';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('ModelDetailsComponent', () => {
   let component: ModelDetailsComponent;
@@ -9,14 +10,14 @@ describe('ModelDetailsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        HttpClientTestingModule
-      ],
-      providers: [
-        {provide: MAT_DIALOG_DATA, useValue: {modelChemblId: 'CHEMBL1833'}},
-        {provide: MatDialogRef, useValue: {}},
-      ]
-    })
+    imports: [],
+    providers: [
+        { provide: MAT_DIALOG_DATA, useValue: { modelChemblId: 'CHEMBL1833' } },
+        { provide: MatDialogRef, useValue: {} },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting(),
+    ]
+})
     .compileComponents();
   });
 

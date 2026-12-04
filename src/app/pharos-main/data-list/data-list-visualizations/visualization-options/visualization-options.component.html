@@ -1,9 +1,11 @@
 <mat-chip-listbox fxLayoutAlign="center" #chipList aria-label="Facet List">
-  <mat-chip *ngFor="let facet of facets"
-            [highlighted]="isSelected(facet.facet)"
-            [color]="'accent'"
-            (click)="changeData(facet.facet)">
-    {{facet.facet}}
-  </mat-chip>
+  @for (facet of facets; track facet) {
+    <mat-chip
+      [highlighted]="isSelected(facet.facet)"
+      [color]="'accent'"
+      (click)="changeData(facet.facet)">
+      {{facet.facet}}
+    </mat-chip>
+  }
   <br>
-</mat-chip-listbox>
+  </mat-chip-listbox>

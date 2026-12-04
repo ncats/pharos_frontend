@@ -1,5 +1,5 @@
-import {Inject, Injectable} from '@angular/core';
-import {DOCUMENT} from '@angular/common';
+import {Inject, Injectable, DOCUMENT} from '@angular/core';
+
 import {Target} from '../models/target';
 import {Disease} from '../models/disease';
 import {Pathway} from '../models/pathway';

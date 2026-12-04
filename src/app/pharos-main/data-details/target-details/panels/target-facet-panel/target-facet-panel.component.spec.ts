@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TargetFacetPanelComponent } from './target-facet-panel.component';
 import {ApolloTestingModule} from 'apollo-angular/testing';
@@ -16,7 +16,7 @@ describe('TargetFacetPanelComponent', () => {
   let component: TargetFacetPanelComponent;
   let fixture: ComponentFixture<TargetFacetPanelComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         ApolloTestingModule,

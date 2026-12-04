@@ -1,75 +1,80 @@
-<ng-template #nodata>
-  <mat-card #expression
-            (pharosScrollspy)="active('expression')"
-            class="section-card"
-            id="expression">
-    <mat-card-content>
-      <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
-      No expression data found
-    </mat-card-content>
-  </mat-card>
-</ng-template>
+
 
 <ng-template #headerrow>
   <pharos-component-header [description]="description" [field]="field" [dataVersions]="dataVersions" [tourType]="tourType"
-                           [headerText]="'Expression Data (' + (this.uberonExpressionMap?.yValues?.length || 0) + ' Tissues)'"></pharos-component-header>
+  [headerText]="'Expression Data (' + (this.uberonExpressionMap?.yValues?.length || 0) + ' Tissues)'"></pharos-component-header>
 </ng-template>
 
 <article>
-  <mat-card #expression
-            (pharosScrollspy)="active('expression')"
-            *ngIf="this.target && this.uberonExpressionMap?.yValues.length; else nodata"
-            class="section-card"
-            id="expression">
-    <mat-card-content>
-      <div *ngIf="loading" class="loadingIcon" fxLayoutAlign="center center">
-        <img alt="loading..." class="spinner rotating" src="./assets/images/pharos_spinner.svg">
-      </div>
-      <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
-      <div class="row" fxLayout.xs="column" fxLayoutAlign="space-around stretch">
-        <div fxFlex="95">
-          <div class="matrix-anatomogram">
-            <div class="section">
-              <div [ngClass]="{halfHeight: detailsTissue}" class="heatmap-container">
-                <pharos-expression-heat-map [clickedTissue]="clickedTissue" [heatmapClicked]="tissueClicked.bind(this)"
-                    [dataSourceClicked]="dataSourceClicked.bind(this)" [heatmapData]="uberonExpressionMap"></pharos-expression-heat-map>
+  @if (this.target && this.uberonExpressionMap?.yValues.length) {
+    <mat-card #expression
+      (pharosScrollspy)="active('expression')"
+      class="section-card"
+      id="expression">
+      <mat-card-content>
+        @if (loading) {
+          <div class="loadingIcon" fxLayoutAlign="center center">
+            <img alt="loading..." class="spinner rotating" src="./assets/images/pharos_spinner.svg">
+          </div>
+        }
+        <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
+        <div class="row" fxLayout.xs="column" fxLayoutAlign="space-around stretch">
+          <div fxFlex="95">
+            <div class="matrix-anatomogram">
+              <div class="section">
+                <div [ngClass]="{halfHeight: detailsTissue}" class="heatmap-container">
+                  <pharos-expression-heat-map [clickedTissue]="clickedTissue" [heatmapClicked]="tissueClicked.bind(this)"
+                  [dataSourceClicked]="dataSourceClicked.bind(this)" [heatmapData]="uberonExpressionMap"></pharos-expression-heat-map>
+                </div>
+                @if (detailsTissue) {
+                  <div class="details-container halfHeight">
+                    <pharos-expression-details [closeFunction]="closeDetails.bind(this)" [expressions]="target.expressions"
+                      [gtex]="target.gtex" [dataVersions]="target.dataVersions"
+                    [selectedTissue]="detailsTissue"></pharos-expression-details>
+                  </div>
+                }
               </div>
-              <div *ngIf="detailsTissue" class="details-container halfHeight">
-                <pharos-expression-details [closeFunction]="closeDetails.bind(this)" [expressions]="target.expressions"
-                                           [gtex]="target.gtex" [dataVersions]="target.dataVersions"
-                                           [selectedTissue]="detailsTissue"></pharos-expression-details>
+              <div class="section anatomogram-container" fxHide.lt-lg>
+                <mat-tab-group class="section">
+                  <mat-tab style="height: 100%"
+                    [label]="'Circle Plot (' + sortedTrees.length + ')'"
+                    [matTooltip]="getTooltip('circleplot')">
+                    <ng-template matTabContent>
+                      <div class="circle-plot-container">
+                        @for (root of sortedTrees; track root) {
+                          <pharos-pack-circle [hierarchyData]="root" [config]="circlePackConfig"></pharos-pack-circle>
+                        }
+                      </div>
+                    </ng-template>
+                  </mat-tab>
+                  <mat-tab
+                    [label]="'Anatomogram'"
+                    [matTooltip]="getTooltip('anatomogram')">
+                    <ng-template matTabContent>
+                      <pharos-anatomogram [clickHandler]="this.tissueClicked.bind(this)" [redrawAnatomogram]="this.redrawAnatomogram"
+                        [shadingKey]="this.shadingKey"
+                        [shadingMap]="this.shadingMap"
+                        [species]="'homo_sapiens'"
+                      [tissues]="tissues"></pharos-anatomogram>
+                    </ng-template>
+                  </mat-tab>
+                </mat-tab-group>
               </div>
-            </div>
-            <div class="section anatomogram-container" fxHide.lt-lg>
-              <mat-tab-group class="section">
-                <mat-tab style="height: 100%"
-                  [label]="'Circle Plot (' + sortedTrees.length + ')'"
-                  [matTooltip]="getTooltip('circleplot')">
-                  <ng-template matTabContent>
-                    <div class="circle-plot-container">
-                      <ng-container *ngFor="let root of sortedTrees">
-                        <pharos-pack-circle [hierarchyData]="root" [config]="circlePackConfig"></pharos-pack-circle>
-                      </ng-container>
-                    </div>
-                  </ng-template>
-                </mat-tab>
-                <mat-tab
-                [label]="'Anatomogram'"
-                [matTooltip]="getTooltip('anatomogram')">
-                <ng-template matTabContent>
-                  <pharos-anatomogram [clickHandler]="this.tissueClicked.bind(this)" [redrawAnatomogram]="this.redrawAnatomogram"
-                                      [shadingKey]="this.shadingKey"
-                                      [shadingMap]="this.shadingMap"
-                                      [species]="'homo_sapiens'"
-                                      [tissues]="tissues"></pharos-anatomogram>
-                </ng-template>
-              </mat-tab>
-              </mat-tab-group>
             </div>
           </div>
         </div>
-      </div>
-    </mat-card-content>
-  </mat-card>
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <mat-card #expression
+      (pharosScrollspy)="active('expression')"
+      class="section-card"
+      id="expression">
+      <mat-card-content>
+        <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
+        No expression data found
+      </mat-card-content>
+    </mat-card>
+  }
   <pharos-community-data-panel [apis]="target.communityAPIs" [section]="field"></pharos-community-data-panel>
 </article>

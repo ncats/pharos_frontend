@@ -14,7 +14,7 @@ import {DynamicPanelComponent} from '../../../../../tools/dynamic-panel/dynamic-
 import {Target} from '../../../../../models/target';
 import {BreakpointObserver} from '@angular/cdk/layout';
 import {takeUntil} from 'rxjs/operators';
-import {CommonModule, isPlatformBrowser} from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import {DynamicServicesService} from '../../../../../pharos-services/dynamic-services.service';
 import {Router} from '@angular/router';
 import {CentralStorageService} from '../../../../../pharos-services/central-storage.service';
@@ -27,7 +27,7 @@ import {MatIcon} from '@angular/material/icon';
 import {MatCardModule} from '@angular/material/card';
 import {MatButtonModule} from '@angular/material/button';
 import {SequenceComponent} from './sequence/sequence.component';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 
 /**
  * displays amino acid sequence data
@@ -36,11 +36,17 @@ import {FlexLayoutModule} from '@angular/flex-layout';
  * protvista viewer - browser only
  */
 @Component({
-    standalone: true,
     imports: [
-        CommonModule, MatCardModule, MatButtonModule, SequenceComponent,
-        FlexLayoutModule, ComponentHeaderComponent, ScrollspyDirective, BarChartComponent, MatTooltip, MatIcon
-    ],
+    MatCardModule,
+    MatButtonModule,
+    SequenceComponent,
+    FlexLayoutModule,
+    ComponentHeaderComponent,
+    ScrollspyDirective,
+    BarChartComponent,
+    MatTooltip,
+    MatIcon
+],
     selector: 'pharos-aa-sequence-panel',
     templateUrl: './aa-sequence-panel.component.html',
     styleUrls: ['./aa-sequence-panel.component.scss'],

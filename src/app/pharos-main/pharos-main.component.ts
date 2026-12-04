@@ -20,10 +20,10 @@ import {HelpDataService} from '../tools/help-panel/services/help-data.service';
 import {takeUntil} from 'rxjs/operators';
 import {Subject} from 'rxjs';
 import {BreakpointObserver} from '@angular/cdk/layout';
-import {CommonModule, isPlatformBrowser} from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {SelectedFacetService} from './data-list/filter-panel/selected-facet.service';
 import {DynamicServicesService} from '../pharos-services/dynamic-services.service';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 import {ReviewBannerService} from '../pharos-services/review-banner.service';
@@ -67,13 +67,12 @@ export class PanelOptions {
  * main component that hold all injected panels
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatSidenavModule, MatButtonModule, MatIconModule, CdkPortalOutlet],
-  selector: 'pharos-main',
-  templateUrl: './pharos-main.component.html',
-  styleUrls: ['./pharos-main.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  encapsulation: ViewEncapsulation.None
+    imports: [CommonModule, FlexLayoutModule, MatSidenavModule, MatButtonModule, MatIconModule, CdkPortalOutlet],
+    selector: 'pharos-main',
+    templateUrl: './pharos-main.component.html',
+    styleUrls: ['./pharos-main.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    encapsulation: ViewEncapsulation.None
 })
 export class PharosMainComponent implements OnInit, OnDestroy {
   // todo set as viewchildren, then map the array

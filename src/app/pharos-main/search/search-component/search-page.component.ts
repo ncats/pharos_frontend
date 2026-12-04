@@ -7,7 +7,7 @@ import {takeUntil} from 'rxjs/operators';
 import {CentralStorageService} from '../../../pharos-services/central-storage.service';
 import {environment} from '../../../../environments/environment';
 import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatCardModule} from '@angular/material/card';
 import {DonutChartComponent} from '../../../tools/visualizations/donut-chart/donut-chart.component';
 import {MatTabsModule} from '@angular/material/tabs';
@@ -18,12 +18,11 @@ import {MatTooltip} from '@angular/material/tooltip';
 import {MatIcon} from '@angular/material/icon';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatCardModule, DonutChartComponent, RouterModule, MatTabsModule,
-    MatExpansionModule, FacetTableComponent, FacetHistogramComponent, MatTooltip, MatIcon],
-  selector: 'pharos-search-component',
-  templateUrl: './search-page.component.html',
-  styleUrls: ['./search-page.component.scss']
+    imports: [CommonModule, FlexLayoutModule, MatCardModule, DonutChartComponent, RouterModule, MatTabsModule,
+        MatExpansionModule, FacetTableComponent, FacetHistogramComponent, MatTooltip, MatIcon],
+    selector: 'pharos-search-component',
+    templateUrl: './search-page.component.html',
+    styleUrls: ['./search-page.component.scss']
 })
 export class SearchPageComponent extends DynamicPanelComponent implements OnInit {
   isProduction = environment.production;

@@ -6,13 +6,12 @@ import {ReviewBannerService} from '../pharos-services/review-banner.service';
 
 
 @Component({
-  standalone: true,
-  imports: [
-    MarkdownComponent
-  ],
-  selector: 'pharos-changelog',
-  templateUrl: './changelog.component.html',
-  styleUrls: ['./changelog.component.scss']
+    imports: [
+        MarkdownComponent
+    ],
+    selector: 'pharos-changelog',
+    templateUrl: './changelog.component.html',
+    styleUrls: ['./changelog.component.scss']
 })
 
 export class ChangelogComponent implements OnInit {

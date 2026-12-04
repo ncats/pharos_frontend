@@ -4,20 +4,18 @@ import {DynamicServicesService} from '../../../../../pharos-services/dynamic-ser
 import {ExploreListButtonComponent} from '../../../../../tools/explore-list-button/explore-list-button.component';
 import {NearbyTargetListComponent} from './nearby-target-list/nearby-target-list.component';
 import {MatTabsModule} from '@angular/material/tabs';
-import {CommonModule} from '@angular/common';
+
 
 @Component({
-  standalone: true,
-  imports: [
-      CommonModule,
-      MatTabsModule,
+    imports: [
+    MatTabsModule,
     TargetPanelBaseComponent,
     ExploreListButtonComponent,
     NearbyTargetListComponent
-  ],
-  selector: 'pharos-nearest-tclin-panel',
-  templateUrl: './nearest-tclin-panel.component.html',
-  styleUrls: ['./nearest-tclin-panel.component.scss']
+],
+    selector: 'pharos-nearest-tclin-panel',
+    templateUrl: './nearest-tclin-panel.component.html',
+    styleUrls: ['./nearest-tclin-panel.component.scss']
 })
 export class NearestTclinPanelComponent extends TargetPanelBaseComponent implements OnInit {
   constructor(

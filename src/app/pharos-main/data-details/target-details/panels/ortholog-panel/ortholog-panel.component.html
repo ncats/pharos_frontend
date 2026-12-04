@@ -6,10 +6,12 @@
       [hidePageSize]="true"
       [showFirstLastButtons]=true
       (page)=paginate($event)
-      #orthopaginator></mat-paginator>
-    <div *ngIf="loading" class="loadingIcon" fxLayoutAlign="center center">
-      <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
-    </div>
+    #orthopaginator></mat-paginator>
+    @if (loading) {
+      <div class="loadingIcon" fxLayoutAlign="center center">
+        <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
+      </div>
+    }
 
     <div fxHide.lt-md>
       <pharos-generic-table

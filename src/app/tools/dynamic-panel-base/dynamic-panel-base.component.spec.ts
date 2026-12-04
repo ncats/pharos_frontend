@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DynamicPanelBaseComponent } from './dynamic-panel-base.component';
 
@@ -6,7 +6,7 @@ describe('DynamicPanelBaseComponent', () => {
   let component: DynamicPanelBaseComponent;
   let fixture: ComponentFixture<DynamicPanelBaseComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({ })
     .compileComponents();
   }));

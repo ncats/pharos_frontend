@@ -4,25 +4,23 @@ import {TourType} from '../../models/tour-type';
 import {HelpPanelTriggerComponent} from '../help-panel/components/help-panel-trigger/help-panel-trigger.component';
 import {TutorialLinkComponent} from '../tutorial-link/tutorial-link.component';
 import {MatTooltipModule} from '@angular/material/tooltip';
-import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 
 import {HelpPanelComponent} from '../help-panel/help-panel.component';
 
 @Component({
-  standalone: true,
-  encapsulation: ViewEncapsulation.None,
-  imports: [
+    encapsulation: ViewEncapsulation.None,
+    imports: [
     HelpPanelTriggerComponent,
     HelpPanelComponent,
     TutorialLinkComponent,
     MatTooltipModule,
-    CommonModule,
     FlexLayoutModule
 ],
-  selector: 'pharos-component-header',
-  templateUrl: './component-header.component.html',
-  styleUrls: ['./component-header.component.scss']
+    selector: 'pharos-component-header',
+    templateUrl: './component-header.component.html',
+    styleUrls: ['./component-header.component.scss']
 })
 export class ComponentHeaderComponent implements OnInit {
   constructor() { }

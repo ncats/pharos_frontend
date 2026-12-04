@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, Input, OnDestroy, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, EnvironmentInjector, Input, OnDestroy, OnInit, runInInjectionContext} from '@angular/core';
 import {Field} from '../../models/facet';
 import {forkJoin, Observable, Subject} from 'rxjs';
 import {map, take, takeUntil} from 'rxjs/operators';
@@ -11,18 +11,17 @@ import {ConfirmModalComponent} from '../confirm-modal/confirm-modal.component';
 import {MatDialog} from '@angular/material/dialog';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatExpansionModule} from '@angular/material/expansion';
 import {MatToolbar} from '@angular/material/toolbar';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatExpansionModule, MatToolbar, MatButtonModule, MatIconModule],
-  selector: 'pharos-profile',
-  templateUrl: './profile.component.html',
-  styleUrls: ['./profile.component.scss']
+    imports: [CommonModule, FlexLayoutModule, MatExpansionModule, MatToolbar, MatButtonModule, MatIconModule],
+    selector: 'pharos-profile',
+    templateUrl: './profile.component.html',
+    styleUrls: ['./profile.component.scss']
 })
 export class ProfileComponent implements OnInit, OnDestroy {
   protected ngUnsubscribe: Subject<any> = new Subject();
@@ -45,6 +44,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
     private pharosApiService: PharosApiService,
     private firestore: AngularFirestore,
     private snackBar: MatSnackBar,
+    private injector: EnvironmentInjector,
   ) { }
 
   ngOnInit() {
@@ -56,9 +56,9 @@ export class ProfileComponent implements OnInit, OnDestroy {
         if (user.data().collection) {
           this.collections = [];
           const collections: [Observable<Field>] = user.data().collection.map(batch => {
-            return this.firestore.collection<any>('target-collection')
+            return runInInjectionContext(this.injector, () => this.firestore.collection<any>('target-collection')
               .doc<any>(batch)
-              .valueChanges()
+              .valueChanges())
               .pipe(
                 // @ts-ignore
                 take(1),
@@ -119,9 +119,9 @@ export class ProfileComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.ngUnsubscribe))
       .subscribe(result => {
       if (result) {
-        this.firestore.collection<any[]>('target-collection')
+        runInInjectionContext(this.injector, () => this.firestore.collection<any[]>('target-collection')
           .doc<any[]>(collection.id)
-          .delete()
+          .delete())
           .then(res => {
             this.profileService.updateEntireCollection(this.user.data().collection.filter(coll => coll !== collection.id));
             this.snackBar.open('Collection deleted.', 'OK');

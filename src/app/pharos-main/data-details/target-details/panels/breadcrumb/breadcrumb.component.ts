@@ -15,13 +15,12 @@ import {MatTooltipModule} from '@angular/material/tooltip';
  * Component to track the hierarchy of a target
  */
 @Component({
-  standalone: true,
-  imports: [
-    CommonModule, MatCardModule, MatTooltipModule, RouterModule, ComponentHeaderComponent, ScrollspyDirective
-  ],
-  selector: 'pharos-breadcrumb',
-  templateUrl: './breadcrumb.component.html',
-  styleUrls: ['./breadcrumb.component.scss']
+    imports: [
+        CommonModule, MatCardModule, MatTooltipModule, RouterModule, ComponentHeaderComponent, ScrollspyDirective
+    ],
+    selector: 'pharos-breadcrumb',
+    templateUrl: './breadcrumb.component.html',
+    styleUrls: ['./breadcrumb.component.scss']
 })
 
 export class BreadcrumbComponent extends DynamicPanelComponent implements OnInit {

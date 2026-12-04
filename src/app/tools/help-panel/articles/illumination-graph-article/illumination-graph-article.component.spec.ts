@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { IlluminationGraphArticleComponent } from './illumination-graph-article.component';
 
@@ -6,7 +6,7 @@ describe('IlluminationGraphArticleComponent', () => {
   let component: IlluminationGraphArticleComponent;
   let fixture: ComponentFixture<IlluminationGraphArticleComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({ })
     .compileComponents();
   }));
