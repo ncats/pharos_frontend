@@ -5,8 +5,8 @@ import {CentralStorageService} from '../pharos-services/central-storage.service'
 import {Subject} from 'rxjs';
 import {takeUntil} from 'rxjs/operators';
 import {FeatureTrackingService} from '../pharos-services/feature-tracking.service';
-import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatInputModule} from '@angular/material/input';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
@@ -15,11 +15,10 @@ import {MatIconModule} from '@angular/material/icon';
  * sequence search page
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, FormsModule, MatInputModule, ReactiveFormsModule, MatButtonModule, MatIconModule],
-  selector: 'pharos-sequence-search-page',
-  templateUrl: './sequence-search-page.component.html',
-  styleUrls: ['./sequence-search-page.component.scss']
+    imports: [FlexLayoutModule, FormsModule, MatInputModule, ReactiveFormsModule, MatButtonModule, MatIconModule],
+    selector: 'pharos-sequence-search-page',
+    templateUrl: './sequence-search-page.component.html',
+    styleUrls: ['./sequence-search-page.component.scss']
 })
 
 export class SequenceSearchPageComponent implements OnInit, OnDestroy {

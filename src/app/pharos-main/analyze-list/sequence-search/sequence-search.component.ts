@@ -10,19 +10,18 @@ import {
 } from '../../../tools/visualizations/sequence-alignments/sequence-alignments.component';
 import {FieldSelectionDialogComponent} from '../../../tools/field-selection-dialog/field-selection-dialog.component';
 import {MatDialog} from "@angular/material/dialog";
-import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatCardModule} from '@angular/material/card';
 import {ComponentHeaderComponent} from '../../../tools/component-header/component-header.component';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatCardModule, ComponentHeaderComponent, MatButtonModule, MatIconModule, SequenceAlignmentsComponent],
-  selector: 'pharos-sequence-search',
-  templateUrl: './sequence-search.component.html',
-  styleUrls: ['./sequence-search.component.scss']
+    imports: [FlexLayoutModule, MatCardModule, ComponentHeaderComponent, MatButtonModule, MatIconModule, SequenceAlignmentsComponent],
+    selector: 'pharos-sequence-search',
+    templateUrl: './sequence-search.component.html',
+    styleUrls: ['./sequence-search.component.scss']
 })
 export class SequenceSearchComponent extends DynamicPanelComponent implements OnInit {
 

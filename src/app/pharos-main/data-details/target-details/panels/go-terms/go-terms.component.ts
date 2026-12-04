@@ -19,12 +19,11 @@ import {MatTabsModule} from '@angular/material/tabs';
 import {GenericTableComponent} from '../../../../../tools/generic-table/generic-table.component';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatCardModule, ComponentHeaderComponent, ScrollspyDirective, MatPaginator,
-    ExploreListButtonComponent, MatTooltip, MatTabsModule, GenericTableComponent],
-  selector: 'pharos-go-terms',
-  templateUrl: './go-terms.component.html',
-  styleUrls: ['./go-terms.component.scss']
+    imports: [CommonModule, MatCardModule, ComponentHeaderComponent, ScrollspyDirective, MatPaginator,
+        ExploreListButtonComponent, MatTooltip, MatTabsModule, GenericTableComponent],
+    selector: 'pharos-go-terms',
+    templateUrl: './go-terms.component.html',
+    styleUrls: ['./go-terms.component.scss']
 })
 export class GoTermsComponent extends DynamicPanelComponent implements OnInit, OnDestroy {
   @Input() target: Target;

@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { DataResourcePanelComponent } from './data-resource-panel.component';
 import * as test_data from "../../../../../../../../test/test-data-sources";
 import * as dataResources from "../../../../../../models/idg-resources/data-resource";
@@ -7,7 +7,7 @@ describe('DataResourcePanelComponent', () => {
   let component: DataResourcePanelComponent;
   let fixture: ComponentFixture<DataResourcePanelComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({ })
     .compileComponents();
   }));

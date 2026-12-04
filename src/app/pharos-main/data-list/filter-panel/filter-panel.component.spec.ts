@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 import {FilterPanelComponent} from './filter-panel.component';
 import {PharosApiService} from '../../../pharos-services/pharos-api.service';
 import {SuggestApiService} from '../../../tools/search-component/suggest-api.service';
@@ -14,30 +14,31 @@ import {AngularFirestore} from '@angular/fire/compat/firestore';
 import {FIRESTORESTUB} from '../../../../../test/firestore-stub';
 import {ApolloTestingModule} from 'apollo-angular/testing';
 import {TESTFACET} from '../../../../../test/test-facet';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('FilterPanelComponent', () => {
   let component: FilterPanelComponent;
   let fixture: ComponentFixture<FilterPanelComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        AngularFireModule.initializeApp(COMMON_CONFIG),
+    imports: [AngularFireModule.initializeApp(COMMON_CONFIG),
         ApolloTestingModule,
         RouterTestingModule,
-        HttpClientTestingModule,
-        BrowserAnimationsModule
-      ],
-      providers: [
+        BrowserAnimationsModule],
+    providers: [
         PharosApiService,
         LoadingService,
         SelectedFacetService,
         SuggestApiService,
         AngularFireAuth,
         { provide: AngularFirestore, useValue: FIRESTORESTUB },
-        {provide: APP_BASE_HREF, useValue: '/targets' }
-      ]     })
+        { provide: APP_BASE_HREF, useValue: '/targets' },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+})
     .compileComponents();
   }));
 

@@ -10,16 +10,15 @@ import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
 import {IdgLevelIndicatorComponent} from '../../../../../../tools/idg-level-indicator/idg-level-indicator.component';
 import {GenericTableComponent} from '../../../../../../tools/generic-table/generic-table.component';
 import {RouterModule} from '@angular/router';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatIcon} from '@angular/material/icon';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatButtonModule, MatExpansionModule, MatAccordion, IdgLevelIndicatorComponent,
-    GenericTableComponent, RouterModule, FlexLayoutModule, MatIcon],
-  selector: 'pharos-target-relevance-table',
-  templateUrl: './target-relevance-table.component.html',
-  styleUrls: ['./target-relevance-table.component.scss']
+    imports: [CommonModule, MatButtonModule, MatExpansionModule, MatAccordion, IdgLevelIndicatorComponent,
+        GenericTableComponent, RouterModule, FlexLayoutModule, MatIcon],
+    selector: 'pharos-target-relevance-table',
+    templateUrl: './target-relevance-table.component.html',
+    styleUrls: ['./target-relevance-table.component.scss']
 })
 export class TargetRelevanceTableComponent implements OnInit, OnDestroy {
 

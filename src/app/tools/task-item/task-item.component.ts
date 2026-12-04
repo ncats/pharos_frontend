@@ -8,11 +8,10 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 
 @Component({
-  standalone: true,
-  imports: [MatButtonModule, MatIconModule],
-  selector: 'pharos-task-item',
-  templateUrl: './task-item.component.html',
-  styleUrls: ['./task-item.component.scss']
+    imports: [MatButtonModule, MatIconModule],
+    selector: 'pharos-task-item',
+    templateUrl: './task-item.component.html',
+    styleUrls: ['./task-item.component.scss']
 })
 export class TaskItemComponent implements OnInit {
 

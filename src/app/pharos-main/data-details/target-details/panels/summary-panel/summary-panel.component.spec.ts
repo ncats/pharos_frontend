@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SummaryPanelComponent } from './summary-panel.component';
 import {RouterTestingModule} from '@angular/router/testing';
@@ -12,27 +12,27 @@ import {COMMON_CONFIG} from '../../../../../../../test/test-config';
 import {FIRESTORESTUB} from '../../../../../../../test/firestore-stub';
 import {AngularFireModule} from '@angular/fire/compat';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('SummaryPanelComponent', () => {
   let component: SummaryPanelComponent;
   let fixture: ComponentFixture<SummaryPanelComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        RouterTestingModule,
-        HttpClientTestingModule,
+    imports: [RouterTestingModule,
         ApolloTestingModule,
         BrowserAnimationsModule,
-        AngularFireModule.initializeApp(COMMON_CONFIG)
-      ],
-      providers: [
+        AngularFireModule.initializeApp(COMMON_CONFIG)],
+    providers: [
         AngularFireAuth,
         { provide: AngularFirestore, useValue: FIRESTORESTUB },
-        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE }
-      ]
-    })
+        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+})
     .compileComponents();
   }));
 

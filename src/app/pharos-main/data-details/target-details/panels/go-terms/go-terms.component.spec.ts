@@ -10,7 +10,8 @@ import {FIRESTORESTUB} from '../../../../../../../test/firestore-stub';
 import {COMMON_CONFIG} from '../../../../../../../test/test-config';
 import {AngularFireModule} from '@angular/fire/compat';
 import {AngularFireAuth} from '@angular/fire/compat/auth';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('GoTermsComponent', () => {
   let component: GoTermsComponent;
@@ -18,17 +19,16 @@ describe('GoTermsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        ApolloTestingModule,
-        HttpClientTestingModule,
-        AngularFireModule.initializeApp(COMMON_CONFIG)
-      ],
-      providers: [
+    imports: [ApolloTestingModule,
+        AngularFireModule.initializeApp(COMMON_CONFIG)],
+    providers: [
         AngularFireAuth,
-        {provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE},
-        { provide: AngularFirestore, useValue: FIRESTORESTUB }
-      ]
-    })
+        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE },
+        { provide: AngularFirestore, useValue: FIRESTORESTUB },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+})
     .compileComponents();
   });
 

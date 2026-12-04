@@ -5,8 +5,8 @@ import {MAT_DIALOG_DATA} from '@angular/material/dialog';
 import {
   TargetHeaderComponent
 } from '../../pharos-main/data-details/target-details/target-header/target-header.component';
-import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {PropertyDisplayComponent} from '../generic-table/components/property-display/property-display.component';
 import {RadarChartComponent} from '../visualizations/radar-chart/radar-chart.component';
 
@@ -14,15 +14,17 @@ import {RadarChartComponent} from '../visualizations/radar-chart/radar-chart.com
  * radar chart modal viewer has the radar chart and sources list
  */
 @Component({
-  standalone: true,
-  imports: [
-    CommonModule, FlexLayoutModule, TargetHeaderComponent, PropertyDisplayComponent, RadarChartComponent
-  ],
-  selector: 'pharos-radar-chart-viewer',
-  templateUrl: './radar-chart-viewer.component.html',
-  styleUrls: ['./radar-chart-viewer.component.scss'],
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush
+    imports: [
+    FlexLayoutModule,
+    TargetHeaderComponent,
+    PropertyDisplayComponent,
+    RadarChartComponent
+],
+    selector: 'pharos-radar-chart-viewer',
+    templateUrl: './radar-chart-viewer.component.html',
+    styleUrls: ['./radar-chart-viewer.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RadarChartViewerComponent implements OnInit {
   /**

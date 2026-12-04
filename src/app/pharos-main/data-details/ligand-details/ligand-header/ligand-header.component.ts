@@ -8,8 +8,8 @@ import {FieldSelectionDialogComponent} from '../../../../tools/field-selection-d
 import {DynamicServicesService} from '../../../../pharos-services/dynamic-services.service';
 import {JsonldService} from '../../../../pharos-services/jsonld.service';
 import {MatDialog} from '@angular/material/dialog';
-import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatIconModule} from '@angular/material/icon';
 import {MatTooltip} from '@angular/material/tooltip';
 import {MatButtonModule} from '@angular/material/button';
@@ -18,12 +18,11 @@ import {MatButtonModule} from '@angular/material/button';
  * displays ligand header component
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatIconModule, MatTooltip, MatButtonModule],
-  selector: 'pharos-ligand-header',
-  templateUrl: './ligand-header.component.html',
-  styleUrls: ['./ligand-header.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+    imports: [FlexLayoutModule, MatIconModule, MatTooltip, MatButtonModule],
+    selector: 'pharos-ligand-header',
+    templateUrl: './ligand-header.component.html',
+    styleUrls: ['./ligand-header.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LigandHeaderComponent extends DynamicPanelComponent implements OnInit, OnDestroy {
   /**

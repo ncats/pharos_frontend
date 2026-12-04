@@ -9,7 +9,8 @@ import {AngularFireAuth} from '@angular/fire/compat/auth';
 import {AngularFirestore} from '@angular/fire/compat/firestore';
 import {FIRESTORESTUB} from '../../../../test/firestore-stub';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('BatchResolveModalComponent', () => {
   let component: BatchResolveModalComponent;
@@ -17,20 +18,19 @@ describe('BatchResolveModalComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        ApolloTestingModule,
-        HttpClientTestingModule,
+    imports: [ApolloTestingModule,
         BrowserAnimationsModule,
         RouterTestingModule,
-        AngularFireModule.initializeApp(COMMON_CONFIG),
-      ],
-      providers: [
+        AngularFireModule.initializeApp(COMMON_CONFIG)],
+    providers: [
         AngularFireAuth,
-        {provide: AngularFirestore, useValue: FIRESTORESTUB},
-        {provide: MAT_DIALOG_DATA, useValue: {targetList: ['nifedipine', 'nimodipine']}},
-        {provide: MatDialogRef, useValue: {}},
-      ]
-    })
+        { provide: AngularFirestore, useValue: FIRESTORESTUB },
+        { provide: MAT_DIALOG_DATA, useValue: { targetList: ['nifedipine', 'nimodipine'] } },
+        { provide: MatDialogRef, useValue: {} },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting(),
+    ]
+})
     .compileComponents();
   });
 

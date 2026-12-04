@@ -7,14 +7,13 @@ import {
 } from '../../../../../tools/generic-table/components/property-display/property-display.component';
 
 @Component({
-  standalone: true,
-  imports: [
-    MatCardSubtitle,
-    PropertyDisplayComponent
-  ],
-  selector: 'pharos-gene-details',
-  templateUrl: './gene-details.component.html',
-  styleUrls: ['../long-target-card.component.scss']
+    imports: [
+        MatCardSubtitle,
+        PropertyDisplayComponent
+    ],
+    selector: 'pharos-gene-details',
+    templateUrl: './gene-details.component.html',
+    styleUrls: ['../long-target-card.component.scss']
 })
 
 export class GeneDetailsComponent extends DynamicPanelBaseComponent implements OnInit{

@@ -9,7 +9,8 @@
                [disableClose]="false"
                [fixedInViewport]=true [fixedTopGap]="60">
     <div *ngIf=profile class="profile-section" [matMenuTriggerFor]="profileMenu">
-      <img [src]=profile.profilePic class="profile-pic" *ngIf="profile?.profilePic" alt="Profile picture of the signed in user">
+      <img [src]=profile.profilePic class="profile-pic" *ngIf="profile?.profilePic" (error)="onProfileImageError()" alt="Profile picture of the signed in user">
+      <span class="profile-avatar-fallback" *ngIf="profile && !profile.profilePic">{{(profile.name || '?').charAt(0)}}</span>
       <span class="user-name">{{profile.name}}</span>
     </div>
     <button mat-button class="vertical-button" (click)="openSignInModal(); mobilesidenav.close()" *ngIf="!profile">
@@ -33,7 +34,7 @@
     <!--<button mat-button (click)="mobilesidenav.close()" routerLink="/topics" class="nav-menu-button"
             [ngClass]="{active: isActive('topics')}">Topics</button>
   -->
-    <button mat-button [matMenuTriggerFor]="devMenu" class="vertical-button">Tools <mat-icon iconPositionEnd>expand_more</mat-icon></button>
+    <button mat-button class="vertical-button" (click)="mobilesidenav.close()" routerLink="/api" [ngClass]="{active: isActive('api')}">API</button>
 
     <button mat-button [matMenuTriggerFor]="aboutMenu" class="vertical-button">About <mat-icon iconPositionEnd>expand_more</mat-icon></button>
 
@@ -54,7 +55,7 @@
         <button mat-button [routerLink]="getRouterLink('diseases')" [ngClass]="{active: isActive('diseases')}">Diseases</button>
         <button mat-button [routerLink]="getRouterLink('ligands')" [ngClass]="{active: isActive('ligands')}">Ligands</button>
       </span>
-      <button mat-button [matMenuTriggerFor]="devMenu">Tools <mat-icon iconPositionEnd>expand_more</mat-icon></button>
+      <button mat-button routerLink="/api" [ngClass]="{active: isActive('api')}">API</button>
 
       <button mat-button [matMenuTriggerFor]="aboutMenu">About <mat-icon iconPositionEnd>expand_more</mat-icon></button>
 
@@ -66,7 +67,8 @@
                              [fixedwidthDropdown]="true"
                              *ngIf=searchBar></pharos-search-component>
     <div *ngIf=profile class="profile-section signin-button" [matMenuTriggerFor]="profileMenu" fxHide.lt-md>
-      <img [src]=profile.profilePic class="profile-pic" *ngIf="profile?.profilePic" alt="Profile picture of the signed in user">
+      <img [src]=profile.profilePic class="profile-pic" *ngIf="profile?.profilePic" (error)="onProfileImageError()" alt="Profile picture of the signed in user">
+      <span class="profile-avatar-fallback" *ngIf="profile && !profile.profilePic">{{(profile.name || '?').charAt(0)}}</span>
       <span class="user-name">{{profile.name}}</span>
     </div>
 
@@ -86,11 +88,6 @@
       <button class="vertical-button" mat-button (click)="signOut()">
         Sign Out
       </button>
-    </mat-menu>
-
-    <mat-menu #devMenu="matMenu" class="toolMenu">
-      <button mat-button class="vertical-button" (click)="mobilesidenav.close()" routerLink="/api" [ngClass]="{active: isActive('api')}">API</button>
-      <button mat-button class="vertical-button" (click)="mobilesidenav.close()" routerLink="/toolbox" [ngClass]="{active: isActive('toolbox')}">Dev Tools</button>
     </mat-menu>
 
     <mat-menu #aboutMenu="matMenu" class="toolMenu">

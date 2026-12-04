@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DynamicPanelComponent } from './dynamic-panel.component';
 import {ActivatedRoute} from '@angular/router';
@@ -8,7 +8,7 @@ describe('DynamicPanelComponent', () => {
   let component: DynamicPanelComponent;
   let fixture: ComponentFixture<DynamicPanelComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       providers: [
         {provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE}

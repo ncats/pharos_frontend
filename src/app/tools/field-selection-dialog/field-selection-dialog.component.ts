@@ -15,7 +15,7 @@ import {MAT_DIALOG_DATA, MatDialogModule, MatDialogRef} from '@angular/material/
 import { MatSnackBar } from '@angular/material/snack-bar';
 import {MatCheckbox, MatCheckboxChange} from '@angular/material/checkbox';
 import {MatTabChangeEvent, MatTabsModule} from '@angular/material/tabs';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {CommonModule} from '@angular/common';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
@@ -25,12 +25,11 @@ import {MatTableModule} from '@angular/material/table';
 import {MatCardModule} from '@angular/material/card';
 
 @Component({
-  standalone: true,
-  imports: [FlexLayoutModule, CommonModule, MatButtonModule, MatIconModule, MatDialogModule, MatTabsModule,
-    MatToolbar, MatTooltip, MatCheckbox, MatTableModule, MatCardModule],
-  selector: 'pharos-field-selection-dialog',
-  templateUrl: './field-selection-dialog.component.html',
-  styleUrls: ['./field-selection-dialog.component.scss']
+    imports: [FlexLayoutModule, CommonModule, MatButtonModule, MatIconModule, MatDialogModule, MatTabsModule,
+        MatToolbar, MatTooltip, MatCheckbox, MatTableModule, MatCardModule],
+    selector: 'pharos-field-selection-dialog',
+    templateUrl: './field-selection-dialog.component.html',
+    styleUrls: ['./field-selection-dialog.component.scss']
 })
 export class FieldSelectionDialogComponent implements OnInit {
 

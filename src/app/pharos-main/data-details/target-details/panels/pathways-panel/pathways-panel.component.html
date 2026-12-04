@@ -1,86 +1,94 @@
-<ng-template #nodata>
+
+<ng-template #headerrow>
+  <pharos-component-header [description]="description" [field]="field" [headerText]="'Pathways (' + getTotalPathwayCount() + ')'"></pharos-component-header>
+</ng-template>
+@if (target?.pathwayMap?.size > 0) {
   <article>
     <mat-card id="pathways"
-              class="section-card"
-              (pharosScrollspy)="active('pathways')"
-              #pathways>
+      class="section-card"
+      (pharosScrollspy)="active('pathways')"
+      #pathways>
+      <mat-card-content>
+        @if (loading) {
+          <div class="loadingIcon" fxLayoutAlign="center center">
+            <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
+          </div>
+        }
+        <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
+        <div class="lower-content">
+          <mat-tab-group>
+            @for (pathType of this.pathOrder; track pathType) {
+              <mat-tab
+                [label]="pathType + ' (' + getPathwayCount(pathType) + ')'"
+                [matTooltip]="getTooltip('reactome')">
+                <ng-template matTabContent>
+                  @if (pathType == 'Reactome' && selectedStructure && target.pathwayMap.get(pathType).length > 0) {
+                    <div class="pathway-container"
+                      >
+                      <mat-card-title>{{selectedStructure.name}} ({{selectedStructure.sourceID}})</mat-card-title>
+                      <pharos-reactome-pathway-browser
+                        [symbol]="target.gene"
+                        [reactomeID]="selectedStructure.sourceID">
+                      </pharos-reactome-pathway-browser>
+                      <div fxLayout="row" fxLayoutAlign="space-around center">
+                        <div>
+                          <p class="slice-help">
+                            <mat-icon [color]="'primary'" class="help-icon">info</mat-icon>
+                            Click on a row in the table to change the structure displayed.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                  <div class="pathway-table">
+                    <div class="headerRow">
+                      <pharos-explore-list-button [path]="'/targets'" [buttonText]="'Find Similar Targets'"
+                        [facetName]="this.facetDataMap.get(pathType).friendlyName"
+                      [queryParams]="{similarity: '(' + target.preferredSymbol + ', ' + this.facetDataMap.get(pathType).facet + ')'}"></pharos-explore-list-button>
+                      <mat-paginator
+                        [pageSizeOptions]="[5, 10, 20, 50]"
+                        [pageSize]=pageDataMap.get(pathType).top
+                        [pageIndex]="pageDataMap.get(pathType).skip / pageDataMap.get(pathType).top"
+                        [length]="pageDataMap.get(pathType).total"
+                        [showFirstLastButtons]=true
+                        (page)="changePage($event, pathType)">
+                      </mat-paginator>
+                    </div>
+                    <pharos-generic-table fxHide.lt-md
+                      [showPaginator]="false"
+                      [highlightFunction]="highlightRow.bind(this)"
+                      [pageData]="pageDataMap.get(pathType)"
+                      [data]="targetsProps.pathwayMap.get(pathType)"
+                      [fieldsConfig]="pathwayFields"
+                      (rowClick)="changePath($event, pathType)">
+                    </pharos-generic-table>
+                    <pharos-generic-table fxHide.gt-sm
+                      [showPaginator]="false"
+                      [highlightFunction]="highlightRow.bind(this)"
+                      [pageData]="pageDataMap.get(pathType)"
+                      [data]="targetsProps.pathwayMap.get(pathType)"
+                      [fieldsConfig]="shortPathwayFields"
+                      (rowClick)="changePath($event, pathType)">
+                    </pharos-generic-table>
+                  </div>
+                </ng-template>
+              </mat-tab>
+            }
+          </mat-tab-group>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </article>
+} @else {
+  <article>
+    <mat-card id="pathways"
+      class="section-card"
+      (pharosScrollspy)="active('pathways')"
+      #pathways>
       <mat-card-content>
         <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
         No pathways found
       </mat-card-content>
     </mat-card>
   </article>
-</ng-template>
-<ng-template #headerrow>
-  <pharos-component-header [description]="description" [field]="field" [headerText]="'Pathways (' + getTotalPathwayCount() + ')'"></pharos-component-header>
-</ng-template>
-<article *ngIf="target?.pathwayMap?.size > 0; else nodata">
-  <mat-card id="pathways"
-            class="section-card"
-            (pharosScrollspy)="active('pathways')"
-            #pathways>
-    <mat-card-content>
-      <div *ngIf="loading" class="loadingIcon" fxLayoutAlign="center center">
-        <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
-      </div>
-      <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
-      <div class="lower-content">
-        <mat-tab-group>
-          <mat-tab *ngFor="let pathType of this.pathOrder"
-                   [label]="pathType + ' (' + getPathwayCount(pathType) + ')'"
-                   [matTooltip]="getTooltip('reactome')">
-            <ng-template matTabContent>
-              <div class="pathway-container"
-                   *ngIf="pathType == 'Reactome' && selectedStructure && target.pathwayMap.get(pathType).length > 0">
-                <mat-card-title>{{selectedStructure.name}} ({{selectedStructure.sourceID}})</mat-card-title>
-                <pharos-reactome-pathway-browser
-                  [symbol]="target.gene"
-                  [reactomeID]="selectedStructure.sourceID">
-                </pharos-reactome-pathway-browser>
-                <div fxLayout="row" fxLayoutAlign="space-around center">
-                  <div>
-                    <p class="slice-help">
-                      <mat-icon [color]="'primary'" class="help-icon">info</mat-icon>
-                      Click on a row in the table to change the structure displayed.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div class="pathway-table">
-              <div class="headerRow">
-                <pharos-explore-list-button [path]="'/targets'" [buttonText]="'Find Similar Targets'"
-                                            [facetName]="this.facetDataMap.get(pathType).friendlyName"
-                                            [queryParams]="{similarity: '(' + target.preferredSymbol + ', ' + this.facetDataMap.get(pathType).facet + ')'}"></pharos-explore-list-button>
-                <mat-paginator
-                  [pageSizeOptions]="[5, 10, 20, 50]"
-                  [pageSize]=pageDataMap.get(pathType).top
-                  [pageIndex]="pageDataMap.get(pathType).skip / pageDataMap.get(pathType).top"
-                  [length]="pageDataMap.get(pathType).total"
-                  [showFirstLastButtons]=true
-                  (page)="changePage($event, pathType)">
-                </mat-paginator>
-              </div>
-              <pharos-generic-table fxHide.lt-md
-                                    [showPaginator]="false"
-                                    [highlightFunction]="highlightRow.bind(this)"
-                                    [pageData]="pageDataMap.get(pathType)"
-                                    [data]="targetsProps.pathwayMap.get(pathType)"
-                                    [fieldsConfig]="pathwayFields"
-                                    (rowClick)="changePath($event, pathType)">
-              </pharos-generic-table>
-              <pharos-generic-table fxHide.gt-sm
-                                    [showPaginator]="false"
-                                    [highlightFunction]="highlightRow.bind(this)"
-                                    [pageData]="pageDataMap.get(pathType)"
-                                    [data]="targetsProps.pathwayMap.get(pathType)"
-                                    [fieldsConfig]="shortPathwayFields"
-                                    (rowClick)="changePath($event, pathType)">
-              </pharos-generic-table>
-              </div>
-            </ng-template>
-          </mat-tab>
-        </mat-tab-group>
-      </div>
-    </mat-card-content>
-  </mat-card>
-</article>
+}

@@ -22,12 +22,11 @@ import {MatInputModule} from '@angular/material/input';
  * table to display selectable fields
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatTableModule, MatCheckboxModule, MatTooltip, MatIcon, MatFormFieldModule, MatInputModule],
-  selector: 'pharos-facet-table',
-  templateUrl: './facet-table.component.html',
-  styleUrls: ['./facet-table.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+    imports: [CommonModule, MatTableModule, MatCheckboxModule, MatTooltip, MatIcon, MatFormFieldModule, MatInputModule],
+    selector: 'pharos-facet-table',
+    templateUrl: './facet-table.component.html',
+    styleUrls: ['./facet-table.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FacetTableComponent implements OnInit, OnDestroy {
 

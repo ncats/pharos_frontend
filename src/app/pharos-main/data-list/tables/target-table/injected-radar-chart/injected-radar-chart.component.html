@@ -1,8 +1,10 @@
 <div class="injected-radar">
-<pharos-radar-chart
-  [id]="accession"
-  [data]="[hgData]"
-  [size]="'small'"
-  [origin]="'knowledge'"
-  *ngIf="hgData && hgData.length"></pharos-radar-chart>
+  @if (hgData && hgData.length) {
+    <pharos-radar-chart
+      [id]="accession"
+      [data]="[hgData]"
+      [size]="'small'"
+      [origin]="'knowledge'"
+    ></pharos-radar-chart>
+  }
 </div>

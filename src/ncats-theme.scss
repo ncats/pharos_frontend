@@ -1,5 +1,6 @@
 @use '@angular/material' as mat;
-@import './partials/ncats-theme';
+@forward './partials/ncats-theme';
+@use './partials/ncats-theme' as *;
 // TODO(v15): As of v15 mat.legacy-core no longer includes default typography styles.
 //  The following line adds:
 //    1. Default typography styles for all components

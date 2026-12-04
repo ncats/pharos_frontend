@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PharosLoadingSpinnerComponent } from './pharos-loading-spinner.component';
 
@@ -6,7 +6,7 @@ describe('PharosLoadingSpinnerComponent', () => {
   let component: PharosLoadingSpinnerComponent;
   let fixture: ComponentFixture<PharosLoadingSpinnerComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({ })
     .compileComponents();
   }));

@@ -29,13 +29,12 @@ import {MatTooltip} from '@angular/material/tooltip';
 import {MatButtonModule} from '@angular/material/button';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatSlideToggle, MatFormFieldModule, MatInputModule, FormsModule, MatButtonModule,
-    MatAutocomplete, MatOption, MatIcon, MatRadioModule, MatTooltip, MatAutocompleteTrigger, ReactiveFormsModule],
-  selector: 'pharos-expression-heat-map',
-  templateUrl: './expression-heat-map.component.html',
-  styleUrls: ['./expression-heat-map.component.scss'],
-  encapsulation: ViewEncapsulation.None
+    imports: [CommonModule, MatSlideToggle, MatFormFieldModule, MatInputModule, FormsModule, MatButtonModule,
+        MatAutocomplete, MatOption, MatIcon, MatRadioModule, MatTooltip, MatAutocompleteTrigger, ReactiveFormsModule],
+    selector: 'pharos-expression-heat-map',
+    templateUrl: './expression-heat-map.component.html',
+    styleUrls: ['./expression-heat-map.component.scss'],
+    encapsulation: ViewEncapsulation.None
 })
 export class ExpressionHeatMapComponent extends DynamicPanelComponent implements OnInit, OnChanges {
   filterControl = new UntypedFormControl();

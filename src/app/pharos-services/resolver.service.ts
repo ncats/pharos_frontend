@@ -1,5 +1,5 @@
 import {Inject, Injectable, OnDestroy, PLATFORM_ID} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import {MolChangeService} from '../tools/marvin-sketcher/services/mol-change.service';
 import {isPlatformBrowser} from '@angular/common';
 import {takeUntil} from 'rxjs/operators';

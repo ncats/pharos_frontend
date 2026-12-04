@@ -8,11 +8,10 @@ import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
 import {MatTableModule} from '@angular/material/table';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatAccordion, MatExpansionModule, MatTableModule],
-  selector: 'pharos-stats-page',
-  templateUrl: './stats-page.component.html',
-  styleUrls: ['./stats-page.component.scss']
+    imports: [CommonModule, MatAccordion, MatExpansionModule, MatTableModule],
+    selector: 'pharos-stats-page',
+    templateUrl: './stats-page.component.html',
+    styleUrls: ['./stats-page.component.scss']
 })
 export class StatsPageComponent extends DynamicPanelComponent implements OnInit, OnDestroy {
 

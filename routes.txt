@@ -1,6 +1,5 @@
 /
 /api
-/faq
 /about
 /usecases
 /usecases/illuminatingDarkTargets

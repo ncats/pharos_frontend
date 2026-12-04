@@ -3,73 +3,98 @@
     [id]="model + '-' + crossModel + '-cross'"
     #targetDiseaseCross>
     <mat-card-content>
-      <div *ngIf="loading" class="loadingIcon" fxLayoutAlign="center center">
-        <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
-      </div>
+      @if (loading) {
+        <div class="loadingIcon" fxLayoutAlign="center center">
+          <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
+        </div>
+      }
       <pharos-component-header [description]="description" [tourType]="tourType" [headerText]="title"></pharos-component-header>
-      <div class="card-list" *ngIf="!heatmapWasRun">
-        <mat-card>
-          <mat-card-content class="linkContainer" fxLayout="column" fxLayoutAlign="space-around center">
-          <span class="mat-title">
-            Interactive Heatmap
-          </span>
-            <div fxFlex="1"></div>
-            <div class="toolImage">
-              <img [src]="'./assets/images/heatmap.png'" width="100%" alt="Thumbnail image of a heatmap"/>
-            </div>
-            <div fxFlex="1"></div>
-            <div class="toolDescription">
-              Create an interactive heatmap of {{title | lowercase}}.
-            </div>
-            <div class="toolLinkButton" id="search-method">
-            </div>
-            <div class="toolLinkButton">
-              <div></div>
-              <button
-                class="tool-button" mat-raised-button [color]="'primary'"
-                (click)="initialize()">Create Heatmap
-                <mat-icon>developer_board</mat-icon>
-              </button>
-            </div>
-          </mat-card-content>
-        </mat-card>
-        <mat-card>
-          <mat-card-content class="linkContainer" fxLayout="column" fxLayoutAlign="space-around center">
-          <span class="mat-title">
-            Download
-          </span>
-            <div fxFlex="1"></div>
-            <div fxFlex="1"></div>
-            <div class="toolDescription">
-              Download all {{title | lowercase}} for this list.
-            </div>
-            <div fxFlex="1"></div>
-            <div class="toolLinkButton">
-              <div></div>
-              <ng-container *ngIf="false; else downloadButton"></ng-container>
-            </div>
-          </mat-card-content>
-        </mat-card>
-      </div>
+      @if (!heatmapWasRun) {
+        <div class="card-list">
+          <mat-card>
+            <mat-card-content class="linkContainer" fxLayout="column" fxLayoutAlign="space-around center">
+              <span class="mat-title">
+                Interactive Heatmap
+              </span>
+              <div fxFlex="1"></div>
+              <div class="toolImage">
+                <img [src]="'./assets/images/heatmap.png'" width="100%" alt="Thumbnail image of a heatmap"/>
+              </div>
+              <div fxFlex="1"></div>
+              <div class="toolDescription">
+                Create an interactive heatmap of {{title | lowercase}}.
+              </div>
+              <div class="toolLinkButton" id="search-method">
+              </div>
+              <div class="toolLinkButton">
+                <div></div>
+                <button
+                  class="tool-button" mat-raised-button [color]="'primary'"
+                  (click)="initialize()">Create Heatmap
+                  <mat-icon>developer_board</mat-icon>
+                </button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+          <mat-card>
+            <mat-card-content class="linkContainer" fxLayout="column" fxLayoutAlign="space-around center">
+              <span class="mat-title">
+                Download
+              </span>
+              <div fxFlex="1"></div>
+              <div fxFlex="1"></div>
+              <div class="toolDescription">
+                Download all {{title | lowercase}} for this list.
+              </div>
+              <div fxFlex="1"></div>
+              <div class="toolLinkButton">
+                <div></div>
+                @if (false) {
+                } @else {
+                  <button class="tool-button" mat-raised-button [color]="'primary'" matTooltip="Download {{model}} List Data"
+                    (click)="downloadData()">Download
+                    <mat-icon>download</mat-icon>
+                  </button>
+                  @if (results && results.length > 0) {
+                    <p>Hover over cells for a summary, click cells to see all details. Click the row label or column header to sort the data by that row or column.</p>
+                  }
+                }
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      }
 
-      <ng-container *ngIf="heatmapWasRun">
-        <div *ngIf="results?.length === 10000">
-          <mat-card-subtitle>Note</mat-card-subtitle>
-          <p>The current results are limited to the first 10,000 pairs of {{model}}s and {{crossModel}}s. Either filter
-            your list further, or download the full result set for offline analysis.
-          </p>
-        </div>
-        <div *ngIf="results.length === 0; else downloadButton">
-          <mat-card-subtitle>Note</mat-card-subtitle>
-          <p>No {{title}} were found.
-          </p>
-        </div>
-      </ng-container>
+      @if (heatmapWasRun) {
+        @if (results?.length === 10000) {
+          <div>
+            <mat-card-subtitle>Note</mat-card-subtitle>
+            <p>The current results are limited to the first 10,000 pairs of {{model}}s and {{crossModel}}s. Either filter
+              your list further, or download the full result set for offline analysis.
+            </p>
+          </div>
+        }
+        @if (results.length === 0) {
+          <div>
+            <mat-card-subtitle>Note</mat-card-subtitle>
+            <p>No {{title}} were found.
+            </p>
+          </div>
+        } @else {
+          <button class="tool-button" mat-raised-button [color]="'primary'" matTooltip="Download {{model}} List Data"
+            (click)="downloadData()">Download
+            <mat-icon>download</mat-icon>
+          </button>
+          @if (results && results.length > 0) {
+            <p>Hover over cells for a summary, click cells to see all details. Click the row label or column header to sort the data by that row or column.</p>
+          }
+        }
+      }
 
       <div class="heatmap-container"
-           [ngClass]="{halfHeight: showDetails, hidden: (!heatmapWasRun || results.lengt === 0) }">
+        [ngClass]="{halfHeight: showDetails, hidden: (!heatmapWasRun || results.lengt === 0) }">
         <pharos-heat-map [heatmapClicked]="heatmapClicked.bind(this)" [heatmapData]="activityMap"
-                         #heatMap></pharos-heat-map>
+        #heatMap></pharos-heat-map>
       </div>
 
       <div class="details-container" [ngClass]="{hidden: !showDetails}">
@@ -78,11 +103,11 @@
             <mat-card-title>
               Details:
               <a [matTooltip]="'Open the ' + crossModel + ' details page for ' + selectedData?.metadata.displayY"
-                 [href]="'/' + this.crossModelLink + '/' + (selectedData?.metadata.linkY || selectedData?.metadata.y)" target="_blank" rel="noreferrer">
+                [href]="'/' + this.crossModelLink + '/' + (selectedData?.metadata.linkY || selectedData?.metadata.y)" target="_blank" rel="noreferrer">
                 {{selectedData?.metadata.displayY}}<mat-icon [inline]="true">open_in_new</mat-icon>
               </a> -
               <a [matTooltip]="'Open the ' + model + ' details page for ' + selectedData?.metadata.displayX"
-                 [href]="'/' + this.modelLink + '/' + (selectedData?.metadata.linkX || selectedData?.metadata.x)" target="_blank" rel="noreferrer">
+                [href]="'/' + this.modelLink + '/' + (selectedData?.metadata.linkX || selectedData?.metadata.x)" target="_blank" rel="noreferrer">
                 {{selectedData?.metadata.displayX}}<mat-icon [inline]="true">open_in_new</mat-icon>
               </a>
             </mat-card-title>
@@ -91,9 +116,11 @@
               <mat-icon>close</mat-icon>
             </button>
           </div>
-          <div *ngIf="loadingDetails" class="loadingIcon" fxLayoutAlign="center center">
-            <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
-          </div>
+          @if (loadingDetails) {
+            <div class="loadingIcon" fxLayoutAlign="center center">
+              <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
+            </div>
+          }
           <ng-content></ng-content>
         </mat-card>
       </div>
@@ -101,12 +128,3 @@
     </mat-card-content>
   </mat-card>
 </article>
-
-
-<ng-template #downloadButton>
-  <button class="tool-button" mat-raised-button [color]="'primary'" matTooltip="Download {{model}} List Data"
-          (click)="downloadData()">Download
-    <mat-icon>download</mat-icon>
-  </button>
-  <p *ngIf="results && results.length > 0">Hover over cells for a summary, click cells to see all details. Click the row label or column header to sort the data by that row or column.</p>
-</ng-template>

@@ -11,12 +11,11 @@ import {DiseaseAssociationGridComponent} from '../disease-association-grid/disea
 import {MatIcon} from '@angular/material/icon';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatExpansionModule, MatTooltip, RouterModule, MatButtonModule,
-    DiseaseAssociationGridComponent, MatIcon],
-  selector: 'pharos-disease-card',
-  templateUrl: './disease-card.component.html',
-  styleUrls: ['./disease-card.component.scss']
+    imports: [CommonModule, MatExpansionModule, MatTooltip, RouterModule, MatButtonModule,
+        DiseaseAssociationGridComponent, MatIcon],
+    selector: 'pharos-disease-card',
+    templateUrl: './disease-card.component.html',
+    styleUrls: ['./disease-card.component.scss']
 })
 export class DiseaseCardComponent extends DynamicPanelBaseComponent implements OnInit {
 

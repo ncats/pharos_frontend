@@ -16,22 +16,21 @@ import {UseCaseData} from './use-case-data';
 import {Paragraph, Task} from '../models/use-case-step';
 import {CdkScrollable, CdkVirtualScrollViewport, ScrollDispatcher} from '@angular/cdk/scrolling';
 import {Subscription} from 'rxjs';
-import {CommonModule, isPlatformBrowser, Location} from '@angular/common';
+import { CommonModule, isPlatformBrowser, Location } from '@angular/common';
 import {UnfurlingMetaService} from '../pharos-services/unfurling-meta.service';
 import {JsonldService} from '../pharos-services/jsonld.service';
 import {Title} from '@angular/platform-browser';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatCardModule} from '@angular/material/card';
 import {MatNavList} from '@angular/material/list';
 import {TaskItemComponent} from '../tools/task-item/task-item.component';
 import {ReviewBannerService} from '../pharos-services/review-banner.service';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatCardModule, MatNavList, TaskItemComponent, CdkScrollable],
-  selector: 'pharos-use-cases',
-  templateUrl: './use-cases.component.html',
-  styleUrls: ['./use-cases.component.scss']
+    imports: [CommonModule, FlexLayoutModule, MatCardModule, MatNavList, TaskItemComponent, CdkScrollable],
+    selector: 'pharos-use-cases',
+    templateUrl: './use-cases.component.html',
+    styleUrls: ['./use-cases.component.scss']
 })
 export class UseCasesComponent implements OnInit, OnDestroy, AfterViewInit {
 

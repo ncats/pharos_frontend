@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MouseExpressionComponent } from './mouse-expression.component';
 import {AnatomogramHoverService} from '../../../../../../tools/anatomogram/anatomogram-hover.service';
@@ -10,7 +10,7 @@ describe('MouseExpressionComponent', () => {
   let component: MouseExpressionComponent;
   let fixture: ComponentFixture<MouseExpressionComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
           BrowserAnimationsModule

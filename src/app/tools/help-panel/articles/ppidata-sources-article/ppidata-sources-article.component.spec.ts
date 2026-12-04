@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PPIDataSourcesArticleComponent } from './ppidata-sources-article.component';
 
@@ -6,7 +6,7 @@ describe('PPIDataSourcesArticleComponent', () => {
   let component: PPIDataSourcesArticleComponent;
   let fixture: ComponentFixture<PPIDataSourcesArticleComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({ })
     .compileComponents();
   }));

@@ -9,32 +9,27 @@ import {
 } from '@angular/core';
 import {DynamicTablePanelComponent} from '../../../../../tools/dynamic-table-panel/dynamic-table-panel.component';
 import {PageData} from '../../../../../models/page-data';
-import {Ligand, LigandSerializer} from '../../../../../models/ligand';
+import {Ligand} from '../../../../../models/ligand';
 import {takeUntil} from 'rxjs/operators';
 import {DynamicServicesService} from '../../../../../pharos-services/dynamic-services.service';
-import {CommonModule, isPlatformBrowser} from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { MatTableDataSource } from '@angular/material/table';
 import {MatPaginatorModule, PageEvent} from '@angular/material/paginator';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatCardModule} from '@angular/material/card';
 import {ComponentHeaderComponent} from '../../../../../tools/component-header/component-header.component';
 import {ExploreListButtonComponent} from '../../../../../tools/explore-list-button/explore-list-button.component';
 import {TargetRelevanceTableComponent} from './target-relevance-table/target-relevance-table.component';
-import {PharosApiService} from '../../../../../pharos-services/pharos-api.service';
-import {ActivatedRoute} from '@angular/router';
-import {LIGANDACTIVITIESQUERY} from '../../../../../models/target-components';
 
 /**
  * shows what targets the ligand was tested on
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatCardModule, ComponentHeaderComponent, ExploreListButtonComponent,
-    MatPaginatorModule, TargetRelevanceTableComponent],
-  selector: 'pharos-target-relevance-panel',
-  templateUrl: './target-relevance-panel.component.html',
-  styleUrls: ['./target-relevance-panel.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+    imports: [FlexLayoutModule, MatCardModule, ComponentHeaderComponent, ExploreListButtonComponent, MatPaginatorModule, TargetRelevanceTableComponent],
+    selector: 'pharos-target-relevance-panel',
+    templateUrl: './target-relevance-panel.component.html',
+    styleUrls: ['./target-relevance-panel.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 
 export class TargetRelevancePanelComponent extends DynamicTablePanelComponent implements OnInit {
@@ -50,12 +45,11 @@ export class TargetRelevancePanelComponent extends DynamicTablePanelComponent im
   pageData: PageData;
 
   activitiesTargetDataSource = new MatTableDataSource<any>();
+  private activityGroups: any[] = [];
 
   constructor(
     @Inject(PLATFORM_ID) private platformID: any,
     private changeRef: ChangeDetectorRef,
-    private pharosApiService: PharosApiService,
-    private _route: ActivatedRoute,
     public dynamicServices: DynamicServicesService
   ) {
     super(dynamicServices);
@@ -73,44 +67,28 @@ export class TargetRelevancePanelComponent extends DynamicTablePanelComponent im
         if (this.data && this.data.ligands) {
           this.ligand = this.data.ligands;
           this.ligandProps = this.data.ligandsProps;
+          this.activityGroups = this.ligandProps.activities || [];
           if (isPlatformBrowser(this.platformID)) {
             this.loadingComplete();
           }
           this.pageData = new PageData({
-            total: this.ligand.targetCount,
+            total: this.activityGroups.length,
             skip: 0,
             top: 10
           });
-          this.activitiesTargetDataSource.data = this.ligandProps.activities;
+          this.activitiesTargetDataSource.data = this.activityGroups.slice(0, this.pageData.top);
           this.changeRef.markForCheck();
         }
       });
   }
 
   paginate(event: PageEvent) {
-    this.loadingStart();
     this.pageData.top = event.pageSize;
     this.pageData.skip = event.pageIndex * event.pageSize;
-
-    this.pharosApiService.adHocQuery(LIGANDACTIVITIESQUERY, {
-      term: this._route.snapshot.paramMap.get('id'),
-      activitytop: this.pageData.top,
-      activityskip: this.pageData.skip
-    })
-      .pipe(takeUntil(this.ngUnsubscribe))
-      .subscribe({
-        next: res => {
-          const serializer = new LigandSerializer();
-          const ligand = serializer.fromJson({activities: res.data.ligands.activities});
-          this.activitiesTargetDataSource.data = serializer._asProperties(ligand).activities;
-          this.loadingComplete(false);
-          this.changeRef.markForCheck();
-        },
-        error: err => {
-          console.log(err);
-          this.loadingComplete(false);
-          this.changeRef.markForCheck();
-        }
-      });
+    this.activitiesTargetDataSource.data = this.activityGroups.slice(
+      this.pageData.skip,
+      this.pageData.skip + this.pageData.top
+    );
+    this.changeRef.markForCheck();
   }
 }

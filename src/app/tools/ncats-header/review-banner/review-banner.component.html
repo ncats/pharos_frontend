@@ -1,4 +1,6 @@
-<div *ngIf="bannerService.bannerVisible()" class="floating-banner" @close>
-<!--  Banner text goes here. -->
-<!--  <button (click)="dismiss()">Dismiss</button> -->
-</div>
+@if (bannerService.bannerVisible()) {
+  <div class="floating-banner" @close>
+    <!--  Banner text goes here. -->
+    <!--  <button (click)="dismiss()">Dismiss</button> -->
+  </div>
+}

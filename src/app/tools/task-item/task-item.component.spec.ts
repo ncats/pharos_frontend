@@ -8,8 +8,9 @@ import {ActivatedRoute} from '@angular/router';
 import {MOCKACTIVATEDROUTE} from '../../../../test/mock-activate-route';
 import {AngularFireModule} from '@angular/fire/compat';
 import {COMMON_CONFIG} from '../../../../test/test-config';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import {RouterTestingModule} from '@angular/router/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('TaskItemComponent', () => {
   let component: TaskItemComponent;
@@ -17,16 +18,15 @@ describe('TaskItemComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        ApolloTestingModule,
+    imports: [ApolloTestingModule,
         AngularFireModule.initializeApp(COMMON_CONFIG),
-        HttpClientTestingModule,
-        RouterTestingModule
-      ],
-      providers: [
-        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE }
-      ]
-    })
+        RouterTestingModule],
+    providers: [
+        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+})
     .compileComponents();
   });
 

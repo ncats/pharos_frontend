@@ -1,47 +1,67 @@
-<div *ngIf="loading" class="loadingIcon" fxLayoutAlign="center center">
-  <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
-</div>
+@if (loading) {
+  <div class="loadingIcon" fxLayoutAlign="center center">
+    <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
+  </div>
+}
 <div class="twod-container">
   <div class="tissue-search" >
-  <mat-slide-toggle [(ngModel)]="tissueSearchOn" (change)="updateChart()">{{tissueSearchOn ? 'Tissue Search On' : 'Tissue Search Off'}}</mat-slide-toggle>
-    <ng-container *ngIf="!tissueSearchOn">
+    <mat-slide-toggle [(ngModel)]="tissueSearchOn" (change)="updateChart()">{{tissueSearchOn ? 'Tissue Search On' : 'Tissue Search Off'}}</mat-slide-toggle>
+    @if (!tissueSearchOn) {
       <mat-slide-toggle [(ngModel)]="showCells" (change)="updateChart()">Show Cell Types and Cell Lines</mat-slide-toggle>
       <mat-slide-toggle [(ngModel)]="showTissues" (change)="updateChart()">Show Tissues</mat-slide-toggle>
-    </ng-container>
-  <mat-form-field appearance="fill" *ngIf="!tissueSearchOn">
-    <mat-label>Filter Tissues by Name</mat-label>
-    <input matInput aria-label="Tissue Text Search" type="text" class="filter-tissues" [(ngModel)]="filterTextValue" (change)="tissueTextSearch($event)"/>
-    <button *ngIf="filterTextValue" matSuffix mat-icon-button aria-label="Clear" (click)="clearFilter()">
-      <mat-icon>close</mat-icon>
-    </button>
-  </mat-form-field>
-  <mat-form-field appearance="fill" *ngIf="tissueSearchOn">
-    <mat-label>Search Uberon Hierarchy</mat-label>
-    <input type="text"
-           aria-label="Tissue Select"
-           matInput (close)="tissueSelected($event)"
-           [formControl]="filterControl"
-           [matAutocomplete]="auto" #tissueInput>
-    <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
-      <mat-option *ngFor="let option of filteredOptions | async" [value]="option" (onSelectionChange)="tissueSelected($event)">
-        {{option}}
-      </mat-option>
-    </mat-autocomplete>
-    <button *ngIf="filterTissue" matSuffix mat-icon-button aria-label="Clear" (click)="clearFilter()">
-      <mat-icon>close</mat-icon>
-    </button>
-  </mat-form-field>
+    }
+    @if (!tissueSearchOn) {
+      <mat-form-field appearance="fill">
+        <mat-label>Filter Tissues by Name</mat-label>
+        <input matInput aria-label="Tissue Text Search" type="text" class="filter-tissues" [(ngModel)]="filterTextValue" (change)="tissueTextSearch($event)"/>
+        @if (filterTextValue) {
+          <button matSuffix mat-icon-button aria-label="Clear" (click)="clearFilter()">
+            <mat-icon>close</mat-icon>
+          </button>
+        }
+      </mat-form-field>
+    }
+    @if (tissueSearchOn) {
+      <mat-form-field appearance="fill">
+        <mat-label>Search Uberon Hierarchy</mat-label>
+        <input type="text"
+          aria-label="Tissue Select"
+          matInput (close)="tissueSelected($event)"
+          [formControl]="filterControl"
+          [matAutocomplete]="auto" #tissueInput>
+        <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
+          @for (option of filteredOptions | async; track option) {
+            <mat-option [value]="option" (onSelectionChange)="tissueSelected($event)">
+              {{option}}
+            </mat-option>
+          }
+        </mat-autocomplete>
+        @if (filterTissue) {
+          <button matSuffix mat-icon-button aria-label="Clear" (click)="clearFilter()">
+            <mat-icon>close</mat-icon>
+          </button>
+        }
+      </mat-form-field>
+    }
 
-  <mat-radio-group *ngIf="tissueSearchOn" class="ancestor-radio-group" [(ngModel)]="selectedAncestor" (change)="changeAncestor()">
-    <mat-radio-button class="ancestor-radio-button" *ngFor="let tissue of tissueAncestors" [value]="tissue.name">
-      {{tissue}}
-    </mat-radio-button>
-  </mat-radio-group>
+    @if (tissueSearchOn) {
+      <mat-radio-group class="ancestor-radio-group" [(ngModel)]="selectedAncestor" (change)="changeAncestor()">
+        @for (tissue of tissueAncestors; track tissue) {
+          <mat-radio-button class="ancestor-radio-button" [value]="tissue.name">
+            {{tissue}}
+          </mat-radio-button>
+        }
+      </mat-radio-group>
+    }
   </div>
   <div class="help-row" [matTooltip]="'Select a tissue in the dropdown above, or on the Circle Plot, or on the Anatomagram to filter the heatmap.'">
     <mat-icon>filter_alt</mat-icon>
-    <span *ngIf="selectedUberon && selectedUberon.name"><label>Filter:</label><b> {{selectedUberon.name}}</b> <span class="light"> ({{selectedUberon.uid}})</span></span>
-    <span *ngIf="!selectedUberon || !selectedUberon.name"><label>Filter:</label><b> none</b></span>
+    @if (selectedUberon && selectedUberon.name) {
+      <span><label>Filter:</label><b> {{selectedUberon.name}}</b> <span class="light"> ({{selectedUberon.uid}})</span></span>
+    }
+    @if (!selectedUberon || !selectedUberon.name) {
+      <span><label>Filter:</label><b> none</b></span>
+    }
   </div>
   <div class="help-row" [matTooltip]="'Click the header labels to sort by a different data source.'">
     <mat-icon>sort</mat-icon>

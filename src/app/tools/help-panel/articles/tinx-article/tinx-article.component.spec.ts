@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TinxArticleComponent } from './tinx-article.component';
 
@@ -6,7 +6,7 @@ describe('TinxArticleComponent', () => {
   let component: TinxArticleComponent;
   let fixture: ComponentFixture<TinxArticleComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({ })
     .compileComponents();
   }));

@@ -1,7 +1,7 @@
+import { provideServerRendering } from '@angular/ssr';
 import {ApplicationConfig, importProvidersFrom, mergeApplicationConfig} from '@angular/core';
-import {provideServerRendering} from '@angular/platform-server';
 import {appConfig} from './app.config';
-import {FlexLayoutServerModule} from '@angular/flex-layout/server';
+import {FlexLayoutServerModule} from '@ngbracket/ngx-layout/server';
 
 
 const serverConfig: ApplicationConfig = {

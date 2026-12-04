@@ -1,14 +1,4 @@
-<ng-template #nodata>
-  <mat-card id="ppi"
-            class="section-card"
-            (pharosScrollspy)="active('ppi')"
-            #ppi>
-    <mat-card-content>
-      <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
-      No protein-protein interactions found
-    </mat-card-content>
-  </mat-card>
-</ng-template>
+
 
 <ng-template #headerrow>
   <pharos-component-header [description]="description" [field]="field" [headerText]="'Protein-Protein Interactions (' + target?.ppiCount + ')'">
@@ -16,55 +6,73 @@
 </ng-template>
 
 <article>
-  <mat-card id="ppi" *ngIf="target && target.ppiCount > 0; else nodata"
-            class="section-card"
-            (pharosScrollspy)="active('ppi')"
-            #ppi>
-    <mat-card-content>
-      <div *ngIf="loading" class="loadingIcon" fxLayoutAlign="center center">
-        <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
-      </div>
-      <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
-      <div class="headerRow" >
-        <div>
-          <pharos-explore-list-button [path]="'/targets'" [queryParams]="{associatedTarget:target.preferredSymbol}"
-                                      [buttonText]="'Explore Interacting Targets'"></pharos-explore-list-button>
-        </div>
-        <mat-paginator
-          [pageSize]=pageData.top
-          [pageIndex]="pageData.skip / pageData.top"
-          [length]=pageData.total
-          [hidePageSize]="true"
-          [showFirstLastButtons]=true
-          (page)="paginate($event)"
+  @if (target && target.ppiCount > 0) {
+    <mat-card id="ppi"
+      class="section-card"
+      (pharosScrollspy)="active('ppi')"
+      #ppi>
+      <mat-card-content>
+        @if (loading) {
+          <div class="loadingIcon" fxLayoutAlign="center center">
+            <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
+          </div>
+        }
+        <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
+        <div class="headerRow" >
+          <div>
+            <pharos-explore-list-button [path]="'/targets'" [queryParams]="{associatedTarget:target.preferredSymbol}"
+            [buttonText]="'Explore Interacting Targets'"></pharos-explore-list-button>
+          </div>
+          <mat-paginator
+            [pageSize]=pageData.top
+            [pageIndex]="pageData.skip / pageData.top"
+            [length]=pageData.total
+            [hidePageSize]="true"
+            [showFirstLastButtons]=true
+            (page)="paginate($event)"
           #ppipaginator></mat-paginator>
-      </div>
-      <ul class="link-list">
-        <li>
-          <ncats-property-display class="mat-title" [showLabel]="false"
-                                  matTooltip="See interacting proteins on String-db.org"
-                                  matTooltipClass="pharos-tooltip"
-                                  matTooltipPosition="after"
-                                  [property]="{term:'See Interactions on String-DB', externalLink:'https://string-db.org/network/homo_sapiens/' + target.gene}">
-          </ncats-property-display>
-        </li>
-      </ul>
-      <div class="target-ppi-grid">
-        <div *ngFor="let ppi of target.ppis">
-          <pharos-target-card [target]="ppi" [apiSources]="apiSources"></pharos-target-card>
         </div>
-      </div>
-      <div *ngIf="isSmallScreen">
-        <mat-paginator
-          [pageSize]=pageData.top
-          [pageIndex]="pageData.skip / pageData.top"
-          [length]=pageData.total
-          [hidePageSize]="true"
-          [showFirstLastButtons]=true
-          (page)="paginate($event)"
-          #ppipaginator></mat-paginator>
-      </div>
-    </mat-card-content>
-  </mat-card>
+        <ul class="link-list">
+          <li>
+            <ncats-property-display class="mat-title" [showLabel]="false"
+              matTooltip="See interacting proteins on String-db.org"
+              matTooltipClass="pharos-tooltip"
+              matTooltipPosition="after"
+              [property]="{term:'See Interactions on String-DB', externalLink:'https://string-db.org/network/homo_sapiens/' + target.gene}">
+            </ncats-property-display>
+          </li>
+        </ul>
+        <div class="target-ppi-grid">
+          @for (ppi of target.ppis; track ppi) {
+            <div>
+              <pharos-target-card [target]="ppi" [apiSources]="apiSources"></pharos-target-card>
+            </div>
+          }
+        </div>
+        @if (isSmallScreen) {
+          <div>
+            <mat-paginator
+              [pageSize]=pageData.top
+              [pageIndex]="pageData.skip / pageData.top"
+              [length]=pageData.total
+              [hidePageSize]="true"
+              [showFirstLastButtons]=true
+              (page)="paginate($event)"
+            #ppipaginator></mat-paginator>
+          </div>
+        }
+      </mat-card-content>
+    </mat-card>
+  } @else {
+    <mat-card id="ppi"
+      class="section-card"
+      (pharosScrollspy)="active('ppi')"
+      #ppi>
+      <mat-card-content>
+        <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
+        No protein-protein interactions found
+      </mat-card-content>
+    </mat-card>
+  }
   <pharos-community-data-panel [apis]="target.communityAPIs" [section]="field"></pharos-community-data-panel>
 </article>

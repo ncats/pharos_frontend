@@ -1,28 +1,31 @@
-<mat-card class="resource-card" *ngIf="dataResource">
-  <div fxLayout="row" fxLayoutAlign="end start">
-    <b>{{dataResource.resourceType}}</b>
-  </div>
-
-  <div class="mat-subheading-2">
-    <ncats-property-display [showLabel]="false" [property]="{term:displayName(), externalLink: dataResource.dataRepository.repositoryUrl}"></ncats-property-display>
-  </div>
-
-  <div fxLayout="row">
-    <div fxFlex="33" fxLayoutAlign="space-around start">
-
-      <div class="thumb-holder">
-        <div *ngIf="dataResource.hasStructureInfo(); then structureBlock else staticImageBlock"></div>
-        <ng-template #structureBlock><img [src]=dataResource.parseSmiles() alt="image for {{dataResource.name}}"></ng-template>
-        <ng-template #staticImageBlock><img src='./assets/images/resource-types/{{dataResource.resourceImageName}}.png'
-                                            alt="image for {{displayName()}}" class="resource-thumb"></ng-template>
+@if (dataResource) {
+  <mat-card class="resource-card">
+    <div fxLayout="row" fxLayoutAlign="end start">
+      <b>{{dataResource.resourceType}}</b>
+    </div>
+    <div class="mat-subheading-2">
+      <ncats-property-display [showLabel]="false" [property]="{term:displayName(), externalLink: dataResource.dataRepository.repositoryUrl}"></ncats-property-display>
+    </div>
+    <div fxLayout="row">
+      <div fxFlex="33" fxLayoutAlign="space-around start">
+        <div class="thumb-holder">
+          @if (dataResource.hasStructureInfo()) {
+            <img [src]=dataResource.parseSmiles() alt="image for {{dataResource.name}}">
+          } @else {
+            <img src='./assets/images/resource-types/{{dataResource.resourceImageName}}.png'
+              alt="image for {{displayName()}}" class="resource-thumb">
+          }
+        </div>
+      </div>
+      <div fxFlex="66" class="resource-data">
+        <ul>
+          @for (prop of dataResource.displayProperties; track prop) {
+            <li>
+              <ncats-property-display [property]="prop" [showLabel]="true"></ncats-property-display>
+            </li>
+          }
+        </ul>
       </div>
     </div>
-    <div fxFlex="66" class="resource-data">
-      <ul>
-        <li *ngFor="let prop of dataResource.displayProperties">
-          <ncats-property-display [property]="prop" [showLabel]="true"></ncats-property-display>
-        </li>
-      </ul>
-    </div>
-  </div>
-</mat-card>
+  </mat-card>
+}

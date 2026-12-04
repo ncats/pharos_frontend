@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { DiseaseCardComponent } from './disease-card.component';
 import {TESTTARGET} from '../../../../../../../../test/test-target';
 import {ActivatedRoute} from '@angular/router';
@@ -9,7 +9,7 @@ describe('DiseaseCardComponent', () => {
   let component: DiseaseCardComponent;
   let fixture: ComponentFixture<DiseaseCardComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       providers: [
         { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE }

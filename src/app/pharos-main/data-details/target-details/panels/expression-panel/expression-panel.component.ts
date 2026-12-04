@@ -10,7 +10,7 @@ import {
 import {DynamicPanelComponent} from '../../../../../tools/dynamic-panel/dynamic-panel.component';
 import {Target} from '../../../../../models/target';
 import {Subject} from 'rxjs';
-import {CommonModule, isPlatformBrowser, NgTemplateOutlet} from '@angular/common';
+import { CommonModule, isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import {DynamicServicesService} from '../../../../../pharos-services/dynamic-services.service';
 import {HeatMapData} from '../../../../../tools/visualizations/heat-map/heat-map.component';
 import {takeUntil} from 'rxjs/operators';
@@ -37,12 +37,11 @@ import {AnatomogramComponent} from '../../../../../tools/anatomogram/anatomogram
  * expression panel component
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatCardModule, ScrollspyDirective, ComponentHeaderComponent, ExpressionHeatMapComponent, AnatomogramComponent,
-    MatTabsModule, NgTemplateOutlet, PackCircleComponent, MatTooltip, CommunityDataPanelComponent, ExpressionDetailsComponent],
-  selector: 'pharos-expression-panel',
-  templateUrl: './expression-panel.component.html',
-  styleUrls: ['./expression-panel.component.scss']
+    imports: [CommonModule, MatCardModule, ScrollspyDirective, ComponentHeaderComponent, ExpressionHeatMapComponent, AnatomogramComponent,
+        MatTabsModule, NgTemplateOutlet, PackCircleComponent, MatTooltip, CommunityDataPanelComponent, ExpressionDetailsComponent],
+    selector: 'pharos-expression-panel',
+    templateUrl: './expression-panel.component.html',
+    styleUrls: ['./expression-panel.component.scss']
 })
 export class ExpressionPanelComponent extends DynamicPanelComponent implements OnInit, OnDestroy {
 
@@ -177,9 +176,14 @@ export class ExpressionPanelComponent extends DynamicPanelComponent implements O
   }
 
   updateHeatmapData() {
-    this.uberonExpressionMap = new HeatMapData('Data Source', 'Tissue', 'JensenLab TISSUES');
+    this.shadingMap = new Map<string, Map<string, number>>();
+    this.uberonExpressionMap = new HeatMapData('Data Source', 'Tissue');
     this.uberonExpressionMap.xSortFunction = this.sortDataSources.bind(this);
     this.setMapData(this.uberonExpressionMap, this.target?.expressions, this.target?.gtex);
+    const preferredSources = ['JensenLab TISSUES', 'HPA RNA', 'HPA Protein', 'HPM Protein', 'GTEx - Male', 'GTEx - Female'];
+    this.shadingKey = preferredSources.find(source => this.shadingMap.get(source)?.size > 0)
+      || this.shadingMap.keys().next().value || '';
+    this.uberonExpressionMap.ySort = this.shadingKey;
   }
   source2color(source: string): string {
     const num = this.source2number(source);
@@ -223,7 +227,7 @@ export class ExpressionPanelComponent extends DynamicPanelComponent implements O
 
   addToShadingMap(type, uid, value) {
     let existingMap;
-    if (uid && uid.startsWith('UBERON')) {
+    if (uid?.startsWith('UBERON') && typeof value === 'number' && Number.isFinite(value)) {
       if (this.shadingMap.has(type)) {
         existingMap = this.shadingMap.get(type);
       } else {
@@ -288,8 +292,8 @@ export class ExpressionPanelComponent extends DynamicPanelComponent implements O
         const obj = {name: expression.uberon.name, uid: expression.uberon.uid};
         this.expressionInfoService.trySet(obj);
       }
-      this.addToShadingMap(gtexmale, expression.uberon?.uid, expression.tpm_rank);
-      this.addToShadingMap(gtexfemale, expression.uberon?.uid, expression.tpm_rank);
+      this.addToShadingMap(gtexmale, expression.uberon?.uid, expression.tpm_male_rank ?? expression.tpm_rank);
+      this.addToShadingMap(gtexfemale, expression.uberon?.uid, expression.tpm_female_rank ?? expression.tpm_rank);
       if (expression.tpm_male) {
         heatMapData.addPoint(gtexmale, expression.uberon?.name || expression.tissue,
           expression.tpm_male + ' TPM', expression.tpm_male_rank, expression.uberon, {});

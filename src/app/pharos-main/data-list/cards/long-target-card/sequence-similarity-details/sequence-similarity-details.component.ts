@@ -6,14 +6,13 @@ import {
 } from '../../../../../tools/generic-table/components/property-display/property-display.component';
 
 @Component({
-  standalone: true,
-  imports: [
-    MatCardSubtitle,
-    PropertyDisplayComponent
-  ],
-  selector: 'pharos-sequence-similarity-details',
-  templateUrl: './sequence-similarity-details.component.html',
-  styleUrls: ['../long-target-card.component.scss']
+    imports: [
+        MatCardSubtitle,
+        PropertyDisplayComponent
+    ],
+    selector: 'pharos-sequence-similarity-details',
+    templateUrl: './sequence-similarity-details.component.html',
+    styleUrls: ['../long-target-card.component.scss']
 })
 export class SequenceSimilarityDetailsComponent extends GeneDetailsComponent implements OnInit {
 

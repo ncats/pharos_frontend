@@ -1,14 +1,14 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TbioSummaryComponent } from './tbio-summary.component';
 import {TESTTARGET} from '../../../../../../../../../test/test-target';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 
 describe('TbioSummaryComponent', () => {
   let component: TbioSummaryComponent;
   let fixture: ComponentFixture<TbioSummaryComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         FlexLayoutModule

@@ -7,14 +7,13 @@ import {
 } from '../../data-details/target-details/panels/disease-source-panel/disease-association-grid/disease-association-grid.component';
 
 @Component({
-  standalone: true,
-  imports: [
-    CrossListHeatmapComponent,
-    DiseaseAssociationGridComponent
-  ],
-  selector: 'pharos-disease-target-heatmap',
-  templateUrl: './disease-target-heatmap.component.html',
-  styleUrls: ['./disease-target-heatmap.component.scss']
+    imports: [
+        CrossListHeatmapComponent,
+        DiseaseAssociationGridComponent
+    ],
+    selector: 'pharos-disease-target-heatmap',
+    templateUrl: './disease-target-heatmap.component.html',
+    styleUrls: ['./disease-target-heatmap.component.scss']
 })
 export class DiseaseTargetHeatmapComponent extends DynamicPanelComponent implements OnInit {
 

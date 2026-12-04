@@ -16,7 +16,7 @@ import {DataSource} from '../models/dataSource';
 import {ActivatedRoute, RouterLink} from '@angular/router';
 import {DynamicServicesService} from '../pharos-services/dynamic-services.service';
 import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatCardModule} from '@angular/material/card';
 import {GenericTableComponent} from '../tools/generic-table/generic-table.component';
 import {MatListModule, MatNavList} from '@angular/material/list';
@@ -27,9 +27,8 @@ import {ReviewBannerService} from '../pharos-services/review-banner.service';
  * about page component
  */
 @Component({
-    standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatCardModule, GenericTableComponent, MatNavList, MatIconModule,
-    MatListModule, RouterLink],
+    imports: [CommonModule, FlexLayoutModule, MatCardModule, GenericTableComponent, MatNavList, MatIconModule,
+        MatListModule, RouterLink],
     selector: 'pharos-about-page',
     templateUrl: './about-page.component.html',
     styleUrls: ['./about-page.component.scss']

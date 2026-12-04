@@ -1,7 +1,7 @@
 // Import theming functions
 @use '@angular/material' as mat;
 // Import your custom theme
-@import '../../../partials/ncats-theme';
+@use '../../../partials/ncats-theme' as *;
 
 .typeahead-field {
   width: 90%;
@@ -9,7 +9,7 @@
 
 span.search-highlight {
   font-weight: 900;
-  color: mat.get-color-from-palette($pharos-app-primary);
+  color: mat.m2-get-color-from-palette($pharos-app-primary);
   text-decoration: underline;
 }
 

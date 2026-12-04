@@ -39,7 +39,6 @@ export class PharosAuthService {
   doLogin(dialogRef: MatDialogRef<any>, providerName: string) {
     if (!this.providers) {
       this.providers = new Map<string, firebase.auth.AuthProvider>([
-        ['facebook', new firebase.auth.FacebookAuthProvider()],
         ['google', new firebase.auth.GoogleAuthProvider()],
         ['twitter', new firebase.auth.TwitterAuthProvider()],
         ['github', new firebase.auth.GithubAuthProvider()],
@@ -49,7 +48,11 @@ export class PharosAuthService {
     return new Promise<any>((resolve, reject) => {
       return this.afAuth.signInWithPopup(provider)
         .then(res => {
-          this.fetchUserProfile(res.user);
+          const providerProfile = res.additionalUserInfo?.profile as Record<string, unknown> | null;
+          const photo = providerProfile?.['picture'] || providerProfile?.['avatar_url'];
+          if (typeof photo === 'string') {
+            this.pharosProfileService.useProviderPhotoURL(photo);
+          }
           dialogRef.close();
         }, err => {
           console.log(err);

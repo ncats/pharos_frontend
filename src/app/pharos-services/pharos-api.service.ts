@@ -1,12 +1,12 @@
 import {Inject, Injectable, PLATFORM_ID} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import {BehaviorSubject, forkJoin, Observable, of, Subject, map, mergeMap, tap, catchError} from 'rxjs';
 import {ActivatedRouteSnapshot, ParamMap} from '@angular/router';
 import {PharosConfig} from '../../config/pharos-config';
 import {PharosBase} from '../models/pharos-base';
 import {PageData} from '../models/page-data';
 import {Facet, UpsetOptions} from '../models/facet';
-import {Apollo, QueryRef} from 'apollo-angular';
+import {Apollo} from 'apollo-angular';
 import gql from 'graphql-tag';
 import {SelectedFacetService} from '../pharos-main/data-list/filter-panel/selected-facet.service';
 import {AngularFirestore} from '@angular/fire/compat/firestore';
@@ -216,10 +216,7 @@ export class PharosApiService {
    */
   returnedObject: any = {};
 
-  openQueries: Map<string, QueryRef<any>> = new Map<string, QueryRef<any>>();
-
   detailsQuery: any;
-  detailsWatchQuery: any;
 
   listQuery: any;
 
@@ -491,35 +488,8 @@ export class PharosApiService {
       variables
     });
 
-    const watchDetailsQuery = this.apollo.watchQuery({
-      query: this.detailsQuery,
-      variables
-    });
-
-    this.openQueries.set(`${path}-details`, watchDetailsQuery);
     return fetchQuery;
   }
-
-  // TODO : okay to delete?
-  // fetchMore(path, addtParams) {
-  //   const watchQuery = this.openQueries.get(`${path}-details`);
-  //   watchQuery.fetchMore({
-  //     variables: addtParams,
-  //     // We are able to figure out which offset to use because it matches
-  //     // the feed length, but we could also use state, or the previous
-  //     // variables to calculate this (see the cursor example below)
-  //     updateQuery: (prev, {fetchMoreResult}) => {
-  //       // return fetchMoreResult;
-  //       if (!fetchMoreResult) {
-  //         return prev;
-  //       }
-  //       return fetchMoreResult;
-  //     },
-  //   }).then(res => {
-  //     return res;
-  //   });
-  //   return watchQuery;
-  // }
 
   /**
    * retrieves and cleans up the params to be used as variables in a facet search

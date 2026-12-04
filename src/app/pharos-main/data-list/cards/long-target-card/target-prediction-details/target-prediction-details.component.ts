@@ -10,20 +10,18 @@ import {
 } from '../../../../../tools/generic-table/components/property-display/property-display.component';
 import {StructureViewComponent} from '../../../../../tools/structure-view/structure-view.component';
 import {MatTooltip} from '@angular/material/tooltip';
-import {CommonModule} from '@angular/common';
+
 
 @Component({
-  standalone: true,
-  imports: [
-      CommonModule,
+    imports: [
     MatCardSubtitle,
     PropertyDisplayComponent,
     StructureViewComponent,
     MatTooltip
-  ],
-  selector: 'pharos-target-prediction-details',
-  templateUrl: './target-prediction-details.component.html',
-  styleUrls: ['../long-target-card.component.scss']
+],
+    selector: 'pharos-target-prediction-details',
+    templateUrl: './target-prediction-details.component.html',
+    styleUrls: ['../long-target-card.component.scss']
 })
 
 export class TargetPredictionDetailsComponent extends GeneDetailsComponent implements OnInit {

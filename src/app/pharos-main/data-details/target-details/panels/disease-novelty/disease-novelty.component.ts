@@ -11,7 +11,7 @@ import {DynamicPanelComponent} from '../../../../../tools/dynamic-panel/dynamic-
 import {PharosPoint} from '../../../../../models/pharos-point';
 import {Target} from '../../../../../models/target';
 import {takeUntil} from 'rxjs/operators';
-import {CommonModule, isPlatformBrowser} from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {DynamicServicesService} from '../../../../../pharos-services/dynamic-services.service';
 import {PackCircleComponent, PackCircleConfig} from '../../../../../tools/visualizations/pack-circle/pack-circle.component';
 import {CentralStorageService} from '../../../../../pharos-services/central-storage.service';
@@ -22,12 +22,11 @@ import {MatCardModule} from '@angular/material/card';
 import {TinxScatterplotCardComponent} from './tinx-scatterplot-card/tinx-scatterplot-card.component';
 
 @Component({
-  standalone: true,
-  imports: [ CommonModule, PackCircleComponent, MatCardModule, ComponentHeaderComponent, ScrollspyDirective, TinxScatterplotCardComponent
-  ],
-  selector: 'pharos-disease-novelty',
-  templateUrl: './disease-novelty.component.html',
-  styleUrls: ['./disease-novelty.component.scss']
+    imports: [CommonModule, PackCircleComponent, MatCardModule, ComponentHeaderComponent, ScrollspyDirective, TinxScatterplotCardComponent
+    ],
+    selector: 'pharos-disease-novelty',
+    templateUrl: './disease-novelty.component.html',
+    styleUrls: ['./disease-novelty.component.scss']
 })
 export class DiseaseNoveltyComponent extends DynamicPanelComponent implements OnInit, OnDestroy {
 
@@ -110,7 +109,7 @@ export class DiseaseNoveltyComponent extends DynamicPanelComponent implements On
             this.target.tinx.map(point => {
               if (point.disease) {
                 const p: PharosPoint = new PharosPoint({
-                  label: point.doid,
+                  label: point.disease.doid,
                   x: point.novelty,
                   y: point.score,
                   name: point.disease.name

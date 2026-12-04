@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { StructureViewComponent } from './structure-view.component';
 import {PharosProperty} from '../../models/pharos-property';
@@ -7,7 +7,7 @@ describe('StructureViewComponent', () => {
   let component: StructureViewComponent;
   let fixture: ComponentFixture<StructureViewComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({ })
     .compileComponents();
   }));

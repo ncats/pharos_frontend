@@ -7,8 +7,8 @@ import { Facet } from 'src/app/models/facet';
 import {MolChangeService} from '../../../../../tools/marvin-sketcher/services/mol-change.service';
 import {Router} from '@angular/router';
 import {DynamicServicesService} from '../../../../../pharos-services/dynamic-services.service';
-import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatCardModule} from '@angular/material/card';
 import {ScrollspyDirective} from '../../../../../tools/sidenav-panel/directives/scrollspy.directive';
 import {ComponentHeaderComponent} from '../../../../../tools/component-header/component-header.component';
@@ -22,13 +22,11 @@ import {
 import {CommunityDataPanelComponent} from '../../../../../tools/community-data-panel/community-data-panel.component';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatCardModule, ScrollspyDirective, ComponentHeaderComponent, MatTooltip,
-    MatButtonModule, MatIconModule, StructureViewComponent, PropertyDisplayComponent, CommunityDataPanelComponent],
-  selector: 'pharos-ligand-details',
-  templateUrl: './ligand-details.component.html',
-  styleUrls: ['./ligand-details.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+    imports: [FlexLayoutModule, MatCardModule, ScrollspyDirective, ComponentHeaderComponent, MatTooltip, MatButtonModule, MatIconModule, StructureViewComponent, PropertyDisplayComponent, CommunityDataPanelComponent],
+    selector: 'pharos-ligand-details',
+    templateUrl: './ligand-details.component.html',
+    styleUrls: ['./ligand-details.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LigandDetailsComponent extends DynamicPanelComponent implements OnInit, OnDestroy {
 

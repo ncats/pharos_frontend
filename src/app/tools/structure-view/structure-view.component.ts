@@ -8,13 +8,12 @@ import {CommonModule} from '@angular/common';
  * displays a structure only from either a url or a smiles string
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule],
-  selector: 'pharos-structure-view',
-  templateUrl: './structure-view.component.html',
-  styleUrls: ['./structure-view.component.scss'],
-  encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush
+    imports: [CommonModule],
+    selector: 'pharos-structure-view',
+    templateUrl: './structure-view.component.html',
+    styleUrls: ['./structure-view.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class StructureViewComponent implements OnInit, OnChanges {
 

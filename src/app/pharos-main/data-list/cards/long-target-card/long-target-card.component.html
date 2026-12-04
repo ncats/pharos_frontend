@@ -1,80 +1,98 @@
-<mat-card *ngIf="target" class="container">
-  <mat-card-content>
-    <div class="">
-      <div fxFlex="95" class="toprow">
-        <mat-checkbox *ngIf="loggedIn" (click)="$event.stopPropagation()"
-                      (change)="$event ? this.toggleSelection($event) : null"
-                      [checked]="this.selected">
-          <label class="hidden">Select target to add to a custom list</label>
-        </mat-checkbox>
-        <pharos-idg-level-indicator [level]="target.idgTDL"
-                                    [matTooltip]="getTooltip('tdl')"></pharos-idg-level-indicator>
-        <a class="title-bar model-details-link buttonAnchor" [matTooltip]="'See details for ' + target.preferredSymbol" routerLink='/targets/{{target.preferredSymbol}}'>
-          <span class="mat-card-title">{{target?.preferredSymbol}}</span>
-          <span class="mat-card-subtitle">{{target?.name}}</span>
-        </a>
+@if (target) {
+  <mat-card class="container">
+    <mat-card-content>
+      <div class="">
+        <div fxFlex="95" class="toprow">
+          @if (loggedIn) {
+            <mat-checkbox (click)="$event.stopPropagation()"
+              (change)="$event ? this.toggleSelection($event) : null"
+              [checked]="this.selected">
+              <label class="hidden">Select target to add to a custom list</label>
+            </mat-checkbox>
+          }
+          <pharos-idg-level-indicator [level]="target.idgTDL"
+          [matTooltip]="getTooltip('tdl')"></pharos-idg-level-indicator>
+          <a class="title-bar model-details-link buttonAnchor" [matTooltip]="'See details for ' + target.preferredSymbol" routerLink='/targets/{{target.preferredSymbol}}'>
+            <span class="mat-card-title">{{target?.preferredSymbol}}</span>
+            <span class="mat-card-subtitle">{{target?.name}}</span>
+          </a>
+        </div>
+        <div>
+          <pharos-help-panel-trigger [origin]="'targetList'"></pharos-help-panel-trigger>
+        </div>
       </div>
-      <div>
-        <pharos-help-panel-trigger [origin]="'targetList'"></pharos-help-panel-trigger>
-      </div>
-    </div>
-    <div class="target-details">
-      <div class="section">
-        <pharos-gene-details [target]="target" [apiSources]="apiSources"></pharos-gene-details>
-      </div>
-      <div class="section">
-        <pharos-knowledge-metrics [target]="target" [apiSources]="apiSources"></pharos-knowledge-metrics>
-      </div>
-      <div class="section" *ngIf="target.sequenceSimilarityDetails && target.sequenceSimilarityDetails.bitscore">
-        <pharos-sequence-similarity-details [target]="target" [apiSources]="apiSources"></pharos-sequence-similarity-details>
-      </div>
-
-      <div *ngIf="target.diseaseAssociationDetails?.length > 0"
-          (click)="diseaseField.scrollable || expandingDiseases ? toggleDiseases(): null"
-          class="section disease_details" [ngClass]="{pointer: (diseaseField.scrollable || expandingDiseases)}">
-        <pharos-disease-association-details
-          [target]="target"
-          [apiSources]="apiSources"
-          [expanded]="expanded"
-          #diseaseField>
-        </pharos-disease-association-details>
-        <button mat-button *ngIf="!expanded && (diseaseField.scrollable || expandingDiseases)">
-          Expand for more... <mat-icon>expand_more</mat-icon></button>
-      </div>
-
-      <div *ngIf="target.ligandAssociationDetails"
-           (click)="expanded=!expanded"
-           class="section ligand_details"
-           [ngClass]="{expanded: expanded, unexpanded: !expanded}">
-        <pharos-ligand-association-details [target]="target" [apiSources]="apiSources" [expanded]="expanded"></pharos-ligand-association-details>
-      </div>
-
-      <div *ngIf="target.interactionDetails"
-          (click)="expanded=!expanded"
-          class="section interaction_details"
-          [ngClass]="{expanded: expanded, unexpanded: !expanded}">
-        <pharos-interaction-details [target]="target" [apiSources]="apiSources" [expanded]="expanded"></pharos-interaction-details>
-      </div>
-
-      <div *ngIf="target.similarityDetails?.commonOptions?.length > 0"
-           (click)="expanded=!expanded"
-           class="section similarity_details pointer"
-           [ngClass]="{expanded: expanded, unexpanded: !expanded}">
-        <pharos-similarity-details [target]="target" [apiSources]="apiSources" [similarityTarget]="similarityTarget" [expanded]="expanded"></pharos-similarity-details>
-        <button mat-button *ngIf="!expanded">
-          See Common Values... <mat-icon>expand_more</mat-icon></button>
-      </div>
-
-      <div *ngIf="target.targetPredictionDetails" class="section prediction">
-        <pharos-target-prediction-details [target]="target" [apiSources]="apiSources"></pharos-target-prediction-details>
-      </div>
-
-      <div class="section radar-chart" *ngIf="(!target.targetPredictionDetails || !target.ligandAssociationDetails)">
-        <mat-card-subtitle>Illumination Graph</mat-card-subtitle>
-        <pharos-radar-chart [size]="'small'"
-                            *ngIf=target.hgdata [data]="[target.hgdata]"
-                            [matTooltip]="getTooltip('illuminationGraph')"></pharos-radar-chart>
-      </div>
-    </div>
-  </mat-card-content>
-</mat-card>
+      <div class="target-details">
+        <div class="section">
+          <pharos-gene-details [target]="target" [apiSources]="apiSources"></pharos-gene-details>
+        </div>
+        <div class="section">
+          <pharos-knowledge-metrics [target]="target" [apiSources]="apiSources"></pharos-knowledge-metrics>
+        </div>
+        @if (target.sequenceSimilarityDetails && target.sequenceSimilarityDetails.bitscore) {
+          <div class="section">
+            <pharos-sequence-similarity-details [target]="target" [apiSources]="apiSources"></pharos-sequence-similarity-details>
+          </div>
+        }
+        @if (target.diseaseAssociationDetails?.length > 0) {
+          <div
+            (click)="diseaseField.scrollable || expandingDiseases ? toggleDiseases(): null"
+            class="section disease_details" [ngClass]="{pointer: (diseaseField.scrollable || expandingDiseases)}">
+            <pharos-disease-association-details
+              [target]="target"
+              [apiSources]="apiSources"
+              [expanded]="expanded"
+              #diseaseField>
+            </pharos-disease-association-details>
+            @if (!expanded && (diseaseField.scrollable || expandingDiseases)) {
+              <button mat-button>
+                Expand for more... <mat-icon>expand_more</mat-icon></button>
+              }
+            </div>
+          }
+          @if (target.ligandAssociationDetails) {
+            <div
+              (click)="expanded=!expanded"
+              class="section ligand_details"
+              [ngClass]="{expanded: expanded, unexpanded: !expanded}">
+              <pharos-ligand-association-details [target]="target" [apiSources]="apiSources" [expanded]="expanded"></pharos-ligand-association-details>
+            </div>
+          }
+          @if (target.interactionDetails) {
+            <div
+              (click)="expanded=!expanded"
+              class="section interaction_details"
+              [ngClass]="{expanded: expanded, unexpanded: !expanded}">
+              <pharos-interaction-details [target]="target" [apiSources]="apiSources" [expanded]="expanded"></pharos-interaction-details>
+            </div>
+          }
+          @if (target.similarityDetails?.commonOptions?.length > 0) {
+            <div
+              (click)="expanded=!expanded"
+              class="section similarity_details pointer"
+              [ngClass]="{expanded: expanded, unexpanded: !expanded}">
+              <pharos-similarity-details [target]="target" [apiSources]="apiSources" [similarityTarget]="similarityTarget" [expanded]="expanded"></pharos-similarity-details>
+              @if (!expanded) {
+                <button mat-button>
+                  See Common Values... <mat-icon>expand_more</mat-icon></button>
+                }
+              </div>
+            }
+            @if (target.targetPredictionDetails) {
+              <div class="section prediction">
+                <pharos-target-prediction-details [target]="target" [apiSources]="apiSources"></pharos-target-prediction-details>
+              </div>
+            }
+            @if ((!target.targetPredictionDetails || !target.ligandAssociationDetails)) {
+              <div class="section radar-chart">
+                <mat-card-subtitle>Illumination Graph</mat-card-subtitle>
+                @if (target.hgdata) {
+                  <pharos-radar-chart [size]="'small'"
+                    [data]="[target.hgdata]"
+                  [matTooltip]="getTooltip('illuminationGraph')"></pharos-radar-chart>
+                }
+              </div>
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }

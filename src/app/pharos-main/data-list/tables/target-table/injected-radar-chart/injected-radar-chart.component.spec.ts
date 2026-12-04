@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { InjectedRadarChartComponent } from './injected-radar-chart.component';
 import {RadarChartComponent} from '../../../../../tools/visualizations/radar-chart/radar-chart.component';
@@ -7,7 +7,7 @@ describe('InjectedRadarChartComponent', () => {
   let component: InjectedRadarChartComponent;
   let fixture: ComponentFixture<InjectedRadarChartComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         RadarChartComponent

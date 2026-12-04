@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, HostListener, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, EnvironmentInjector, HostListener, OnInit, runInInjectionContext} from '@angular/core';
 import {BatchUploadModalComponent} from '../../../tools/batch-upload-modal/batch-upload-modal.component';
 import {PharosProfileService} from '../../../auth/pharos-profile.service';
 import {AngularFirestore} from '@angular/fire/compat/firestore';
@@ -19,7 +19,7 @@ import {MatToolbar} from '@angular/material/toolbar';
 import {MatButtonModule} from '@angular/material/button';
 import {CommonModule} from '@angular/common';
 import {MatTooltip} from '@angular/material/tooltip';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatIcon} from '@angular/material/icon';
 
 /**
@@ -30,13 +30,12 @@ const navigationExtras: NavigationExtras = {
 };
 
 @Component({
-  standalone: true,
-  imports: [
-    MatToolbar, MatButtonModule, CommonModule, MatTooltip, FlexLayoutModule, RouterModule, MatIcon
-  ],
-  selector: 'pharos-analyze-header',
-  templateUrl: './analyze-header.component.html',
-  styleUrls: ['./analyze-header.component.scss']
+    imports: [
+        MatToolbar, MatButtonModule, CommonModule, MatTooltip, FlexLayoutModule, RouterModule, MatIcon
+    ],
+    selector: 'pharos-analyze-header',
+    templateUrl: './analyze-header.component.html',
+    styleUrls: ['./analyze-header.component.scss']
 })
 export class AnalyzeHeaderComponent extends DynamicPanelComponent implements OnInit {
 
@@ -52,9 +51,14 @@ export class AnalyzeHeaderComponent extends DynamicPanelComponent implements OnI
               public dynamicServices: DynamicServicesService,
               private centralStorageService: CentralStorageService,
               private resolverService: ResolverService,
-              private featureTrackingService: FeatureTrackingService)
+              private featureTrackingService: FeatureTrackingService,
+              private injector: EnvironmentInjector)
   {
     super(dynamicServices);
+  }
+
+  private addCollection(result: any) {
+    return runInInjectionContext(this.injector, () => this.targetCollection.collection('target-collection').add(result));
   }
   loggedIn = false;
   user: any;
@@ -164,9 +168,7 @@ export class AnalyzeHeaderComponent extends DynamicPanelComponent implements OnI
 
   private saveCollection(result) {
     this.featureTrackingService.trackFeature('Save Custom List', this.centralStorageService.getModel(this._route));
-    this.targetCollection.collection('target-collection').add(
-      result
-    ).then(doc => {
+    this.addCollection(result).then(doc => {
       if (this.loggedIn && result.saveList) {
         this.profileService.updateSavedCollection(doc.id);
       }
@@ -211,9 +213,7 @@ export class AnalyzeHeaderComponent extends DynamicPanelComponent implements OnI
       .pipe(takeUntil(this.ngUnsubscribe))
       .subscribe(result => {
       if (result) {
-        this.targetCollection.collection('target-collection').add(
-          result
-        ).then(doc => {
+        this.addCollection(result).then(doc => {
           if (result.saveList) {
             this.profileService.updateSavedCollection(doc.id);
           }

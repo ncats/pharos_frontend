@@ -12,12 +12,11 @@ import {takeUntil} from 'rxjs/operators';
  * component to display a donut chart visualization
  */
 @Component({
-  standalone: true,
-  imports: [],
-  selector: 'pharos-donut-chart',
-  templateUrl: './donut-chart.component.html',
-  styleUrls: ['./donut-chart.component.scss'],
-  encapsulation: ViewEncapsulation.None
+    imports: [],
+    selector: 'pharos-donut-chart',
+    templateUrl: './donut-chart.component.html',
+    styleUrls: ['./donut-chart.component.scss'],
+    encapsulation: ViewEncapsulation.None
 })
 export class DonutChartComponent implements AfterViewInit, OnChanges, OnDestroy {
   protected ngUnsubscribe: Subject<any> = new Subject();

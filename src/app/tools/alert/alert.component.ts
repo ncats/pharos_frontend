@@ -1,4 +1,4 @@
-import {Component, OnInit, OnDestroy, Input, Inject, PLATFORM_ID} from '@angular/core';
+import {Component, EnvironmentInjector, OnInit, OnDestroy, Input, Inject, PLATFORM_ID, runInInjectionContext} from '@angular/core';
 import {Router, NavigationStart} from '@angular/router';
 import {Subject, Subscription} from 'rxjs';
 import {Alert, AlertType} from '../../models/alert';
@@ -6,16 +6,15 @@ import {AlertService} from '../../pharos-services/alert.service';
 import {AngularFirestore} from '@angular/fire/compat/firestore';
 import {environment} from '../../../environments/environment';
 import {takeUntil} from 'rxjs/operators';
-import {CommonModule, isPlatformBrowser} from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatButtonModule, MatIconModule],
-  selector: 'pharos-alert',
-  templateUrl: './alert.component.html',
-  styleUrls: ['./alert.component.scss']
+    imports: [MatButtonModule, MatIconModule],
+    selector: 'pharos-alert',
+    templateUrl: './alert.component.html',
+    styleUrls: ['./alert.component.scss']
 })
 export class AlertComponent implements OnInit, OnDestroy {
   protected ngUnsubscribe: Subject<any> = new Subject();
@@ -30,7 +29,8 @@ export class AlertComponent implements OnInit, OnDestroy {
     private router: Router,
     private alertService: AlertService,
     private db: AngularFirestore,
-    @Inject(PLATFORM_ID) private platformID: any
+    @Inject(PLATFORM_ID) private platformID: any,
+    private injector: EnvironmentInjector
   ) {
   }
 
@@ -74,7 +74,7 @@ export class AlertComponent implements OnInit, OnDestroy {
         });
 
       // @ts-ignore
-      this.dbSubscription = this.db.collection<any>('alerts').valueChanges()
+      this.dbSubscription = runInInjectionContext(this.injector, () => this.db.collection<any>('alerts').valueChanges())
         .subscribe(alerts => {
           this.alertService.clear(this.id);
           // create and map questions by subject

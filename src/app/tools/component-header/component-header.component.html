@@ -1,17 +1,21 @@
 <div class="tkrow mat-h1"
-     fxLayout="row"
-     fxLayoutAlign="space-between stretch">
+  fxLayout="row"
+  fxLayoutAlign="space-between stretch">
   <div>
-        <span [matTooltipClass]="'pharos-tooltip'"
-              [matTooltip]="this.description"
-        >{{headerText}}</span>
+    <span [matTooltipClass]="'pharos-tooltip'"
+      [matTooltip]="this.description"
+    >{{headerText}}</span>
   </div>
   <div fxLayout="column" fxLayoutAlign="end end">
-    <pharos-help-panel-trigger *ngIf="field"
-                               [origin]="this.field"
-                               [dataVersions]="dataVersions"
-                               [predictionDetails]="predictionDetails">
-    </pharos-help-panel-trigger>
-    <pharos-tutorial-link *ngIf="tourType && tourTypeVisible()" [tourType]="tourType"></pharos-tutorial-link>
+    @if (field) {
+      <pharos-help-panel-trigger
+        [origin]="this.field"
+        [dataVersions]="dataVersions"
+        [predictionDetails]="predictionDetails">
+      </pharos-help-panel-trigger>
+    }
+    @if (tourType && tourTypeVisible()) {
+      <pharos-tutorial-link [tourType]="tourType"></pharos-tutorial-link>
+    }
   </div>
 </div>

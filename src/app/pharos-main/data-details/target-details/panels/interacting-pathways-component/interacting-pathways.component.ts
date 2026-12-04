@@ -13,14 +13,13 @@ import {ScriptLoadService} from '../../../../../pharos-services/script-load.serv
 import {MatCardModule} from '@angular/material/card';
 
 @Component({
-  standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [
-    TargetPanelBaseComponent, MatCardModule
-  ],
-  selector: 'pharos-interacting-pathways-component',
-  templateUrl: './interacting-pathways.component.html',
-  styleUrls: ['./interacting-pathways.component.scss']
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+    imports: [
+        TargetPanelBaseComponent, MatCardModule
+    ],
+    selector: 'pharos-interacting-pathways-component',
+    templateUrl: './interacting-pathways.component.html',
+    styleUrls: ['./interacting-pathways.component.scss']
 })
 export class InteractingPathwaysComponent extends TargetPanelBaseComponent implements AfterViewInit {
   @ViewChild('interactorElement', {static: true}) interactorElement: ElementRef;

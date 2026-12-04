@@ -10,24 +10,23 @@ import {DynamicServicesService} from '../../../../../pharos-services/dynamic-ser
 import {takeUntil} from 'rxjs/operators';
 import {MatPaginator, PageEvent} from '@angular/material/paginator';
 import {GenericTableComponent} from '../../../../../tools/generic-table/generic-table.component';
-import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 
 /**
  * displays orthologs available for a target
  */
 @Component({
-  standalone: true,
-  imports: [
-      CommonModule, FlexLayoutModule,
+    imports: [
+    FlexLayoutModule,
     TargetPanelBaseComponent,
     MatPaginator,
     GenericTableComponent
-  ],
-  selector: 'pharos-ortholog-panel',
-  templateUrl: './ortholog-panel.component.html',
-  styleUrls: ['./ortholog-panel.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+],
+    selector: 'pharos-ortholog-panel',
+    templateUrl: './ortholog-panel.component.html',
+    styleUrls: ['./ortholog-panel.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 
 export class OrthologPanelComponent extends TargetPanelBaseComponent implements OnInit {

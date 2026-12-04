@@ -1,13 +1,12 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {CommonModule} from '@angular/common';
+
 import {MatTableModule} from '@angular/material/table';
 
 @Component({
-    standalone: true,
-    imports: [CommonModule, MatTableModule],
-  selector: 'pharos-expression-details-block',
-  templateUrl: './expression-details-block.component.html',
-  styleUrls: ['./expression-details-block.component.scss']
+    imports: [MatTableModule],
+    selector: 'pharos-expression-details-block',
+    templateUrl: './expression-details-block.component.html',
+    styleUrls: ['./expression-details-block.component.scss']
 })
 export class ExpressionDetailsBlockComponent implements OnInit {
   @Input() expressions: any[] = [];

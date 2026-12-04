@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReagentPanelComponent } from './reagent-panel.component';
 import * as test_data from "../../../../../../../../test/test-data-sources";
 import * as reagents from "../../../../../../models/idg-resources/reagent";
@@ -7,7 +7,7 @@ describe('ReagentPanelComponent', () => {
   let component: ReagentPanelComponent;
   let fixture: ComponentFixture<ReagentPanelComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({ })
     .compileComponents();
   }));

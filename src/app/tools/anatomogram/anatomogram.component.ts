@@ -5,19 +5,18 @@ import {Subject} from 'rxjs';
 import {takeUntil} from 'rxjs/operators';
 import {MatRadioChange, MatRadioGroup, MatRadioModule} from '@angular/material/radio';
 import {MatButtonModule} from '@angular/material/button';
-import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 
 /**
  * anatomogram viewer, passes paramaters to various images based on the svg urls
  */
 @Component({
-  standalone: true,
-  imports: [AnatomogramImageComponent, MatRadioGroup, MatRadioModule, MatButtonModule, CommonModule, FlexLayoutModule],
-  selector: 'pharos-anatomogram',
-  templateUrl: './anatomogram.component.html',
-  styleUrls: ['./anatomogram.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+    imports: [AnatomogramImageComponent, MatRadioGroup, MatRadioModule, MatButtonModule, FlexLayoutModule],
+    selector: 'pharos-anatomogram',
+    templateUrl: './anatomogram.component.html',
+    styleUrls: ['./anatomogram.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AnatomogramComponent implements OnInit, OnDestroy {
 

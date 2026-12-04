@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 import {RouterTestingModule} from '@angular/router/testing';
 import {APP_BASE_HREF} from '@angular/common';
 import {DataListVisualizationsComponent} from '../../../pharos-main/data-list/data-list-visualizations/data-list-visualizations.component';
@@ -14,31 +14,31 @@ import {ActivatedRoute} from '@angular/router';
 import {MOCKACTIVATEDROUTE} from '../../../../../test/mock-activate-route';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {TESTFACET} from '../../../../../test/test-facet';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 
 describe('DataListVisualizationsComponent', () => {
   let component: DataListVisualizationsComponent;
   let fixture: ComponentFixture<DataListVisualizationsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        AngularFireModule.initializeApp(COMMON_CONFIG),
+    imports: [AngularFireModule.initializeApp(COMMON_CONFIG),
         RouterTestingModule,
         ApolloTestingModule,
-        HttpClientTestingModule,
-        BrowserAnimationsModule
-      ],
-      providers: [
+        BrowserAnimationsModule],
+    providers: [
         PharosApiService,
         LoadingService,
         AngularFireAuth,
-        {provide: APP_BASE_HREF, useValue: '/targets' },
+        { provide: APP_BASE_HREF, useValue: '/targets' },
         { provide: AngularFirestore, useValue: FIRESTORESTUB },
-        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE }
-      ]
-    })
+        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+})
     .compileComponents();
   }));
 

@@ -11,7 +11,7 @@ const uri = environment.graphqlUrl; // <-- add the URL of the GraphQL server her
  * initialize graphQL instance
  * @param httpLink
  */
-export function createApollo(httpLink: HttpLink): ApolloClientOptions<any> {
+export function createApollo(httpLink: HttpLink): ApolloClientOptions {
     return {
         link: httpLink.create({uri}),
         cache: new InMemoryCache(
@@ -21,7 +21,6 @@ export function createApollo(httpLink: HttpLink): ApolloClientOptions<any> {
                         keyFields: ['name']
                     }
                 }
-            }),
-        connectToDevTools: !environment.production
+            })
     };
 }

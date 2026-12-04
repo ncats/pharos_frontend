@@ -1,5 +1,5 @@
 @use '@angular/material' as mat;
-@import '../../../../partials/ncats-theme';
+@use '../../../../partials/ncats-theme' as *;
 
 .pack-circle-card {
   margin: 0.5em;
@@ -15,7 +15,7 @@
 }
 
 .focusedCircle {
-  stroke: mat.get-color-from-palette($pharos-app-accent);
+  stroke: mat.m2-get-color-from-palette($pharos-app-accent);
   stroke-width: 5px;
   stroke-opacity: 1;
 }

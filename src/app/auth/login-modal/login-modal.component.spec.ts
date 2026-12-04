@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LoginModalComponent } from './login-modal.component';
 import {AngularFirestore} from '@angular/fire/compat/firestore';
@@ -13,7 +13,7 @@ describe('LoginModalComponent', () => {
   let fixture: ComponentFixture<LoginModalComponent>;
   const matDialogRefStub = {};
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         AngularFireModule.initializeApp(COMMON_CONFIG)

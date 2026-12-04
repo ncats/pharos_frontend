@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {LigandDetailsComponent} from './ligand-details.component';
 import {ApolloTestingModule} from 'apollo-angular/testing';
@@ -8,36 +8,36 @@ import {FIRESTORESTUB} from '../../../../../../../test/firestore-stub';
 import {CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA} from '@angular/core';
 import {TESTLIGAND, TESTLIGANDPROPS} from '../../../../../../../test/test-ligand';
 import {APP_BASE_HREF} from '@angular/common';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import {AngularFireAuth} from '@angular/fire/compat/auth';
 import {ActivatedRoute} from '@angular/router';
 import {MOCKACTIVATEDROUTE} from '../../../../../../../test/mock-activate-route';
 import {AngularFireModule} from '@angular/fire/compat';
 import {COMMON_CONFIG} from '../../../../../../../test/test-config';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('LigandDetailsComponent', () => {
   let component: LigandDetailsComponent;
   let fixture: ComponentFixture<LigandDetailsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        ApolloTestingModule,
-        RouterTestingModule,
-          HttpClientTestingModule,
-        AngularFireModule.initializeApp(COMMON_CONFIG)
-      ],
-      schemas: [
+    schemas: [
         NO_ERRORS_SCHEMA,
         CUSTOM_ELEMENTS_SCHEMA
-      ],
-      providers: [
+    ],
+    imports: [ApolloTestingModule,
+        RouterTestingModule,
+        AngularFireModule.initializeApp(COMMON_CONFIG)],
+    providers: [
         { provide: APP_BASE_HREF, useValue: '/targets' },
         AngularFireAuth,
         { provide: AngularFirestore, useValue: FIRESTORESTUB },
-        {provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE}
-      ]
-    })
+        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+})
       .compileComponents();
   }));
 

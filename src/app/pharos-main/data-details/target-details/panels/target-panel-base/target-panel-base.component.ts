@@ -9,14 +9,13 @@ import {MatCardModule} from '@angular/material/card';
 import {CommonModule} from '@angular/common';
 
 @Component({
-  standalone: true,
-  imports: [
-    ComponentHeaderComponent, CommonModule,
-    ScrollspyDirective, MatCardModule,
-  ],
-  selector: 'pharos-target-panel-base',
-  templateUrl: './target-panel-base.component.html',
-  styleUrls: ['./target-panel-base.component.scss']
+    imports: [
+        ComponentHeaderComponent, CommonModule,
+        ScrollspyDirective, MatCardModule,
+    ],
+    selector: 'pharos-target-panel-base',
+    templateUrl: './target-panel-base.component.html',
+    styleUrls: ['./target-panel-base.component.scss']
 })
 export class TargetPanelBaseComponent extends DynamicPanelComponent implements OnInit {
   /**

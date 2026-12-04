@@ -10,29 +10,28 @@ import {
 import {MatCardModule} from '@angular/material/card';
 import {MatTooltip} from '@angular/material/tooltip';
 import {MatDivider} from '@angular/material/divider';
-import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {RouterModule} from '@angular/router';
 
 /**
  * component to display a consolidated target view
  */
 @Component({
-  standalone: true,
-  imports: [
-      CommonModule, RouterModule,
+    imports: [
+    RouterModule,
     MatCardModule,
-      FlexLayoutModule,
+    FlexLayoutModule,
     IdgLevelIndicatorComponent,
     RadarChartComponent,
     PropertyDisplayComponent,
     MatTooltip,
     MatDivider
-  ],
-  selector: 'pharos-target-card',
-  templateUrl: './target-card.component.html',
-  styleUrls: ['./target-card.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+],
+    selector: 'pharos-target-card',
+    templateUrl: './target-card.component.html',
+    styleUrls: ['./target-card.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TargetCardComponent extends DynamicPanelBaseComponent implements OnInit {
   /**

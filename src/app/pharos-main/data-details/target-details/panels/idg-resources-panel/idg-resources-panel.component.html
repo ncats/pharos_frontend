@@ -1,4 +1,87 @@
-<ng-template #nodata>
+
+<ng-template #headerrow>
+  <pharos-component-header [description]="description" [field]="field" [headerText]="'IDG Resources'"></pharos-component-header>
+</ng-template>
+@if (this.mouseExpressions.length > 0 || this.dataResources.length > 0 || this.reagents.length > 0) {
+  <article>
+    <mat-card
+      class="section-card"
+      id="resources"
+      (pharosScrollspy)="active('resources')" #resources>
+      <mat-card-content>
+        @if (loading) {
+          <div class="loadingIcon" fxLayoutAlign="center center">
+            <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
+          </div>
+        }
+        <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
+        <mat-tab-group>
+          @if (mouseExpressions?.length > 0) {
+            <mat-tab>
+              <ng-template mat-tab-label>
+                <div
+                  [matTooltip]="getTooltip('mouseImagingTab')"
+                  [matTooltipClass]="'pharos-tooltip'">
+                  Mouse Imaging ({{mouseExpressions?.length}})
+                </div>
+              </ng-template>
+              <pharos-mouse-expression [mouseExpressions]="this.mouseExpressions"
+              [mouseExpressionUpdates]="mouseExpressionsUpdated.asObservable()"></pharos-mouse-expression>
+            </mat-tab>
+          }
+          @if (reagents?.length > 0) {
+            <mat-tab>
+              <ng-template mat-tab-label>
+                <div
+                  [matTooltip]="getTooltip('reagentsTab')"
+                  [matTooltipClass]="'pharos-tooltip'">
+                  Reagents ({{reagents?.length}})
+                </div>
+              </ng-template>
+              <pharos-list-filter
+                [fullList]="reagents"
+                [(visibleList)]="reagentsList"
+                [pageData]="reagentPageData"
+                [fullListUpdates]="reagentsUpdated.asObservable()">
+              </pharos-list-filter>
+              <div class="data-grid">
+                @for (reagent of reagentsList; track reagent) {
+                  <div>
+                    <pharos-reagent-panel [reagent]="reagent"></pharos-reagent-panel>
+                  </div>
+                }
+              </div>
+            </mat-tab>
+          }
+          @if (dataResources?.length > 0) {
+            <mat-tab>
+              <ng-template mat-tab-label>
+                <div
+                  [matTooltip]="getTooltip('dataResourcesTab')"
+                  [matTooltipClass]="'pharos-tooltip'">
+                  Data Resources ({{dataResources?.length}})
+                </div>
+              </ng-template>
+              <pharos-list-filter
+                [fullList]="dataResources"
+                [(visibleList)]="dataResourceList"
+                [pageData]="dataResourcePageData"
+                [fullListUpdates]="dataResourcesUpdated.asObservable()">
+              </pharos-list-filter>
+              <div class="data-source-grid">
+                @for (dataResource of dataResourceList; track dataResource) {
+                  <div>
+                    <pharos-data-resource-panel [dataResource]="dataResource"></pharos-data-resource-panel>
+                  </div>
+                }
+              </div>
+            </mat-tab>
+          }
+        </mat-tab-group>
+      </mat-card-content>
+    </mat-card>
+  </article>
+} @else {
   <article>
     <mat-card
       class="section-card"
@@ -10,73 +93,4 @@
       </mat-card-content>
     </mat-card>
   </article>
-</ng-template>
-<ng-template #headerrow>
-  <pharos-component-header [description]="description" [field]="field" [headerText]="'IDG Resources'"></pharos-component-header>
-</ng-template>
-<article *ngIf="this.mouseExpressions.length > 0 || this.dataResources.length > 0 || this.reagents.length > 0; else nodata">
-  <mat-card
-    class="section-card"
-    id="resources"
-    (pharosScrollspy)="active('resources')" #resources>
-    <mat-card-content>
-      <div *ngIf="loading" class="loadingIcon" fxLayoutAlign="center center">
-        <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
-      </div>
-      <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
-      <mat-tab-group>
-        <mat-tab *ngIf="mouseExpressions?.length > 0">
-          <ng-template mat-tab-label>
-            <div
-              [matTooltip]="getTooltip('mouseImagingTab')"
-              [matTooltipClass]="'pharos-tooltip'">
-              Mouse Imaging ({{mouseExpressions?.length}})
-            </div>
-          </ng-template>
-          <pharos-mouse-expression [mouseExpressions]="this.mouseExpressions"
-                                   [mouseExpressionUpdates]="mouseExpressionsUpdated.asObservable()"></pharos-mouse-expression>
-        </mat-tab>
-        <mat-tab *ngIf="reagents?.length > 0">
-          <ng-template mat-tab-label>
-            <div
-              [matTooltip]="getTooltip('reagentsTab')"
-              [matTooltipClass]="'pharos-tooltip'">
-              Reagents ({{reagents?.length}})
-            </div>
-          </ng-template>
-          <pharos-list-filter
-            [fullList]="reagents"
-            [(visibleList)]="reagentsList"
-            [pageData]="reagentPageData"
-            [fullListUpdates]="reagentsUpdated.asObservable()">
-          </pharos-list-filter>
-          <div class="data-grid">
-            <div *ngFor="let reagent of reagentsList">
-              <pharos-reagent-panel [reagent]="reagent"></pharos-reagent-panel>
-            </div>
-          </div>
-        </mat-tab>
-        <mat-tab *ngIf="dataResources?.length > 0">
-          <ng-template mat-tab-label>
-            <div
-              [matTooltip]="getTooltip('dataResourcesTab')"
-              [matTooltipClass]="'pharos-tooltip'">
-              Data Resources ({{dataResources?.length}})
-            </div>
-          </ng-template>
-          <pharos-list-filter
-            [fullList]="dataResources"
-            [(visibleList)]="dataResourceList"
-            [pageData]="dataResourcePageData"
-            [fullListUpdates]="dataResourcesUpdated.asObservable()">
-          </pharos-list-filter>
-          <div class="data-source-grid">
-            <div *ngFor="let dataResource of dataResourceList">
-              <pharos-data-resource-panel [dataResource]="dataResource"></pharos-data-resource-panel>
-            </div>
-          </div>
-        </mat-tab>
-      </mat-tab-group>
-    </mat-card-content>
-  </mat-card>
-</article>
+}

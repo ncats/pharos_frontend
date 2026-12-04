@@ -11,7 +11,8 @@ import {AngularFirestore} from '@angular/fire/compat/firestore';
 import {FIRESTORESTUB} from '../../../../../test/firestore-stub';
 import {AngularFireModule} from '@angular/fire/compat';
 import {COMMON_CONFIG} from '../../../../../test/test-config';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('FilterRepresentationComponent', () => {
   let component: FilterRepresentationComponent;
@@ -19,21 +20,19 @@ describe('FilterRepresentationComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-
-      imports: [
-        ApolloTestingModule,
+    imports: [ApolloTestingModule,
         RouterTestingModule,
-        HttpClientTestingModule,
         BrowserAnimationsModule,
-        AngularFireModule.initializeApp(COMMON_CONFIG)
-      ],
-      providers: [
+        AngularFireModule.initializeApp(COMMON_CONFIG)],
+    providers: [
         PharosApiService,
         AngularFireAuth,
-        {provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE},
-        { provide: AngularFirestore, useValue: FIRESTORESTUB }
-      ]
-    })
+        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE },
+        { provide: AngularFirestore, useValue: FIRESTORESTUB },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+})
     .compileComponents();
   });
 

@@ -18,17 +18,16 @@ import {
   PropertyDisplayComponent
 } from '../../../../../tools/generic-table/components/property-display/property-display.component';
 import {GenericTableComponent} from '../../../../../tools/generic-table/generic-table.component';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 
 @Component({
-  standalone: true,
-  imports: [
-    CommonModule, MatCardModule, FlexLayoutModule,
-    ComponentHeaderComponent, ScrollspyDirective, PropertyDisplayComponent, ScatterPlotComponent, GenericTableComponent
-  ],
-  selector: 'pharos-gwas-target-analytics',
-  templateUrl: './gwas-target-analytics.component.html',
-  styleUrls: ['./gwas-target-analytics.component.scss']
+    imports: [
+        CommonModule, MatCardModule, FlexLayoutModule,
+        ComponentHeaderComponent, ScrollspyDirective, PropertyDisplayComponent, ScatterPlotComponent, GenericTableComponent
+    ],
+    selector: 'pharos-gwas-target-analytics',
+    templateUrl: './gwas-target-analytics.component.html',
+    styleUrls: ['./gwas-target-analytics.component.scss']
 })
 export class GwasTargetAnalyticsComponent extends DynamicPanelComponent implements OnInit {
 

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { EnvironmentInjector, Injectable, runInInjectionContext } from '@angular/core';
 import {AngularFirestore} from '@angular/fire/compat/firestore';
 import * as firebase from 'firebase/compat/app';
 import {AngularFireAuth} from '@angular/fire/compat/auth';
@@ -30,6 +30,22 @@ export class PharosProfileService {
    * todo once standardized, should be an object model
    */
   private user;
+  private providerPhotoURL: string | null = null;
+
+  get currentPhotoURL(): string | null {
+    return this.providerPhotoURL || this.user?.providerData?.find(provider => provider.photoURL)?.photoURL || this.user?.photoURL || null;
+  }
+
+  useProviderPhotoURL(url: string) {
+    if (!url?.startsWith('https://')) {
+      return;
+    }
+    this.providerPhotoURL = url;
+    const profile = this._profileSource.getValue();
+    if (profile) {
+      this._profileSource.next(profile);
+    }
+  }
 
 
   isLoggedIn: ReplaySubject<boolean> = new ReplaySubject<boolean>(null);
@@ -41,10 +57,14 @@ export class PharosProfileService {
    */
   constructor(
     private userCollection: AngularFirestore,
-    public afAuth: AngularFireAuth
+    public afAuth: AngularFireAuth,
+    private injector: EnvironmentInjector
 
   ) {
     this.afAuth.onAuthStateChanged(user => {
+      if (this.user?.uid !== user?.uid) {
+        this.providerPhotoURL = null;
+      }
       this.user = user;
       if (user) {
         this.isLoggedIn.next(true);
@@ -57,27 +77,28 @@ export class PharosProfileService {
     });
   }
 
+  private userDoc(uid: string) {
+    return runInInjectionContext(this.injector, () => this.userCollection.collection('users').doc(uid));
+  }
+
   /**
    * fetch and broadcast user profile. if it doesn't exist, create one from the user collection login
    * @param user
    */
   fetchUserProfile(user) {
-    this.userCollection.collection('users')
-      .doc(user.uid)
+    this.userDoc(user.uid)
       .get()
       .subscribe(profile => {
         if (profile.exists) {
           this.isLoggedIn.next(true);
           this._profileSource.next(profile);
         } else {
-          this.userCollection.collection('users')
-            .doc(user.uid)
+          this.userDoc(user.uid)
             .set({
               name: user.displayName,
               profilePic: user.photoURL
-            }).then(res => {
-            this.isLoggedIn.next(true);
-            this._profileSource.next(res);
+            }).then(() => {
+              this.fetchUserProfile(user);
             }
           );
         }
@@ -103,8 +124,7 @@ export class PharosProfileService {
     } else {
     profile.collection = [id];
     }
-    this.userCollection.collection('users')
-      .doc(this.user.uid)
+    this.userDoc(this.user.uid)
       .update(profile).then(res => {
       this.fetchUserProfile(this.user);
     });
@@ -113,8 +133,7 @@ export class PharosProfileService {
   updateEntireCollection(ids: string[]) {
     const profile = this._profileSource.getValue().data();
     profile.collection = ids;
-    this.userCollection.collection('users')
-      .doc(this.user.uid)
+    this.userDoc(this.user.uid)
       .update(profile).then(res => {
       this.fetchUserProfile(this.user);
     });

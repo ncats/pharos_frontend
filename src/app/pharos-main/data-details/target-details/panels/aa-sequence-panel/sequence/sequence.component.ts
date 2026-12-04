@@ -6,14 +6,13 @@ import {MatSnackBar} from '@angular/material/snack-bar';
 import {MatExpansionModule} from '@angular/material/expansion';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
-import {CommonModule} from '@angular/common';
+
 
 @Component({
-  standalone: true,
-  imports: [MatExpansionModule, MatButtonModule, MatIcon, CommonModule],
-  selector: 'pharos-sequence',
-  templateUrl: './sequence.component.html',
-  styleUrls: ['./sequence.component.scss']
+    imports: [MatExpansionModule, MatButtonModule, MatIcon],
+    selector: 'pharos-sequence',
+    templateUrl: './sequence.component.html',
+    styleUrls: ['./sequence.component.scss']
 })
 export class SequenceComponent extends DynamicPanelBaseComponent implements OnInit, OnChanges {
   /**

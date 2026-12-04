@@ -10,13 +10,12 @@ import {MatExpansionModule} from '@angular/material/expansion';
 import {DataResourcePanelComponent} from '../data-resource-panel/data-resource-panel.component';
 
 @Component({
-  standalone: true,
-  imports: [
-    CommonModule, AnatomogramComponent, MatCardModule, MatExpansionModule, DataResourcePanelComponent
-  ],
-  selector: 'pharos-mouse-expression',
-  templateUrl: './mouse-expression.component.html',
-  styleUrls: ['./mouse-expression.component.scss']
+    imports: [
+        CommonModule, AnatomogramComponent, MatCardModule, MatExpansionModule, DataResourcePanelComponent
+    ],
+    selector: 'pharos-mouse-expression',
+    templateUrl: './mouse-expression.component.html',
+    styleUrls: ['./mouse-expression.component.scss']
 })
 export class MouseExpressionComponent implements OnInit, OnDestroy {
 

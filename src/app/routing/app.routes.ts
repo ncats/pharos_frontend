@@ -20,11 +20,8 @@ export const APP_ROUTES: Routes = [{path: 'idg/api',          redirectTo: 'api'}
     },
     {
         path: 'toolbox',
-        loadComponent: () => import('../api-tools/toolbox/toolbox.component').then(m => m.ToolboxComponent),
-        data: {
-            title: 'Tools for integrating data into Pharos',
-            path: 'toolbox'
-        }
+        redirectTo: '/api',
+        pathMatch: 'full'
     },
     {
         path: 'about',

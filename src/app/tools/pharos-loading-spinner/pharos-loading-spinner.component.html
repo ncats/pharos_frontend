@@ -1,9 +1,11 @@
 <div class ="spinner-holder dark">
-<div class="spacer"></div>
-<div class="centered">
-  <img class="spinner rotating" alt="loading..."  src="./assets/images/pharos_spinner.svg">
-</div>
-<div class = "centered" *ngIf="showText">
-  <img class="" src="./assets/images/Pharos_Logo_text.svg">
-</div>
+  <div class="spacer"></div>
+  <div class="centered">
+    <img class="spinner rotating" alt="loading..."  src="./assets/images/pharos_spinner.svg">
+  </div>
+  @if (showText) {
+    <div class = "centered">
+      <img class="" src="./assets/images/Pharos_Logo_text.svg">
+    </div>
+  }
 </div>

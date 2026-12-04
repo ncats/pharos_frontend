@@ -4,18 +4,16 @@ import {
   PropertyDisplayComponent
 } from '../../../../../tools/generic-table/components/property-display/property-display.component';
 import {MatCardSubtitle} from '@angular/material/card';
-import {CommonModule} from '@angular/common';
+
 
 @Component({
-  standalone: true,
-  imports: [
-      CommonModule,
+    imports: [
     PropertyDisplayComponent,
     MatCardSubtitle
-  ],
-  selector: 'pharos-interaction-details',
-  templateUrl: './interaction-details.component.html',
-  styleUrls: ['../long-target-card.component.scss']
+],
+    selector: 'pharos-interaction-details',
+    templateUrl: './interaction-details.component.html',
+    styleUrls: ['../long-target-card.component.scss']
 })
 export class InteractionDetailsComponent extends GeneDetailsComponent implements OnInit {
 

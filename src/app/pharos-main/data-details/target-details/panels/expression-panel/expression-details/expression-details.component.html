@@ -1,24 +1,32 @@
 <div class="tissue-header">
   <mat-card-title>{{selectedTissue}}</mat-card-title>
-  <span class="uberon-id" *ngIf="selectedUberon && selectedUberon.uid && selectedUberon.uid.length > 0"> ({{selectedUberon.uid}})</span>
+  @if (selectedUberon && selectedUberon.uid && selectedUberon.uid.length > 0) {
+    <span class="uberon-id"> ({{selectedUberon.uid}})</span>
+  }
   <div fxFlex=""></div>
   <button mat-menu-item (click)="closeDetails()" class="closeButton">
     <mat-icon [color]="'primary'" matTooltip="Complete">close</mat-icon>
   </button>
 </div>
-<div class="source-text" *ngIf="filteredGTEX?.length > 0">GTEx</div>
-<pharos-expression-details-block *ngIf="filteredGTEX?.length > 0" [expressions]="filteredGTEX"></pharos-expression-details-block>
+@if (filteredGTEX?.length > 0) {
+  <div class="source-text">GTEx</div>
+}
+@if (filteredGTEX?.length > 0) {
+  <pharos-expression-details-block [expressions]="filteredGTEX"></pharos-expression-details-block>
+}
 
-<ng-container *ngFor="let keyvalue of filteredExpressionMap | keyvalue">
+@for (keyvalue of filteredExpressionMap | keyvalue; track keyvalue) {
   <div class="source-text">{{keyvalue.key}}</div>
   <pharos-expression-details-block [expressions]="keyvalue.value"></pharos-expression-details-block>
-</ng-container>
+}
 
-<div *ngIf="selectedTissue==='Expression Type'">
-  <ng-container *ngFor="let dv of dataVersions">
-    <ng-container *ngFor="let ds of dv.dataSources">
-      <div class="source-text">{{ds.name}}</div>
-      <div class="source-explanation" [innerHTML]="ds.description"></div>
-    </ng-container>
-  </ng-container>
-</div>
+@if (selectedTissue==='Expression Type') {
+  <div>
+    @for (dv of dataVersions; track dv) {
+      @for (ds of dv.dataSources; track ds) {
+        <div class="source-text">{{ds.name}}</div>
+        <div class="source-explanation" [innerHTML]="ds.description"></div>
+      }
+    }
+  </div>
+}

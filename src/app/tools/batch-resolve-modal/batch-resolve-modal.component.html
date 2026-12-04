@@ -1,7 +1,9 @@
 <div class = "upload-form">
-  <div *ngIf="loading" class="loadingIcon" fxLayoutAlign="center center">
-    <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
-  </div>
+  @if (loading) {
+    <div class="loadingIcon" fxLayoutAlign="center center">
+      <img class="spinner rotating" alt="loading..." src="./assets/images/pharos_spinner.svg">
+    </div>
+  }
   <div fxLayout="row" fxLayoutAlign="space-around center">
     <div fxFlex="90">
       <h1 mat-dialog-title>Resolving Ligands</h1>
@@ -23,8 +25,8 @@
   </div>
   <div mat-dialog-actions [dir]="'rtl'">
     <button mat-flat-button
-            [color]="'primary'"
-            (click)="submitList()">Submit</button>
+      [color]="'primary'"
+    (click)="submitList()">Submit</button>
     <button mat-flat-button (click)="cancel()">Cancel</button>
   </div>
 </div>

@@ -2,7 +2,7 @@ import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {Target} from '../../../../models/target';
 import {DynamicPanelBaseComponent} from '../../../../tools/dynamic-panel-base/dynamic-panel-base.component';
 import {CommonModule} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatCardModule} from '@angular/material/card';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {IdgLevelIndicatorComponent} from '../../../../tools/idg-level-indicator/idg-level-indicator.component';
@@ -24,15 +24,14 @@ import {MatTooltip} from '@angular/material/tooltip';
 import {RouterModule} from '@angular/router';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatCardModule, MatCheckboxModule, IdgLevelIndicatorComponent, RouterModule,
-    HelpPanelTriggerComponent, GeneDetailsComponent, KnowledgeMetricsComponent, SequenceSimilarityDetailsComponent,
-    DiseaseAssociationDetailsComponent, MatButtonModule, MatIconModule, LigandAssociationDetailsComponent,
-    InteractionDetailsComponent, SimilarityDetailsComponent, TargetPredictionDetailsComponent, RadarChartComponent, MatTooltip
-  ],
-  selector: 'pharos-long-target-card',
-  templateUrl: './long-target-card.component.html',
-  styleUrls: ['./long-target-card.component.scss']
+    imports: [CommonModule, FlexLayoutModule, MatCardModule, MatCheckboxModule, IdgLevelIndicatorComponent, RouterModule,
+        HelpPanelTriggerComponent, GeneDetailsComponent, KnowledgeMetricsComponent, SequenceSimilarityDetailsComponent,
+        DiseaseAssociationDetailsComponent, MatButtonModule, MatIconModule, LigandAssociationDetailsComponent,
+        InteractionDetailsComponent, SimilarityDetailsComponent, TargetPredictionDetailsComponent, RadarChartComponent, MatTooltip
+    ],
+    selector: 'pharos-long-target-card',
+    templateUrl: './long-target-card.component.html',
+    styleUrls: ['./long-target-card.component.scss']
 })
 
 export class LongTargetCardComponent extends DynamicPanelBaseComponent implements OnInit {

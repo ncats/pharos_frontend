@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, Input, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, EnvironmentInjector, Input, OnInit, runInInjectionContext} from '@angular/core';
 import {PharosProperty} from '../../../models/pharos-property';
 import {DynamicPanelBaseComponent} from '../../dynamic-panel-base/dynamic-panel-base.component';
 import {PharosProfileService} from '../../../auth/pharos-profile.service';
@@ -12,7 +12,7 @@ import {SelectionModel} from '@angular/cdk/collections';
 import {isNumeric} from '../../../../util';
 import { MatDialog } from '@angular/material/dialog';
 import {MatSnackBar} from '@angular/material/snack-bar';
-import {CommonModule} from '@angular/common';
+
 import {MatCardModule} from '@angular/material/card';
 import {CitationComponent} from '../../citation/citation.component';
 import {ExploreListButtonComponent} from '../../explore-list-button/explore-list-button.component';
@@ -25,15 +25,13 @@ import {MatPaginator} from '@angular/material/paginator';
 import {PredictionDetailsCardComponent} from '../prediction-details-card/prediction-details-card.component';
 import {GenericTableComponent} from '../../generic-table/generic-table.component';
 import {MatButtonModule} from '@angular/material/button';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 
 @Component({
-  standalone: true,
-  imports: [FlexLayoutModule, CommonModule, MatCardModule, CitationComponent, ExploreListButtonComponent, MatIconModule, MatButtonModule,
-    DownloadCommunityDataButtonComponent, FacetCardComponent, MatPaginator, PredictionDetailsCardComponent, GenericTableComponent],
-  selector: 'pharos-prediction-set',
-  templateUrl: './prediction-set.component.html',
-  styleUrls: ['./prediction-set.component.scss']
+    imports: [FlexLayoutModule, MatCardModule, CitationComponent, ExploreListButtonComponent, MatIconModule, MatButtonModule, DownloadCommunityDataButtonComponent, FacetCardComponent, MatPaginator, PredictionDetailsCardComponent, GenericTableComponent],
+    selector: 'pharos-prediction-set',
+    templateUrl: './prediction-set.component.html',
+    styleUrls: ['./prediction-set.component.scss']
 })
 export class PredictionSetComponent extends DynamicPanelBaseComponent implements OnInit {
 
@@ -53,7 +51,8 @@ export class PredictionSetComponent extends DynamicPanelBaseComponent implements
     private centralStorageService: CentralStorageService,
     private targetCollection: AngularFirestore,
     private router: Router,
-    private _route: ActivatedRoute) {
+    private _route: ActivatedRoute,
+    private injector: EnvironmentInjector) {
     super();
   }
 
@@ -330,9 +329,9 @@ export class PredictionSetComponent extends DynamicPanelBaseComponent implements
               (this.predictionSet.predictions && this.predictionSet.predictions.length) > 0 ?
                   this.predictionSet.predictions[0].name + ' : ' + this.centralStorageService.toolboxDetailsPage :
                   'Collection';
-          return this.targetCollection.collection('target-collection').add(
+          return runInInjectionContext(this.injector, () => this.targetCollection.collection('target-collection').add(
             resolveResult
-          ).then(doc => {
+          )).then(doc => {
             if (this.loggedIn && resolveResult.saveList) {
               this.profileService.updateSavedCollection(doc.id);
             }

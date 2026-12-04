@@ -1,8 +1,10 @@
 <mat-card #tinxScatterplot id="tinxScatterplot">
   <mat-card-content>
     <div class="scatter-plot-holder">
-      <pharos-scatter-plot *ngIf="tinx" [data]="tinx" [options]="chartOptions" [highlightField]="'selectedTinxDiseases'"
-                           [focusField]="'focusedTinxDisease'" [svgID]="'disease-tinx-svg'"></pharos-scatter-plot>
+      @if (tinx) {
+        <pharos-scatter-plot [data]="tinx" [options]="chartOptions" [highlightField]="'selectedTinxDiseases'"
+        [focusField]="'focusedTinxDisease'" [svgID]="'disease-tinx-svg'"></pharos-scatter-plot>
+      }
     </div>
   </mat-card-content>
 </mat-card>

@@ -17,13 +17,13 @@ import {ActivatedRoute} from '@angular/router';
 import {HelpPanelOpenerService} from './services/help-panel-opener.service';
 import {Subject} from 'rxjs';
 import {takeUntil} from 'rxjs/operators';
-import {CommonModule} from '@angular/common';
+
 import {MatButtonModule, MatIconButton} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
 import {CitationComponent} from '../citation/citation.component';
 
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {DataVersionCardComponent} from '../data-version-card/data-version-card.component';
 import {ARTICLES} from '../../../config/help-article-tokens';
 import {
@@ -50,22 +50,20 @@ import {
  * component to hold help information
  */
 @Component({
-    standalone: true,
-    imports: [CommonModule, MatIconButton, MatIconModule, MatAccordion, MatButtonModule, FlexLayoutModule,
-        MatExpansionModule, CitationComponent, DataVersionCardComponent, CdkPortalOutlet],
+    imports: [MatIconButton, MatIconModule, MatAccordion, MatButtonModule, FlexLayoutModule, MatExpansionModule, CitationComponent, DataVersionCardComponent, CdkPortalOutlet],
     selector: 'pharos-help-panel',
     templateUrl: './help-panel.component.html',
     styleUrls: ['./help-panel.component.scss'],
     providers: [
-        {provide: ARTICLES.ILLUMINATION_GRAPH_ARTICLE, useValue: IlluminationGraphArticleComponent },
-        {provide: ARTICLES.TARGET_DEVELOPMENT_ARTICLE, useValue: TargetDevelopmentArticleComponent },
-        {provide: ARTICLES.LIGAND_ACTIVITY_ARTICLE, useValue: LigandActivityArticleComponent },
-        {provide: ARTICLES.TINX_ARTICLE, useValue: TinxArticleComponent },
-        {provide: ARTICLES.PUBMED_SCORE_ARTICLE, useValue: PubmedScoreArticleComponent },
-        {provide: ARTICLES.ASSOCIATION_DATA_SOURCES_ARTICLE, useValue: AssociationDataSourcesArticleComponent},
-        {provide: ARTICLES.PPI_DATA_SOURCES_ARTICLE, useValue: PPIDataSourcesArticleComponent},
-        {provide: ARTICLES.PATHWAY_DATA_SOURCES_ARTICLE, useValue: PathwayDataSourcesArticleComponent},
-        {provide: ARTICLES.GO_TERMS_EVIDENCE_ARTICLE, useValue: GoTermsEvidenceArticleComponent}
+        { provide: ARTICLES.ILLUMINATION_GRAPH_ARTICLE, useValue: IlluminationGraphArticleComponent },
+        { provide: ARTICLES.TARGET_DEVELOPMENT_ARTICLE, useValue: TargetDevelopmentArticleComponent },
+        { provide: ARTICLES.LIGAND_ACTIVITY_ARTICLE, useValue: LigandActivityArticleComponent },
+        { provide: ARTICLES.TINX_ARTICLE, useValue: TinxArticleComponent },
+        { provide: ARTICLES.PUBMED_SCORE_ARTICLE, useValue: PubmedScoreArticleComponent },
+        { provide: ARTICLES.ASSOCIATION_DATA_SOURCES_ARTICLE, useValue: AssociationDataSourcesArticleComponent },
+        { provide: ARTICLES.PPI_DATA_SOURCES_ARTICLE, useValue: PPIDataSourcesArticleComponent },
+        { provide: ARTICLES.PATHWAY_DATA_SOURCES_ARTICLE, useValue: PathwayDataSourcesArticleComponent },
+        { provide: ARTICLES.GO_TERMS_EVIDENCE_ARTICLE, useValue: GoTermsEvidenceArticleComponent }
     ]
 })
 export class HelpPanelComponent implements OnInit, OnDestroy {

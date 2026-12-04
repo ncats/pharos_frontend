@@ -3,9 +3,9 @@ import {UnfurlingMetaService} from '../pharos-services/unfurling-meta.service';
 import {environment} from '../../environments/environment';
 import {FeatureTrackingService} from '../pharos-services/feature-tracking.service';
 import { ApolloSandbox } from '@apollo/sandbox';
-import {CommonModule, isPlatformBrowser} from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {NavigationExtras, Router} from '@angular/router';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatCardModule} from '@angular/material/card';
 import {PropertyDisplayComponent} from '../tools/generic-table/components/property-display/property-display.component';
 import {MatExpansionModule} from '@angular/material/expansion';
@@ -17,11 +17,10 @@ import {ReviewBannerService} from '../pharos-services/review-banner.service';
  * ui page holder for a graphQL UI API documentation viewer
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatCardModule, PropertyDisplayComponent, MatExpansionModule, MatButtonModule, MatIconModule],
-  selector: 'pharos-api-page',
-  templateUrl: './api-page.component.html',
-  styleUrls: ['./api-page.component.scss']
+    imports: [CommonModule, FlexLayoutModule, MatCardModule, PropertyDisplayComponent, MatExpansionModule, MatButtonModule, MatIconModule],
+    selector: 'pharos-api-page',
+    templateUrl: './api-page.component.html',
+    styleUrls: ['./api-page.component.scss']
 })
 
 export class ApiPageComponent implements OnInit {

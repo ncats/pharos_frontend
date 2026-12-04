@@ -1,7 +1,7 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {PharosApiService} from '../../pharos-services/pharos-api.service';
 import {LocalStorageService} from '../../pharos-services/local-storage.service';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import {PredictionsPanelComponent} from '../../tools/predictions-panel/predictions-panel.component';
 import {CentralStorageService} from '../../pharos-services/central-storage.service';
 import {environment} from '../../../environments/environment';
@@ -19,12 +19,11 @@ import {MatInputModule} from '@angular/material/input';
 import {ReviewBannerService} from '../../pharos-services/review-banner.service';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatCardModule, MatAccordion, SearchComponent, MatExpansionModule, MatTooltip, MatButtonModule,
-    MatIconModule, ReactiveFormsModule, RouterModule, PredictionsPanelComponent, MatFormField, MatLabel, FormsModule, MatInputModule],
-  selector: 'pharos-toolbox',
-  templateUrl: './toolbox.component.html',
-  styleUrls: ['./toolbox.component.scss']
+    imports: [CommonModule, MatCardModule, MatAccordion, SearchComponent, MatExpansionModule, MatTooltip, MatButtonModule,
+        MatIconModule, ReactiveFormsModule, RouterModule, PredictionsPanelComponent, MatFormField, MatLabel, FormsModule, MatInputModule],
+    selector: 'pharos-toolbox',
+    templateUrl: './toolbox.component.html',
+    styleUrls: ['./toolbox.component.scss']
 })
 export class ToolboxComponent implements OnInit {
 

@@ -1,6 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 @use '@angular/material' as mat;
-@import './ncats-theme';
+@use './ncats-theme' as *;
 
 
 html, body {
@@ -22,7 +22,7 @@ header, nav, main, footer, article, section, aside {
 }
 
 a {
-  color: mat.get-color-from-palette($pharos-app-primary);
+  color: mat.m2-get-color-from-palette($pharos-app-primary);
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -57,12 +57,12 @@ a:hover {
 }
 
 .tbio {
-  background-color: mat.get-color-from-palette($pharos-app-accent);
+  background-color: mat.m2-get-color-from-palette($pharos-app-accent);
   color: black;
 }
 
 .tdark {
-  background-color: mat.get-color-from-palette($ncats-app-warn);
+  background-color: mat.m2-get-color-from-palette($ncats-app-warn);
   color: white;
 }
 
@@ -179,11 +179,11 @@ a:hover {
 }
 
 .circleUpset.inGroup {
-  fill: mat.get-color-from-palette($pharos-app-primary);
+  fill: mat.m2-get-color-from-palette($pharos-app-primary);
 }
 
 .circleUpset.inGroup:hover, .circleUpset.inGroup.hovered {
-  fill: mat.get-color-from-palette($pharos-app-accent);
+  fill: mat.m2-get-color-from-palette($pharos-app-accent);
 }
 
 .circleUpset.outGroup {
@@ -191,7 +191,7 @@ a:hover {
 }
 
 .shepherd-button.shepherd-button-primary, .shepherd-button.shepherd-button-primary:not(:disabled):hover {
-  background-color: mat.get-color-from-palette($pharos-app-primary);
+  background-color: mat.m2-get-color-from-palette($pharos-app-primary);
   color: white;
 }
 

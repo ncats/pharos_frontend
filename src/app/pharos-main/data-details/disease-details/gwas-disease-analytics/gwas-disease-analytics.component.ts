@@ -10,8 +10,8 @@ import {ScatterOptions} from '../../../../tools/visualizations/scatter-plot/mode
 import {PharosPoint} from '../../../../models/pharos-point';
 import {Disease} from '../../../../models/disease';
 import {DynamicServicesService} from '../../../../pharos-services/dynamic-services.service';
-import {CommonModule, isPlatformBrowser} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatCardModule} from '@angular/material/card';
 import {ScrollspyDirective} from '../../../../tools/sidenav-panel/directives/scrollspy.directive';
 import {ComponentHeaderComponent} from '../../../../tools/component-header/component-header.component';
@@ -21,12 +21,11 @@ import {
 } from '../../../../tools/generic-table/components/property-display/property-display.component';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatCardModule, ScrollspyDirective, ComponentHeaderComponent,
-    GenericTableComponent, PropertyDisplayComponent, ScatterPlotComponent],
-  selector: 'pharos-gwas-disease-analytics',
-  templateUrl: './gwas-disease-analytics.component.html',
-  styleUrls: ['./gwas-disease-analytics.component.scss']
+    imports: [CommonModule, FlexLayoutModule, MatCardModule, ScrollspyDirective, ComponentHeaderComponent,
+        GenericTableComponent, PropertyDisplayComponent, ScatterPlotComponent],
+    selector: 'pharos-gwas-disease-analytics',
+    templateUrl: './gwas-disease-analytics.component.html',
+    styleUrls: ['./gwas-disease-analytics.component.scss']
 })
 export class GwasDiseaseAnalyticsComponent extends DynamicPanelComponent implements OnInit {
 

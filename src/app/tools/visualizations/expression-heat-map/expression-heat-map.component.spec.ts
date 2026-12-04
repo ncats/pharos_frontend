@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ExpressionHeatMapComponent } from './expression-heat-map.component';
-import {HttpClientModule} from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import {AngularFireModule} from '@angular/fire/compat';
 import {COMMON_CONFIG} from '../../../../../test/test-config';
 import {ApolloTestingModule} from 'apollo-angular/testing';
@@ -19,20 +19,19 @@ describe('MultidimensionalFacetPlotComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        BrowserAnimationsModule,
+    imports: [BrowserAnimationsModule,
         AngularFireModule.initializeApp(COMMON_CONFIG),
         ApolloTestingModule,
-        RouterTestingModule,
-        HttpClientModule],
-      providers: [
+        RouterTestingModule],
+    providers: [
         PharosApiService,
         LoadingService,
         SelectedFacetService,
         SuggestApiService,
-        AngularFireAuth
-      ]
-    })
+        AngularFireAuth,
+        provideHttpClient(withInterceptorsFromDi())
+    ]
+})
     .compileComponents();
   });
 

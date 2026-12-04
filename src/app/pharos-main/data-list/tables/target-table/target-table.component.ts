@@ -2,11 +2,13 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  EnvironmentInjector,
   InjectionToken,
   Input,
   OnDestroy,
   OnInit,
-  ViewEncapsulation
+  ViewEncapsulation,
+  runInInjectionContext
 } from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
 import {DynamicPanelComponent} from '../../../../tools/dynamic-panel/dynamic-panel.component';
@@ -22,8 +24,8 @@ import {DynamicServicesService} from '../../../../pharos-services/dynamic-servic
 import {CentralStorageService} from '../../../../pharos-services/central-storage.service';
 import {MatDialog} from '@angular/material/dialog';
 import {MatSnackBar} from '@angular/material/snack-bar';
-import {CommonModule, KeyValuePipe} from '@angular/common';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import { CommonModule, KeyValuePipe } from '@angular/common';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatCheckbox} from '@angular/material/checkbox';
 import {MatIcon, MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
@@ -46,14 +48,13 @@ const navigationExtras: NavigationExtras = {
  * display targets in a filterable list view
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, FlexLayoutModule, MatCheckbox, MatIconModule, MatButtonModule, FormsModule, MatInputModule,
-    MatPaginator, LongTargetCardComponent, TargetCardComponent, MatTooltip, MatSelectModule],
-  selector: 'pharos-target-table',
-  templateUrl: './target-table.component.html',
-  styleUrls: ['./target-table.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  encapsulation: ViewEncapsulation.None
+    imports: [CommonModule, FlexLayoutModule, MatCheckbox, MatIconModule, MatButtonModule, FormsModule, MatInputModule,
+        MatPaginator, LongTargetCardComponent, TargetCardComponent, MatTooltip, MatSelectModule],
+    selector: 'pharos-target-table',
+    templateUrl: './target-table.component.html',
+    styleUrls: ['./target-table.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    encapsulation: ViewEncapsulation.None
 })
 
 export class TargetTableComponent extends DynamicPanelComponent implements OnInit, OnDestroy {
@@ -113,7 +114,8 @@ export class TargetTableComponent extends DynamicPanelComponent implements OnIni
               private snackBar: MatSnackBar,
               public breakpointObserver: BreakpointObserver,
               public dynamicServices: DynamicServicesService,
-              private centralStorageService: CentralStorageService) {
+              private centralStorageService: CentralStorageService,
+              private injector: EnvironmentInjector) {
     super(dynamicServices);
   }
 
@@ -338,9 +340,9 @@ export class TargetTableComponent extends DynamicPanelComponent implements OnIni
     dialogRef.afterClosed()
       .pipe(takeUntil(this.ngUnsubscribe))
       .subscribe(result => {
-      this.targetCollection.collection('target-collection').add(
+      runInInjectionContext(this.injector, () => this.targetCollection.collection('target-collection').add(
         result
-      ).then(doc => {
+      )).then(doc => {
         if (this.loggedIn && result.saveList) {
           this.profileService.updateSavedCollection(doc.id);
         }

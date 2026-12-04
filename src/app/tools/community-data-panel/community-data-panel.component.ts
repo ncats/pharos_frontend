@@ -3,7 +3,7 @@ import {DynamicPanelComponent} from '../dynamic-panel/dynamic-panel.component';
 import {DynamicServicesService} from '../../pharos-services/dynamic-services.service';
 import {ActivatedRoute, NavigationEnd, Router} from '@angular/router';
 import {PharosApiService} from '../../pharos-services/pharos-api.service';
-import {CommonModule, isPlatformServer} from '@angular/common';
+import { isPlatformServer } from '@angular/common';
 import {takeUntil} from 'rxjs/operators';
 import {CentralStorageService} from '../../pharos-services/central-storage.service';
 import {environment} from '../../../environments/environment';
@@ -11,20 +11,19 @@ import {MatCardModule} from '@angular/material/card';
 import {ComponentHeaderComponent} from '../component-header/component-header.component';
 import {PredictionsPanelComponent} from '../predictions-panel/predictions-panel.component';
 import {ScrollspyDirective} from '../sidenav-panel/directives/scrollspy.directive';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 
 @Component({
-  standalone: true,
-  imports: [
-    CommonModule, FlexLayoutModule,
+    imports: [
+    FlexLayoutModule,
     MatCardModule,
     ComponentHeaderComponent,
     PredictionsPanelComponent,
     ScrollspyDirective
-  ],
-  selector: 'pharos-community-data-panel',
-  templateUrl: './community-data-panel.component.html',
-  styleUrls: ['./community-data-panel.component.scss']
+],
+    selector: 'pharos-community-data-panel',
+    templateUrl: './community-data-panel.component.html',
+    styleUrls: ['./community-data-panel.component.scss']
 })
 export class CommunityDataPanelComponent extends DynamicPanelComponent implements OnInit {
   @Input() apis: any[] = [];

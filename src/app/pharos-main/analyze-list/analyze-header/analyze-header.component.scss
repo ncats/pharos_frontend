@@ -1,17 +1,17 @@
 @use '@angular/material' as mat;
-@import '../../../../partials/ncats-theme';
+@use '../../../../partials/ncats-theme' as *;
 
 .tool-button.mat-button-disabled mat-icon{
   color: rgba(255,255,255,0.5);
 }
 
 .activeView {
-  background-color: mat.get-color-from-palette($pharos-app-accent);
+  background-color: mat.m2-get-color-from-palette($pharos-app-accent);
   color: black;
 }
 
 .inactiveView {
-  background-color:  mat.get-color-from-palette($pharos-primary, 50);
+  background-color:  mat.m2-get-color-from-palette($pharos-primary, 50);
   color: black;
 }
 

@@ -1,26 +1,33 @@
-<div
-  *ngIf="types.length > 1 || fullList.length > pageData.top"
-  fxLayout="row"
-  fxLayout.xs="column"
-  fxLayoutAlign="space-between center" class="filter-row">
-  <div fxFlex="25" *ngIf="types.length > 1">
-    <mat-form-field class="full-width-field">
-      <mat-select
-        [formControl]="filterCtrl"
-        [multiple]="true"
-        placeholder="Filter By:">
-        <mat-option *ngFor ="let option of types" [value]="option.value">
-          {{option.label}}
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
+@if (types.length > 1 || fullList.length > pageData.top) {
+  <div
+    fxLayout="row"
+    fxLayout.xs="column"
+    fxLayoutAlign="space-between center" class="filter-row">
+    @if (types.length > 1) {
+      <div fxFlex="25">
+        <mat-form-field class="full-width-field">
+          <mat-select
+            [formControl]="filterCtrl"
+            [multiple]="true"
+            placeholder="Filter By:">
+            @for (option of types; track option) {
+              <mat-option [value]="option.value">
+                {{option.label}}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    }
+    @if (filteredList.length > pageData.top) {
+      <div [fxFlex]="types.length > 1 ? 50 : 100" fxLayoutAlign="end">
+        <mat-paginator
+          [pageSize]= pageData.top
+          [pageIndex]="pageData.skip / pageData.top"
+          [length]= pageData.total
+          (page) = paginate($event)
+        [showFirstLastButtons]="true"></mat-paginator>
+      </div>
+    }
   </div>
-  <div *ngIf="filteredList.length > pageData.top" [fxFlex]="types.length > 1 ? 50 : 100" fxLayoutAlign="end">
-    <mat-paginator
-      [pageSize]= pageData.top
-      [pageIndex]="pageData.skip / pageData.top"
-      [length]= pageData.total
-      (page) = paginate($event)
-      [showFirstLastButtons]="true"></mat-paginator>
-  </div>
-</div>
+}

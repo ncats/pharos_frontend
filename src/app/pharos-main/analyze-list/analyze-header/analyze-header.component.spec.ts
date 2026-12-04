@@ -11,7 +11,8 @@ import {ActivatedRoute} from '@angular/router';
 import {MOCKACTIVATEDROUTE} from '../../../../../test/mock-activate-route';
 import {AngularFirestore} from '@angular/fire/compat/firestore';
 import {FIRESTORESTUB} from '../../../../../test/firestore-stub';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('AnalyzeHeaderComponent', () => {
   let component: AnalyzeHeaderComponent;
@@ -19,20 +20,19 @@ describe('AnalyzeHeaderComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        ApolloTestingModule,
+    imports: [ApolloTestingModule,
         BrowserAnimationsModule,
-        HttpClientTestingModule,
         RouterTestingModule,
-        AngularFireModule.initializeApp(COMMON_CONFIG)
-      ],
-      providers: [
+        AngularFireModule.initializeApp(COMMON_CONFIG)],
+    providers: [
         PharosApiService,
         AngularFireAuth,
-        {provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE},
-        { provide: AngularFirestore, useValue: FIRESTORESTUB }
-      ],
-    })
+        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE },
+        { provide: AngularFirestore, useValue: FIRESTORESTUB },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+})
     .compileComponents();
   });
 

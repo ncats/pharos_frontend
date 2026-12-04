@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LevelSummaryPanelComponent } from './level-summary-panel.component';
 import {TESTTARGET, TESTTARGETPROPS} from '../../../../../../../test/test-target';
@@ -16,7 +16,7 @@ describe('LevelSummaryPanelComponent', () => {
   let component: LevelSummaryPanelComponent;
   let fixture: ComponentFixture<LevelSummaryPanelComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         ApolloTestingModule,

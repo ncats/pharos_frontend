@@ -2,11 +2,13 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  EnvironmentInjector,
   EventEmitter,
   Input,
   OnDestroy,
   OnInit,
-  Output
+  Output,
+  runInInjectionContext
 } from '@angular/core';
 import {Facet, Field} from '../../../models/facet';
 import {forkJoin, Observable, Subject} from 'rxjs';
@@ -34,14 +36,12 @@ import {MatCardModule} from '@angular/material/card';
  * panel that hold a facet table for selection
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatButtonModule, MatIconModule, FormsModule, MatInputModule, FacetCardComponent, MatDivider,
-    MatCardModule],
-  selector: 'pharos-filter-panel',
-  templateUrl: './filter-panel.component.html',
-  styleUrls: ['./filter-panel.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
-
+    imports: [CommonModule, MatButtonModule, MatIconModule, FormsModule, MatInputModule, FacetCardComponent, MatDivider,
+        MatCardModule],
+    selector: 'pharos-filter-panel',
+    templateUrl: './filter-panel.component.html',
+    styleUrls: ['./filter-panel.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FilterPanelComponent implements OnInit, OnDestroy {
   private ngUnsubscribe: Subject<any> = new Subject();
@@ -67,7 +67,8 @@ export class FilterPanelComponent implements OnInit, OnDestroy {
     private pathResolverService: PathResolverService,
     private pharosApiService: PharosApiService,
     private firestore: AngularFirestore,
-    private centralStorageService: CentralStorageService) { }
+    private centralStorageService: CentralStorageService,
+    private injector: EnvironmentInjector) { }
 
   panelOptions: PanelOptions = {
     mode: 'side',
@@ -171,9 +172,9 @@ export class FilterPanelComponent implements OnInit, OnDestroy {
 
           // todo this isn't pageable
           const collections: [Observable<Field>] = user.data().collection.map(batch => {
-            return this.firestore.collection<any>('target-collection')
+            return runInInjectionContext(this.injector, () => this.firestore.collection<any>('target-collection')
               .doc<any>(batch)
-              .valueChanges()
+              .valueChanges())
               .pipe(
                 // @ts-ignore
                 take(1),

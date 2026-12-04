@@ -18,7 +18,7 @@ import {ScrollspyDirective} from '../../../../../tools/sidenav-panel/directives/
 import {CommonModule} from '@angular/common';
 import {ExploreListButtonComponent} from '../../../../../tools/explore-list-button/explore-list-button.component';
 import {LigandCardComponent} from '../../../../data-list/cards/ligand-card/ligand-card.component';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 
 @Component({
   standalone: true,

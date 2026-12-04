@@ -4,21 +4,20 @@ import {MatCardTitle} from '@angular/material/card';
 import {MatIconModule} from '@angular/material/icon';
 import {CommonModule} from '@angular/common';
 import {ExpressionDetailsBlockComponent} from './expression-details-block/expression-details-block.component';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 import {MatButtonModule} from '@angular/material/button';
 import {MatTooltip} from '@angular/material/tooltip';
 import {MatMenuItem} from '@angular/material/menu';
 
 @Component({
-  standalone: true,
-  imports: [
-    CommonModule, FlexLayoutModule, MatButtonModule, MatIconModule,
-    MatCardTitle, ExpressionDetailsBlockComponent,
-    MatTooltip, MatMenuItem
-  ],
-  selector: 'pharos-expression-details',
-  templateUrl: './expression-details.component.html',
-  styleUrls: ['./expression-details.component.scss']
+    imports: [
+        CommonModule, FlexLayoutModule, MatButtonModule, MatIconModule,
+        MatCardTitle, ExpressionDetailsBlockComponent,
+        MatTooltip, MatMenuItem
+    ],
+    selector: 'pharos-expression-details',
+    templateUrl: './expression-details.component.html',
+    styleUrls: ['./expression-details.component.scss']
 })
 export class ExpressionDetailsComponent implements OnInit, OnChanges {
   @Input() expressions: any[];

@@ -1,44 +1,55 @@
-<mat-card class="ligand-card" *ngIf="ligand">
-  <a *ngIf="!internalLink" routerLink='/ligands/{{ligand.isdrug ? ligand.name : ligand.ligid}}' target="_blank">
-    <div class="ligand-content">
-      <div
-        class="mat-title centered ligand-name">{{ligand.getDisplayName()}}</div>
-      <pharos-structure-view [smiles]="ligand.smiles" [ligandName]="ligand.getDisplayName()"></pharos-structure-view>
-    </div>
-  </a>
-  <a *ngIf="internalLink" routerLink='/ligands/{{ligand.isdrug ? ligand.name : ligand.ligid}}'>
-    <div class="ligand-content">
-      <div
-        class="mat-title centered ligand-name">{{ligand.getDisplayName()}}</div>
-      <pharos-structure-view [smiles]="ligand.smiles" [ligandName]="ligand.getDisplayName()"></pharos-structure-view>
-    </div>
-  </a>
-  <div class="ligand-footer">
-    <div *ngIf="target">
-      <a href="/targets/{{target.preferredSymbol}}" target="_blank" rel="noreferrer">{{target.gene}}</a>
-      <pharos-idg-level-indicator [level]="target.idgTDL"></pharos-idg-level-indicator>
-      {{target.idgFamily}}<br>
-    </div>
-    <ncats-property-display *ngIf="ligand.similarity"
-                            [property]="{term: ligand.similarity, label: structureSearchLabel()}"></ncats-property-display>
-    <br>
-    <div *ngIf="primeActivity; else activityCount">
+@if (ligand) {
+  <mat-card class="ligand-card">
+    @if (!internalLink) {
+      <a routerLink='/ligands/{{ligand.isdrug ? ligand.name : ligand.ligid}}' target="_blank">
+        <div class="ligand-content">
+          <div
+          class="mat-title centered ligand-name">{{ligand.getDisplayName()}}</div>
+          <pharos-structure-view [smiles]="ligand.smiles" [ligandName]="ligand.getDisplayName()"></pharos-structure-view>
+        </div>
+      </a>
+    }
+    @if (internalLink) {
+      <a routerLink='/ligands/{{ligand.isdrug ? ligand.name : ligand.ligid}}'>
+        <div class="ligand-content">
+          <div
+          class="mat-title centered ligand-name">{{ligand.getDisplayName()}}</div>
+          <pharos-structure-view [smiles]="ligand.smiles" [ligandName]="ligand.getDisplayName()"></pharos-structure-view>
+        </div>
+      </a>
+    }
+    <div class="ligand-footer">
+      @if (target) {
+        <div>
+          <a href="/targets/{{target.preferredSymbol}}" target="_blank" rel="noreferrer">{{target.gene}}</a>
+          <pharos-idg-level-indicator [level]="target.idgTDL"></pharos-idg-level-indicator>
+          {{target.idgFamily}}<br>
+        </div>
+      }
+      @if (ligand.similarity) {
+        <ncats-property-display
+        [property]="{term: ligand.similarity, label: structureSearchLabel()}"></ncats-property-display>
+      }
       <br>
-      <span [matTooltip]="getTooltip('activity')">{{primeActivity.moa}} {{translateType(primeActivity.type)}}
-        : {{primeActivity.value}}</span>
-      <br>
-      <br>
-      <!--      <div *ngIf="ligand.activities.length > 1">Also tested on <a routerLink="/ligands/{{ligand.chemblName || ligand.name}}" target="_blank" rel="noreferrer">{{ligand.activities.length}}</a>
-              other targets
-            </div>-->
-    </div>
-    <ng-template #activityCount>
-      <span>{{ligand.activityCount | number}} activity values</span>
-      <br/>
-      <span>{{ligand.targetCount | number}} unique targets</span>
-    </ng-template>
-  </div>
-</mat-card>
+        @if (primeActivity) {
+          <div>
+            <br>
+              <span [matTooltip]="getTooltip('activity')">{{primeActivity.moa}} {{translateType(primeActivity.type)}}
+              : {{primeActivity.value}}</span>
+              <br>
+                <br>
+                  <!--      <div *ngIf="ligand.activities.length > 1">Also tested on <a routerLink="/ligands/{{ligand.chemblName || ligand.name}}" target="_blank" rel="noreferrer">{{ligand.activities.length}}</a>
+                  other targets
+                </div>-->
+              </div>
+            } @else {
+              <span>{{ligand.activityCount | number}} activity values</span>
+              <br/>
+              <span>{{ligand.targetCount | number}} unique targets</span>
+            }
+          </div>
+        </mat-card>
+      }
 
 
 

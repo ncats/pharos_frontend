@@ -9,7 +9,6 @@ import {FacetTableComponent} from '../facet-table/facet-table.component';
 import {FacetHistogramComponent} from '../facet-histogram/facet-histogram.component';
 
 @Component({
-    standalone: true,
     imports: [CommonModule, MatExpansionModule, MatIcon, FacetTableComponent, FacetHistogramComponent],
     selector: 'pharos-facet-card',
     templateUrl: './facet-card.component.html',

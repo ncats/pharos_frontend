@@ -1,17 +1,16 @@
 import {Component} from '@angular/core';
 import {PharosAuthService} from '../pharos-auth.service';
 import {MatDialogRef} from '@angular/material/dialog';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 
 /**
  * modal to allow users to login using firebase social login
  */
 @Component({
-  standalone: true,
-  imports: [FlexLayoutModule],
-  selector: 'pharos-login-modal',
-  templateUrl: './login-modal.component.html',
-  styleUrls: ['./login-modal.component.scss']
+    imports: [FlexLayoutModule],
+    selector: 'pharos-login-modal',
+    templateUrl: './login-modal.component.html',
+    styleUrls: ['./login-modal.component.scss']
 })
 export class LoginModalComponent {
 
@@ -24,13 +23,6 @@ export class LoginModalComponent {
     public dialogRef: MatDialogRef<LoginModalComponent>,
     private pharosAuthService: PharosAuthService
   ) { }
-
-  /**
-   * use firebase's facebook login methods
-   */
-  loginFacebook() {
-    this.pharosAuthService.doLogin(this.dialogRef, 'facebook');
-  }
 
   /**
    * use firebase's google login methods

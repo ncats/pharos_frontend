@@ -1,40 +1,46 @@
-<ng-template #nodata>
-  <article>
-    <mat-card #predictions
-              (pharosScrollspy)="active(field)"
-              [id]="field"
-              class="section-card prediction-panel">
-      <mat-card-content>
-        <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
-          No data found
-        <div *ngIf="isDev && predictionResult">
-          <div>API Results:</div>
-          <div>{{predictionResult | json}}</div>
-        </div>
-      </mat-card-content>
-    </mat-card>
-  </article>
-</ng-template>
+
 
 <ng-template #headerrow>
 </ng-template>
 
-<article *ngIf="hasData(); else nodata">
-  <mat-card #predictions
-            (pharosScrollspy)="active(field)"
-            [id]="field"
-            class="section-card prediction-panel">
-    <mat-card-content>
-      <div *ngIf="loading" class="loadingIcon" fxLayoutAlign="center center">
-        <img alt="loading..." class="spinner rotating" src="./assets/images/pharos_spinner.svg">
-      </div>
-      <div fxLayout="column">
-        <ng-container *ngFor="let set of predictionResult">
+@if (hasData()) {
+  <article>
+    <mat-card #predictions
+      (pharosScrollspy)="active(field)"
+      [id]="field"
+      class="section-card prediction-panel">
+      <mat-card-content>
+        @if (loading) {
+          <div class="loadingIcon" fxLayoutAlign="center center">
+            <img alt="loading..." class="spinner rotating" src="./assets/images/pharos_spinner.svg">
+          </div>
+        }
+        <div fxLayout="column">
+          @for (set of predictionResult; track set) {
             <pharos-component-header [headerText]="resultsSummary(set)"></pharos-component-header>
             <pharos-prediction-set [predictionSet]="set"></pharos-prediction-set>
-        </ng-container>
-      </div>
-    </mat-card-content>
-  </mat-card>
-</article>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </article>
+} @else {
+  <article>
+    <mat-card #predictions
+      (pharosScrollspy)="active(field)"
+      [id]="field"
+      class="section-card prediction-panel">
+      <mat-card-content>
+        <ng-template [ngTemplateOutlet]="headerrow"></ng-template>
+        No data found
+        @if (isDev && predictionResult) {
+          <div>
+            <div>API Results:</div>
+            <div>{{predictionResult | json}}</div>
+          </div>
+        }
+      </mat-card-content>
+    </mat-card>
+  </article>
+}
 

@@ -9,11 +9,10 @@ import {CommonModule} from '@angular/common';
  * UI component to display the idg level of a target using Material Design chip
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule],
-  selector: 'pharos-idg-level-indicator',
-  templateUrl: './idg-level-indicator.component.html',
-  styleUrls: ['./idg-level-indicator.component.scss'],
+    imports: [CommonModule],
+    selector: 'pharos-idg-level-indicator',
+    templateUrl: './idg-level-indicator.component.html',
+    styleUrls: ['./idg-level-indicator.component.scss']
 })
 export class IdgLevelIndicatorComponent implements OnInit, OnDestroy {
   protected ngUnsubscribe: Subject<any> = new Subject();

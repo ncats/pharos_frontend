@@ -1,30 +1,40 @@
-<mat-card *ngIf="target" class="target-card">
-  <div class="target-content">
-    <a class="name-row buttonAnchor" routerLink='/targets/{{target.preferredSymbol}}'>
-      <div >
-        <span class="mat-title target-link" [matTooltip]="target?.name">{{target?.preferredSymbol}}</span>
+@if (target) {
+  <mat-card class="target-card">
+    <div class="target-content">
+      <a class="name-row buttonAnchor" routerLink='/targets/{{target.preferredSymbol}}'>
+        <div >
+          <span class="mat-title target-link" [matTooltip]="target?.name">{{target?.preferredSymbol}}</span>
+        </div>
+        <div class="tkrow">
+          <pharos-idg-level-indicator [level]="target?.idgTDL"></pharos-idg-level-indicator>
+        </div>
+      </a>
+      <mat-divider></mat-divider>
+      <div class="target-lower-content">
+        <div fxLayout="row" class="radar-row target-card-radar" fxLayoutAlign="space-around stretch">
+          <div fxFlex="95">
+            @if (target.hgdata) {
+              <pharos-radar-chart [size]="'small'"[data]="[target.hgdata]"></pharos-radar-chart>
+            }
+          </div>
+        </div>
       </div>
-      <div class="tkrow">
-        <pharos-idg-level-indicator [level]="target?.idgTDL"></pharos-idg-level-indicator>
-      </div>
-    </a>
-    <mat-divider></mat-divider>
-    <div class="target-lower-content">
-      <div fxLayout="row" class="radar-row target-card-radar" fxLayoutAlign="space-around stretch">
+      <div fxLayout="row" fxLayoutAlign="start stretch">
         <div fxFlex="95">
-          <pharos-radar-chart [size]="'small'" *ngIf=target.hgdata [data]="[target.hgdata]"></pharos-radar-chart>
+          @if (target?.idgFamily) {
+            <ncats-property-display
+            [property]="{label:'IDG Family', term:target?.idgFamily, tooltip: getTooltip('family')}"></ncats-property-display>
+          }
+          @for (prop of target.properties; track prop) {
+            <div>
+              @if (prop.label != 'tdl' && prop.label != 'fam') {
+                <ncats-property-display
+                [property]="getDisplayProp(prop)"></ncats-property-display>
+              }
+            </div>
+          }
         </div>
       </div>
     </div>
-    <div fxLayout="row" fxLayoutAlign="start stretch">
-      <div fxFlex="95">
-        <ncats-property-display *ngIf="target?.idgFamily"
-                                [property]="{label:'IDG Family', term:target?.idgFamily, tooltip: getTooltip('family')}"></ncats-property-display>
-        <div *ngFor="let prop of target.properties">
-          <ncats-property-display *ngIf="prop.label != 'tdl' && prop.label != 'fam'"
-                                  [property]="getDisplayProp(prop)"></ncats-property-display>
-        </div>
-      </div>
-    </div>
-  </div>
-</mat-card>
+  </mat-card>
+}

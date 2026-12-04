@@ -18,20 +18,19 @@ import {MouseExpressionComponent} from './mouse-expression/mouse-expression.comp
 import {ReagentPanelComponent} from './reagent-panel/reagent-panel.component';
 import {ListFilterComponent} from '../../../../../tools/list-filter/list-filter.component';
 import {DataResourcePanelComponent} from './data-resource-panel/data-resource-panel.component';
-import {FlexLayoutModule} from '@angular/flex-layout';
+import {FlexLayoutModule} from '@ngbracket/ngx-layout';
 
 /**
  * panel to show idg generated resources
  */
 @Component({
-  standalone: true,
-  imports: [
-    ScrollspyDirective, MatCardModule, MouseExpressionComponent, ReagentPanelComponent, FlexLayoutModule,
-    CommonModule, ComponentHeaderComponent, MatTabsModule, MatTooltip, ListFilterComponent, DataResourcePanelComponent
-  ],
-  selector: 'pharos-idg-resources-panel',
-  templateUrl: './idg-resources-panel.component.html',
-  styleUrls: ['./idg-resources-panel.component.scss', './reagent-panel/reagent-panel.component.scss']
+    imports: [
+        ScrollspyDirective, MatCardModule, MouseExpressionComponent, ReagentPanelComponent, FlexLayoutModule,
+        CommonModule, ComponentHeaderComponent, MatTabsModule, MatTooltip, ListFilterComponent, DataResourcePanelComponent
+    ],
+    selector: 'pharos-idg-resources-panel',
+    templateUrl: './idg-resources-panel.component.html',
+    styleUrls: ['./idg-resources-panel.component.scss', './reagent-panel/reagent-panel.component.scss']
 })
 export class IdgResourcesPanelComponent extends DynamicTablePanelComponent implements OnInit, OnDestroy {
 

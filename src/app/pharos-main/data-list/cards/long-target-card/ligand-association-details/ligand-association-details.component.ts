@@ -8,15 +8,14 @@ import {
 import {CommonModule} from '@angular/common';
 
 @Component({
-  standalone: true,
-  imports: [
-      CommonModule,
-    MatCardSubtitle,
-    PropertyDisplayComponent
-  ],
-  selector: 'pharos-ligand-association-details',
-  templateUrl: './ligand-association-details.component.html',
-  styleUrls: ['../long-target-card.component.scss']
+    imports: [
+        CommonModule,
+        MatCardSubtitle,
+        PropertyDisplayComponent
+    ],
+    selector: 'pharos-ligand-association-details',
+    templateUrl: './ligand-association-details.component.html',
+    styleUrls: ['../long-target-card.component.scss']
 })
 
 export class LigandAssociationDetailsComponent extends GeneDetailsComponent implements OnInit {

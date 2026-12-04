@@ -32,7 +32,7 @@ $pharos-primary: (
     A700 : #ffffff,
   )
 );
-$pharos-app-primary:  mat.define-palette($pharos-primary);
+$pharos-app-primary:  mat.m2-define-palette($pharos-primary);
 
 $pharos-secondary: (
   50 : #fff6eb,
@@ -66,11 +66,11 @@ $pharos-secondary: (
     A700 : #000000,
   )
 );
-$pharos-app-accent:  mat.define-palette($pharos-secondary);
+$pharos-app-accent:  mat.m2-define-palette($pharos-secondary);
 
-$ncats-app-warn:    mat.define-palette(mat.$red-palette, 700);
+$ncats-app-warn:    mat.m2-define-palette(mat.$m2-red-palette, 700);
 
-$ncats-app-theme: mat.define-light-theme(
+$ncats-app-theme: mat.m2-define-light-theme(
   (
     color: (
       primary: $pharos-app-primary,

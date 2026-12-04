@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { IdgLevelIndicatorComponent } from './idg-level-indicator.component';
 
@@ -6,7 +6,7 @@ describe('IdgLevelIndicatorComponent', () => {
   let component: IdgLevelIndicatorComponent;
   let fixture: ComponentFixture<IdgLevelIndicatorComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({ })
     .compileComponents();
   }));

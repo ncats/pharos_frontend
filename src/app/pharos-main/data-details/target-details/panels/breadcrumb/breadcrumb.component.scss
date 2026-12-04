@@ -1,7 +1,7 @@
 
 // Import your custom theme
 @use '@angular/material' as mat;
-@import '../../../../../../partials/ncats-theme';
+@use '../../../../../../partials/ncats-theme' as *;
 
 .breadcrumb {
   margin-bottom: 2vh;
@@ -9,7 +9,7 @@
 
 .breadcrumb-link {
   text-decoration: none;
-  color: mat.get-color-from-palette($pharos-app-primary)
+  color: mat.m2-get-color-from-palette($pharos-app-primary)
 }
 
 .link-list{
@@ -19,7 +19,7 @@
 a.disabled {
   pointer-events: none;
   cursor: default;
-  color: mat.get-color-from-palette($pharos-app-primary, 300)
+  color: mat.m2-get-color-from-palette($pharos-app-primary, 300)
 }
 
 .slash {

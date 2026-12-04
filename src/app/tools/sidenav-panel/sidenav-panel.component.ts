@@ -7,14 +7,15 @@ import {
   OnDestroy,
   OnInit,
   Output,
-  PLATFORM_ID
+  PLATFORM_ID,
+  DOCUMENT
 } from '@angular/core';
 import {NavSectionsService} from './services/nav-sections.service';
 import {ActivatedRoute, NavigationEnd, Router} from '@angular/router';
 import {PanelOptions} from '../../pharos-main/pharos-main.component';
 import {PharosPanel} from '../../../config/components-config';
 import {BreakpointObserver} from '@angular/cdk/layout';
-import {CommonModule, DOCUMENT, isPlatformServer, Location, ViewportScroller} from '@angular/common';
+import { CommonModule, isPlatformServer, Location, ViewportScroller } from '@angular/common';
 import {takeUntil} from 'rxjs/operators';
 import {Subject} from 'rxjs';
 import {CentralStorageService} from '../../pharos-services/central-storage.service';
@@ -27,11 +28,10 @@ import {MatTooltip} from '@angular/material/tooltip';
  * panel that lists available sections of the details page, with jump to section navigation
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, MatButtonModule, MatIconModule, MatNavList, MatTooltip, MatListItem],
-  selector: 'pharos-sidenav-panel',
-  templateUrl: './sidenav-panel.component.html',
-  styleUrls: ['./sidenav-panel.component.scss']
+    imports: [CommonModule, MatButtonModule, MatIconModule, MatNavList, MatTooltip, MatListItem],
+    selector: 'pharos-sidenav-panel',
+    templateUrl: './sidenav-panel.component.html',
+    styleUrls: ['./sidenav-panel.component.scss']
 })
 export class SidenavPanelComponent implements OnInit, AfterContentInit, OnDestroy {
 

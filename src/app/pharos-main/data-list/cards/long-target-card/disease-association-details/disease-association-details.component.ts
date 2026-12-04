@@ -15,11 +15,10 @@ import {
 } from '../../../../../tools/generic-table/components/property-display/property-display.component';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, RouterModule, MatCardModule, MatTooltip, PropertyDisplayComponent],
-  selector: 'pharos-disease-association-details',
-  templateUrl: './disease-association-details.component.html',
-  styleUrls: ['../long-target-card.component.scss']
+    imports: [CommonModule, RouterModule, MatCardModule, MatTooltip, PropertyDisplayComponent],
+    selector: 'pharos-disease-association-details',
+    templateUrl: './disease-association-details.component.html',
+    styleUrls: ['../long-target-card.component.scss']
 })
 export class DiseaseAssociationDetailsComponent extends GeneDetailsComponent implements OnInit {
   constructor(private _route: ActivatedRoute) {

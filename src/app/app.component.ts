@@ -20,12 +20,11 @@ import {PharosFooterComponent} from './tools/pharos-footer/pharos-footer.compone
  * main app component holder
  */
 @Component({
-  standalone: true,
-  imports: [CommonModule, NcatsHeaderComponent, AlertComponent, PharosLoadingSpinnerComponent, RouterOutlet,
-    ScrollToTopComponent, PharosFooterComponent],
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+    imports: [CommonModule, NcatsHeaderComponent, AlertComponent, PharosLoadingSpinnerComponent, RouterOutlet,
+        ScrollToTopComponent, PharosFooterComponent],
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit, OnDestroy {
   protected ngUnsubscribe: Subject<any> = new Subject();

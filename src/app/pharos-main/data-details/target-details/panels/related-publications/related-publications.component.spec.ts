@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { RelatedPublicationsComponent } from './related-publications.component';
 import {AaSequencePanelComponent} from '../aa-sequence-panel/aa-sequence-panel.component';
@@ -14,31 +14,31 @@ import {COMMON_CONFIG} from '../../../../../../../test/test-config';
 import {FIRESTORESTUB} from '../../../../../../../test/firestore-stub';
 import {AngularFireModule} from '@angular/fire/compat';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('RelatedPublicationsComponent', () => {
   let component: RelatedPublicationsComponent;
   let fixture: ComponentFixture<RelatedPublicationsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        ApolloTestingModule,
-          HttpClientTestingModule,
-        RouterTestingModule,
-        BrowserAnimationsModule,
-        AngularFireModule.initializeApp(COMMON_CONFIG)
-      ],
-      providers: [
-        AngularFireAuth,
-        { provide: AngularFirestore, useValue: FIRESTORESTUB },
-        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE }
-      ],
-      schemas: [
+    schemas: [
         NO_ERRORS_SCHEMA,
         CUSTOM_ELEMENTS_SCHEMA
-      ]
-    })
+    ],
+    imports: [ApolloTestingModule,
+        RouterTestingModule,
+        BrowserAnimationsModule,
+        AngularFireModule.initializeApp(COMMON_CONFIG)],
+    providers: [
+        AngularFireAuth,
+        { provide: AngularFirestore, useValue: FIRESTORESTUB },
+        { provide: ActivatedRoute, useValue: MOCKACTIVATEDROUTE },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+})
     .compileComponents();
   }));
 

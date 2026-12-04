@@ -1,17 +1,21 @@
 <div>
-  <pharos-target-header *ngIf="target" [data]="{'targets': target}" [target]="target"
-                        class="popup-radar"></pharos-target-header>
+  @if (target) {
+    <pharos-target-header [data]="{'targets': target}" [target]="target"
+    class="popup-radar"></pharos-target-header>
+  }
   <div fxLayout="row" class="content-row">
     <div fxFlex="25">
       <h3>{{axis}} data provided by the following sources: </h3>
       <br>
-      <span *ngFor="let source of fieldSources">
-                <ncats-property-display [property]='source' [showLabel]="false"></ncats-property-display>
-                <br>
-              </span>
+        @for (source of fieldSources; track source) {
+          <span>
+            <ncats-property-display [property]='source' [showLabel]="false"></ncats-property-display>
+            <br>
+            </span>
+          }
+        </div>
+        <div fxFlex="75" class="kchart full-height">
+          <pharos-radar-chart [data]=data [id]=id [size]=size (hoverEvent)="getSource($event)"></pharos-radar-chart>
+        </div>
+      </div>
     </div>
-    <div fxFlex="75" class="kchart full-height">
-      <pharos-radar-chart [data]=data [id]=id [size]=size (hoverEvent)="getSource($event)"></pharos-radar-chart>
-    </div>
-  </div>
-</div>

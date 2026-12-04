@@ -1,9 +1,9 @@
 import {ScrollspyDirective} from './scrollspy.directive';
-import {async, TestBed} from '@angular/core/testing';
+import {waitForAsync, TestBed} from '@angular/core/testing';
 import {SidenavPanelComponent} from '../sidenav-panel.component';
 
 describe('ScrollspyDirective', () => {
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({ })
       .compileComponents();
   }));
