@@ -4,7 +4,7 @@
 ARG BUILDKIT_SBOM_SCAN_CONTEXT=true
 ARG BUILDKIT_SBOM_SCAN_STAGE=true
 
-FROM node:20 AS build
+FROM node:24.22.1 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --legacy-peer-deps
@@ -12,11 +12,11 @@ COPY . /app
 
 ENV NODE_OPTIONS=--max-old-space-size=2048
 ENV NG_BUILD_MAX_WORKERS=1
-# Correct syntax for Angular build with base href
+# Build browser and server bundles for runtime SSR without prerendering routes.
+RUN ./node_modules/.bin/ng build pharos --configuration production \
+    && ./node_modules/.bin/ng run pharos:server:production
 
-RUN npm run build:ssr
-
-FROM node:20-alpine
+FROM node:24.22.1-alpine
 
 WORKDIR /app
 COPY --from=build /app/package.json /app/package-lock.json ./
