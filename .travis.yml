@@ -1,7 +1,7 @@
 dist: jammy
 language: node_js
 node_js:
-  - '20'
+  - '24.22.1'
 
 addons:
   chrome: stable
