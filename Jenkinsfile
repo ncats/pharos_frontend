@@ -98,8 +98,7 @@ pipeline {
                         /bin/bash deploy.sh
                         docker-compose -p $PROJECT_NAME-$APP_TYPE down -v --rmi all | xargs echo
                         docker pull $DOCKER_REPO_NAME:$BUILD_VERSION
-                        docker rmi $DOCKER_REPO_NAME:current | xargs echo
-                        docker tag $DOCKER_REPO_NAME:$BUILD_VERSION $DOCKER_REPO_NAME:latest
+                        docker tag $DOCKER_REPO_NAME:$BUILD_VERSION $DOCKER_REPO_NAME:current
                         docker-compose -p $PROJECT_NAME-$APP_TYPE up -d
                         docker start nginx-gen | xargs echo
                         docker rmi \$(docker images -aq) | xargs echo
